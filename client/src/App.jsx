@@ -41,7 +41,13 @@ export default function App() {
 
   return (
     <>
-      <div className="bg" aria-hidden="true" />
+      <div className="bg" aria-hidden="true">
+        <span className="blob blob--1" />
+        <span className="blob blob--2" />
+        <span className="blob blob--3" />
+      </div>
+      <div className="vignette" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       {site.announcement && (
         <div className="announce">
           <Icon name="sparkles" size={14} />
