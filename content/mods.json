@@ -1,0 +1,1013 @@
+{
+  "_guide": "HOW TO ADD, EDIT OR DELETE A MOD: edit this file on github.com (click the pencil icon), then Commit changes. Vercel rebuilds the site automatically. To ADD a mod: copy one { } block inside \"mods\", change the values. To EDIT: change the values in place. To DELETE: remove that whole { } block. Only name, slug, category and download_url are required. \"slug\" must be unique and use only letters, numbers and dashes. _guide, _required and _example are notes for you - the site ignores them.",
+  "_required": [
+    "name",
+    "slug",
+    "category",
+    "download_url"
+  ],
+  "_example": {
+    "name": "My Cool Mod",
+    "slug": "my-cool-mod",
+    "version": "1.0.0",
+    "summary": "One line about what it does.",
+    "description": "## Features\n- Feature one\n- Feature two",
+    "category": "graphics",
+    "game": "Minecraft",
+    "tags": [
+      "fps",
+      "shaders"
+    ],
+    "thumbnail": "/img/placeholder.svg",
+    "download_url": "https://github.com/YOUR-NAME/YOUR-REPO/releases/download/v1.0.0/my-cool-mod.zip",
+    "file_name": "my-cool-mod.zip",
+    "file_size": 102400,
+    "author": "your_username",
+    "published_at": "2026-10-08",
+    "featured": false
+  },
+  "site": {
+    "name": "BPModsYT",
+    "tagline": "Discover. Download. Mod. Play.",
+    "announcement": "",
+    "footer_text": "BPModsYT is a demo showcase project. All mods are fictional samples.",
+    "youtube": "https://www.youtube.com/@trg_megamii",
+    "youtube_handle": "@trg_megamii",
+    "credits": [
+      {
+        "name": "JatinGamerZ",
+        "role": "Founder & main developer"
+      },
+      {
+        "name": "OG BAAZIGAR",
+        "role": "Co-developer · all rights holder"
+      },
+      {
+        "name": "TRG MEGAMII",
+        "role": "Channel partner & supporter",
+        "url": "https://www.youtube.com/@trg_megamii"
+      }
+    ],
+    "copyright": "Copyright © OG BAAZIGAR"
+  },
+  "categories": [
+    {
+      "name": "Performance",
+      "slug": "performance",
+      "icon": "⚡",
+      "color": "#00e5ff",
+      "description": "FPS boosters, optimisers and latency fixes"
+    },
+    {
+      "name": "Graphics",
+      "slug": "graphics",
+      "icon": "🌈",
+      "color": "#ff2d95",
+      "description": "Shaders, texture packs and visual overhauls"
+    },
+    {
+      "name": "Skins",
+      "slug": "skins",
+      "icon": "🎨",
+      "color": "#7b5cff",
+      "description": "Character skins, camos and cosmetic bundles"
+    },
+    {
+      "name": "Weapons",
+      "slug": "weapons",
+      "icon": "🔫",
+      "color": "#ff7a45",
+      "description": "Weapon packs, rebalances and attachments"
+    },
+    {
+      "name": "Vehicles",
+      "slug": "vehicles",
+      "icon": "🏎️",
+      "color": "#39ff88",
+      "description": "Handling, garages and vehicle collections"
+    },
+    {
+      "name": "Utility",
+      "slug": "utility",
+      "icon": "🛠️",
+      "color": "#ffd166",
+      "description": "Tools, editors and quality-of-life helpers"
+    },
+    {
+      "name": "Economy",
+      "slug": "economy",
+      "icon": "💰",
+      "color": "#4dffa6",
+      "description": "Shops, coins, trading and progression systems"
+    },
+    {
+      "name": "Gameplay",
+      "slug": "gameplay",
+      "icon": "🎯",
+      "color": "#ff5f9e",
+      "description": "Mechanics, modes and total gameplay reworks"
+    },
+    {
+      "name": "Fun",
+      "slug": "fun",
+      "icon": "🎉",
+      "color": "#00ffc2",
+      "description": "Chaotic mods that exist purely for laughs"
+    }
+  ],
+  "games": [
+    {
+      "name": "Minecraft",
+      "slug": "minecraft",
+      "icon": "⛏️"
+    },
+    {
+      "name": "GTA V",
+      "slug": "gta-v",
+      "icon": "🌆"
+    },
+    {
+      "name": "Roblox",
+      "slug": "roblox",
+      "icon": "🟥"
+    },
+    {
+      "name": "PUBG Mobile",
+      "slug": "pubg-mobile",
+      "icon": "🪖"
+    },
+    {
+      "name": "GTA San Andreas",
+      "slug": "gta-san-andreas",
+      "icon": "🌴"
+    },
+    {
+      "name": "Minecraft Bedrock",
+      "slug": "minecraft-bedrock",
+      "icon": "🧱"
+    },
+    {
+      "name": "Fortnite",
+      "slug": "fortnite",
+      "icon": "🌪️"
+    },
+    {
+      "name": "Counter-Strike 2",
+      "slug": "counter-strike-2",
+      "icon": "💣"
+    },
+    {
+      "name": "Skyrim",
+      "slug": "skyrim",
+      "icon": "🐉"
+    },
+    {
+      "name": "Terraria",
+      "slug": "terraria",
+      "icon": "🌒"
+    },
+    {
+      "name": "Rust",
+      "slug": "rust",
+      "icon": "🔩"
+    },
+    {
+      "name": "Among Us",
+      "slug": "among-us",
+      "icon": "ඞ"
+    },
+    {
+      "name": "Warzone",
+      "slug": "warzone",
+      "icon": "🎖️"
+    },
+    {
+      "name": "Apex Legends",
+      "slug": "apex-legends",
+      "icon": "🚀"
+    }
+  ],
+  "authors": [
+    {
+      "username": "luna_mods",
+      "display_name": "LunaMods",
+      "avatar": "/img/avatars/luna_mods.svg",
+      "bio": "Reviewer. I read every changelog."
+    },
+    {
+      "username": "modsmith",
+      "display_name": "ModSmith",
+      "avatar": "/img/avatars/modsmith.svg",
+      "bio": "I break things so you do not have to."
+    },
+    {
+      "username": "pixelqueen",
+      "display_name": "PixelQueen",
+      "avatar": "/img/avatars/pixelqueen.svg",
+      "bio": "Texture packs, shaders and pretty skies."
+    },
+    {
+      "username": "shadow_byte",
+      "display_name": "Shadow Prime",
+      "avatar": "/img/avatars/shadow_byte.svg",
+      "bio": "Testing bio"
+    }
+  ],
+  "mods": [
+    {
+      "name": "Cyber Visor Crosshair",
+      "slug": "cyber-visor-crosshair",
+      "summary": "",
+      "description": "",
+      "version": "1.1.7",
+      "category": "utility",
+      "game": "Counter-Strike 2",
+      "tags": [],
+      "thumbnail": "/img/thumbs/cyber-visor-crosshair.svg",
+      "banner": "/img/banners/cyber-visor-crosshair.svg",
+      "screenshots": [
+        "/img/screenshots/cyber-visor-crosshair-1.svg",
+        "/img/screenshots/cyber-visor-crosshair-2.svg",
+        "/img/screenshots/cyber-visor-crosshair-3.svg"
+      ],
+      "install_instructions": "",
+      "download_url": "/files/cyber-visor-crosshair.zip",
+      "file_name": "cyber-visor-crosshair-v1.1.7.zip",
+      "file_size": 1212,
+      "author": "modsmith",
+      "published_at": "2026-09-26",
+      "featured": false,
+      "downloads": 19877,
+      "rating": 4.33,
+      "rating_count": 6
+    },
+    {
+      "name": "Neon Drift Handling Pack",
+      "slug": "neon-drift-handling-pack",
+      "summary": "Reworked drift physics with weight transfer, tyre smoke and neon underglow.",
+      "description": "Reworked drift physics with weight transfer, tyre smoke and neon underglow.\n\nNeon Drift rebuilds vehicle physics so cars rotate with real weight transfer, hold a slide longer and let you counter-steer without snapping straight.\n\nPair it with the neon underglow kit and colour-matched smoke for full retro night-run energy.\n\n## Features\n- Realistic weight transfer and slip angles\n- Tunable drift presets per vehicle class\n- Neon underglow with 16 colour channels\n- Colour-matched tyre smoke\n\n## Compatibility\nBuilt for GTA San Andreas stable branch — drift, handling, physics. Always back up your files before installing any mod.",
+      "version": "4.0.2",
+      "category": "vehicles",
+      "game": "GTA San Andreas",
+      "tags": [
+        "drift",
+        "handling",
+        "physics",
+        "retro"
+      ],
+      "thumbnail": "/img/thumbs/neon-drift-handling-pack.svg",
+      "banner": "/img/banners/neon-drift-handling-pack.svg",
+      "screenshots": [
+        "/img/screenshots/neon-drift-handling-pack-1.svg",
+        "/img/screenshots/neon-drift-handling-pack-2.svg",
+        "/img/screenshots/neon-drift-handling-pack-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your GTA SA directory.\n2. Replace handling.cfg with the included file (make a backup).\n3. Copy the neon textures into models/txd.\n4. Load a save and hold handbrake into the first corner.",
+      "download_url": "/files/neon-drift-handling-pack.zip",
+      "file_name": "neon-drift-handling-pack-v4.0.2.zip",
+      "file_size": 1245,
+      "author": "luna_mods",
+      "published_at": "2026-09-06",
+      "featured": false,
+      "downloads": 44870,
+      "rating": 4.5,
+      "rating_count": 6
+    },
+    {
+      "name": "Infinite Garage Pack",
+      "slug": "infinite-garage-pack",
+      "summary": "42 hand-tuned vehicles with a persistent custom garage and live tuning menu.",
+      "description": "42 hand-tuned vehicles with a persistent custom garage and live tuning menu.\n\nInfinite Garage Pack adds a personal garage that persists across sessions, with 42 vehicles modelled and re-tuned for believable handling.\n\nEvery car carries its own tuning sheet — suspension, gearing, brake bias — and the menu lets you save three presets per vehicle.\n\n## Features\n- 42 unique vehicles with custom handling\n- Persistent garage across sessions\n- Live tuning menu with preset saving\n- Works in story mode and online-friendly lobbies\n\n## Compatibility\nBuilt for GTA V stable branch — cars, garage, tuning. Always back up your files before installing any mod.",
+      "version": "3.1.0",
+      "category": "vehicles",
+      "game": "GTA V",
+      "tags": [
+        "cars",
+        "garage",
+        "tuning",
+        "collection"
+      ],
+      "thumbnail": "/img/thumbs/infinite-garage-pack.svg",
+      "banner": "/img/banners/infinite-garage-pack.svg",
+      "screenshots": [
+        "/img/screenshots/infinite-garage-pack-1.svg",
+        "/img/screenshots/infinite-garage-pack-2.svg",
+        "/img/screenshots/infinite-garage-pack-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your GTA V root directory.\n2. Open OpenIV, enable Edit mode and install garage.oiv.\n3. Copy the handling.meta file into update/update.rpf/common/data.\n4. Start the game and drive to any safehouse garage marker.",
+      "download_url": "/files/infinite-garage-pack.zip",
+      "file_name": "infinite-garage-pack-v3.1.0.zip",
+      "file_size": 1250,
+      "author": "luna_mods",
+      "published_at": "2026-08-30",
+      "featured": true,
+      "downloads": 78450,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Village Economy Overhaul",
+      "slug": "village-economy-overhaul",
+      "summary": "Rebalanced trades, dynamic pricing and career progression for every villager.",
+      "description": "Rebalanced trades, dynamic pricing and career progression for every villager.\n\nVillage Economy Overhaul makes trading feel like a system again: prices react to supply, villagers gain careers over time and exploits are patched out.\n\nEmerald sinks and restitution mechanics keep long-running worlds from inflating into absurdity.\n\n## Features\n- Dynamic supply-driven pricing\n- Career progression with tier unlocks\n- Emerald sinks and daily restocks\n- Fully configurable in datapack JSON\n\n## Compatibility\nBuilt for Minecraft stable branch — villagers, trading, balance. Always back up your files before installing any mod.",
+      "version": "2.1.9",
+      "category": "economy",
+      "game": "Minecraft",
+      "tags": [
+        "villagers",
+        "trading",
+        "balance",
+        "survival"
+      ],
+      "thumbnail": "/img/thumbs/village-economy-overhaul.svg",
+      "banner": "/img/banners/village-economy-overhaul.svg",
+      "screenshots": [
+        "/img/screenshots/village-economy-overhaul-1.svg",
+        "/img/screenshots/village-economy-overhaul-2.svg",
+        "/img/screenshots/village-economy-overhaul-3.svg"
+      ],
+      "install_instructions": "1. Download the datapack zip.\n2. Drop it into your world save's datapacks/ folder.\n3. Run /reload and confirm with /datapack list.\n4. Trade with any villager to see the new pricing.",
+      "download_url": "/files/village-economy-overhaul.zip",
+      "file_name": "village-economy-overhaul-v2.1.9.zip",
+      "file_size": 1214,
+      "author": "pixelqueen",
+      "published_at": "2026-08-17",
+      "featured": false,
+      "downloads": 33240,
+      "rating": 4.6,
+      "rating_count": 5
+    },
+    {
+      "name": "Survival HUD Redux",
+      "slug": "survival-hud-redux",
+      "summary": "A minimal HUD that surfaces durability, temperature and bullet counts where you need them.",
+      "description": "A minimal HUD that surfaces durability, temperature and bullet counts where you need them.\n\nSurvival HUD Redux strips the clutter and puts exactly four things on screen: health context, weapon state, compass bearing and the next environmental threat.\n\nEvery module can be moved, scaled or disabled from the in-game wheel.\n\n## Features\n- Modular, drag-to-place HUD widgets\n- Weapon durability and round counter\n- Compass with cardinal degrees\n- Temperature and night-time warnings\n\n## Compatibility\nBuilt for Rust stable branch — hud, minimal, stats. Always back up your files before installing any mod.",
+      "version": "3.3.1",
+      "category": "gameplay",
+      "game": "Rust",
+      "tags": [
+        "hud",
+        "minimal",
+        "stats",
+        "compass"
+      ],
+      "thumbnail": "/img/thumbs/survival-hud-redux.svg",
+      "banner": "/img/banners/survival-hud-redux.svg",
+      "screenshots": [
+        "/img/screenshots/survival-hud-redux-1.svg",
+        "/img/screenshots/survival-hud-redux-2.svg",
+        "/img/screenshots/survival-hud-redux-3.svg"
+      ],
+      "install_instructions": "1. Extract the mod folder into your Rust oxide plugins directory.\n2. Restart the server or run oxide.reload SurvivalHUD.\n3. Press F7 in game to open the layout editor.\n4. Drag widgets where you want and save the profile.",
+      "download_url": "/files/survival-hud-redux.zip",
+      "file_name": "survival-hud-redux-v3.3.1.zip",
+      "file_size": 1236,
+      "author": "pixelqueen",
+      "published_at": "2026-08-01",
+      "featured": false,
+      "downloads": 47310,
+      "rating": 4.17,
+      "rating_count": 6
+    },
+    {
+      "name": "Rust Loot Radar",
+      "slug": "rust-loot-radar",
+      "summary": "A live map overlay for crate spawns, node routes and raid cost planning.",
+      "description": "A live map overlay for crate spawns, node routes and raid cost planning.\n\nRust Loot Radar plots crate timers, mineral routes and base raid costs onto an interactive map so your team can plan a session in seconds.\n\nRoute planner estimates sulfur cost and travel time between any two points on the map.\n\n## Features\n- Live crate and airdrop timers\n- Node route planner with fuel estimates\n- Raid cost calculator per wall type\n- Team sharing with read-only links\n\n## Compatibility\nBuilt for Rust stable branch — loot, maps, nodes. Always back up your files before installing any mod.",
+      "version": "1.8.4",
+      "category": "utility",
+      "game": "Rust",
+      "tags": [
+        "loot",
+        "maps",
+        "nodes",
+        "planner"
+      ],
+      "thumbnail": "/img/thumbs/rust-loot-radar.svg",
+      "banner": "/img/banners/rust-loot-radar.svg",
+      "screenshots": [
+        "/img/screenshots/rust-loot-radar-1.svg",
+        "/img/screenshots/rust-loot-radar-2.svg",
+        "/img/screenshots/rust-loot-radar-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive and run LootRadar.exe.\n2. Point it at your client install so it can read the map seed.\n3. Press Ctrl+M in game to toggle the overlay.\n4. Share a read-only link with your team.",
+      "download_url": "/files/rust-loot-radar.zip",
+      "file_name": "rust-loot-radar-v1.8.4.zip",
+      "file_size": 1181,
+      "author": "luna_mods",
+      "published_at": "2026-07-27",
+      "featured": false,
+      "downloads": 22110,
+      "rating": 4.2,
+      "rating_count": 5
+    },
+    {
+      "name": "Speed Hub X",
+      "slug": "speed-hub-x",
+      "summary": "Movement, cosmetic and camera tools that work across thousands of experiences.",
+      "description": "Movement, cosmetic and camera tools that work across thousands of experiences.\n\nSpeed Hub X bundles movement modifiers, camera tweaks and a cosmetics locker into one interface that persists across every experience you join.\n\nEverything is hotkey driven and nothing is injected into the experience itself, so it stays within Roblox client boundaries.\n\n## Features\n- Adjustable walk, sprint and jump curves\n- FOV and camera shake controls\n- Cosmetic locker with saved outfits\n- Hotkey-driven minimal interface\n\n## Compatibility\nBuilt for Roblox stable branch — speed, customization, skins. Always back up your files before installing any mod.",
+      "version": "5.5.0",
+      "category": "gameplay",
+      "game": "Roblox",
+      "tags": [
+        "speed",
+        "customization",
+        "skins",
+        "tools"
+      ],
+      "thumbnail": "/img/thumbs/speed-hub-x.svg",
+      "banner": "/img/banners/speed-hub-x.svg",
+      "screenshots": [
+        "/img/screenshots/speed-hub-x-1.svg",
+        "/img/screenshots/speed-hub-x-2.svg",
+        "/img/screenshots/speed-hub-x-3.svg"
+      ],
+      "install_instructions": "1. Download and extract the archive.\n2. Run the loader and let it detect your Roblox install.\n3. Join any experience and press Right Shift to open the hub.\n4. Save your profile for automatic loading next time.",
+      "download_url": "/files/speed-hub-x.zip",
+      "file_name": "speed-hub-x-v5.5.0.zip",
+      "file_size": 1178,
+      "author": "shadow_byte",
+      "published_at": "2026-07-21",
+      "featured": false,
+      "downloads": 118420,
+      "rating": 4.5,
+      "rating_count": 6
+    },
+    {
+      "name": "Bean Havoc Mode",
+      "slug": "bean-havoc-mode",
+      "summary": "Twelve chaotic role twists, throwable props and a party mode for 15 players.",
+      "description": "Twelve chaotic role twists, throwable props and a party mode for 15 players.\n\nBean Havoc Mode layers twelve roles on top of vanilla play — the Jester wins by getting voted out, the Mimic copies the last killed player and the Gambler bets on the next ejection.\n\nAdd throwable props and a 15-player lobby and you get the loudest party mode on the ship.\n\n## Features\n- 12 configurable special roles\n- 15 player lobby support\n- Throwable props and emotes\n- Party mode with random role shuffles\n\n## Compatibility\nBuilt for Among Us stable branch — chaos, roles, mini-games. Always back up your files before installing any mod.",
+      "version": "1.4.9",
+      "category": "fun",
+      "game": "Among Us",
+      "tags": [
+        "chaos",
+        "roles",
+        "mini-games",
+        "party"
+      ],
+      "thumbnail": "/img/thumbs/bean-havoc-mode.svg",
+      "banner": "/img/banners/bean-havoc-mode.svg",
+      "screenshots": [
+        "/img/screenshots/bean-havoc-mode-1.svg",
+        "/img/screenshots/bean-havoc-mode-2.svg",
+        "/img/screenshots/bean-havoc-mode-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive over your Among Us installation.\n2. Start the game and open the Mod settings panel.\n3. Enable the roles you want and set the lobby size.\n4. Host a lobby and share the code.",
+      "download_url": "/files/bean-havoc-mode.zip",
+      "file_name": "bean-havoc-mode-v1.4.9.zip",
+      "file_size": 1182,
+      "author": "modsmith",
+      "published_at": "2026-07-03",
+      "featured": false,
+      "downloads": 55240,
+      "rating": 4.33,
+      "rating_count": 6
+    },
+    {
+      "name": "BlockWave Texture Pack",
+      "slug": "blockwave-texture-pack",
+      "summary": "Crisp 16x textures with bold outlines and saturated ores for competitive play.",
+      "description": "Crisp 16x textures with bold outlines and saturated ores for competitive play.\n\nBlockWave keeps the vanilla silhouette of every block but reimagines it with punchier colour, cleaner edges and ores you can spot from across a cave.\n\nDesigned with PvP in mind: ores pop, potions are colour coded and the sky stays readable during fast fights.\n\n## Features\n- 16x resolution — runs on anything\n- Highlighted ore variants for fast mining\n- Custom items, icons and enchant glint\n- Animated water, lava and portal textures\n\n## Compatibility\nBuilt for Minecraft stable branch — textures, 16x, colorful. Always back up your files before installing any mod.",
+      "version": "1.6.4",
+      "category": "graphics",
+      "game": "Minecraft",
+      "tags": [
+        "textures",
+        "16x",
+        "colorful",
+        "pvp"
+      ],
+      "thumbnail": "/img/thumbs/blockwave-texture-pack.svg",
+      "banner": "/img/banners/blockwave-texture-pack.svg",
+      "screenshots": [
+        "/img/screenshots/blockwave-texture-pack-1.svg",
+        "/img/screenshots/blockwave-texture-pack-2.svg",
+        "/img/screenshots/blockwave-texture-pack-3.svg"
+      ],
+      "install_instructions": "1. Download BlockWave-1.6.4.zip.\n2. In Minecraft, open Options > Resource Packs > Open Pack Folder.\n3. Move the zip into that folder and enable it from the list.\n4. Restart the world and enjoy the new look.",
+      "download_url": "/files/blockwave-texture-pack.zip",
+      "file_name": "blockwave-texture-pack-v1.6.4.zip",
+      "file_size": 1230,
+      "author": "pixelqueen",
+      "published_at": "2026-07-02",
+      "featured": true,
+      "downloads": 143210,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Raven Loadout Skins",
+      "slug": "raven-loadout-skins",
+      "summary": "Four legend skin bundles with matching weapon wraps and banner frames.",
+      "description": "Four legend skin bundles with matching weapon wraps and banner frames.\n\nRaven Loadout Skins ships four themed bundles — each one includes a legend skin, two weapon wraps and a banner frame that share the same material language.\n\nAll assets are original models and do not touch gameplay data.\n\n## Features\n- 4 complete themed bundles\n- Legend skins, weapon wraps and banners\n- Original models, no gameplay changes\n- Colour variants for each bundle\n\n## Compatibility\nBuilt for Apex Legends stable branch — skins, cosmetic, legend. Always back up your files before installing any mod.",
+      "version": "1.5.0",
+      "category": "skins",
+      "game": "Apex Legends",
+      "tags": [
+        "skins",
+        "cosmetic",
+        "legend",
+        "bundle"
+      ],
+      "thumbnail": "/img/thumbs/raven-loadout-skins.svg",
+      "banner": "/img/banners/raven-loadout-skins.svg",
+      "screenshots": [
+        "/img/screenshots/raven-loadout-skins-1.svg",
+        "/img/screenshots/raven-loadout-skins-2.svg",
+        "/img/screenshots/raven-loadout-skins-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your Apex installation.\n2. Run RavenSync.exe and press Patch.\n3. Launch the game and open the Legend tab.\n4. Find the bundles under your unlocked cosmetics.",
+      "download_url": "/files/raven-loadout-skins.zip",
+      "file_name": "raven-loadout-skins-v1.5.0.zip",
+      "file_size": 1185,
+      "author": "luna_mods",
+      "published_at": "2026-06-29",
+      "featured": false,
+      "downloads": 39760,
+      "rating": 4.2,
+      "rating_count": 5
+    },
+    {
+      "name": "Phantom Weapon Bundle",
+      "slug": "phantom-weapon-bundle",
+      "summary": "Eight silencer-themed weapon models with custom inspect animations and sounds.",
+      "description": "Eight silencer-themed weapon models with custom inspect animations and sounds.\n\nPhantom Bundle reworks eight core weapon models with a matte-black finish, subtle edge wear and re-recorded suppressor audio.\n\nEvery model keeps the original hitboxes and reload timing, so nothing about competitive play changes — only the aesthetics.\n\n## Features\n- 8 reworked weapon models\n- Custom inspect animations\n- Re-recorded suppressed audio\n- Server-side optional (works offline too)\n\n## Compatibility\nBuilt for Counter-Strike 2 stable branch — skins, models, pvp. Always back up your files before installing any mod.",
+      "version": "1.9.2",
+      "category": "weapons",
+      "game": "Counter-Strike 2",
+      "tags": [
+        "skins",
+        "models",
+        "pvp",
+        "sound"
+      ],
+      "thumbnail": "/img/thumbs/phantom-weapon-bundle.svg",
+      "banner": "/img/banners/phantom-weapon-bundle.svg",
+      "screenshots": [
+        "/img/screenshots/phantom-weapon-bundle-1.svg",
+        "/img/screenshots/phantom-weapon-bundle-2.svg",
+        "/img/screenshots/phantom-weapon-bundle-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your CS2 game directory.\n2. Launch CS2 once so the workshop cache refreshes.\n3. Enable the pack in Settings > Game > Custom Content.\n4. Restart the match to see the new models.",
+      "download_url": "/files/phantom-weapon-bundle.zip",
+      "file_name": "phantom-weapon-bundle-v1.9.2.zip",
+      "file_size": 1223,
+      "author": "modsmith",
+      "published_at": "2026-06-25",
+      "featured": false,
+      "downloads": 64230,
+      "rating": 4.33,
+      "rating_count": 6
+    },
+    {
+      "name": "Starfall Armoury",
+      "slug": "starfall-armoury",
+      "summary": "28 new weapons, three bosses and a meteor biome for post-Moon Lord worlds.",
+      "description": "28 new weapons, three bosses and a meteor biome for post-Moon Lord worlds.\n\nStarfall Armoury extends the end game with a meteor biome that crashes into your world after Moon Lord, opening a tech tree of 28 weapons and accessories.\n\nThree new bosses guard the tiers, each with attack patterns built around movement rather than raw stats.\n\n## Features\n- 28 craftable weapons and 9 accessories\n- 3 new bosses with multi-phase fights\n- Meteor biome with unique ore and enemies\n- Full recipe integration with vanilla benches\n\n## Compatibility\nBuilt for Terraria stable branch — weapons, bosses, content. Always back up your files before installing any mod.",
+      "version": "2.0.5",
+      "category": "weapons",
+      "game": "Terraria",
+      "tags": [
+        "weapons",
+        "bosses",
+        "content",
+        "magic"
+      ],
+      "thumbnail": "/img/thumbs/starfall-armoury.svg",
+      "banner": "/img/banners/starfall-armoury.svg",
+      "screenshots": [
+        "/img/screenshots/starfall-armoury-1.svg",
+        "/img/screenshots/starfall-armoury-2.svg",
+        "/img/screenshots/starfall-armoury-3.svg"
+      ],
+      "install_instructions": "1. Install tModLoader and create a 1.4.4 character.\n2. Drop StarfallArmoury.tmod into your Mods folder.\n3. Enable the mod in the mod browser and reload.\n4. Enter a world to trigger the meteor event.",
+      "download_url": "/files/starfall-armoury.zip",
+      "file_name": "starfall-armoury-v2.0.5.zip",
+      "file_size": 1188,
+      "author": "luna_mods",
+      "published_at": "2026-06-25",
+      "featured": false,
+      "downloads": 34980,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Zero Gravity Arena",
+      "slug": "zero-gravity-arena",
+      "summary": "A low-gravity creative island built for chaotic build fights and trick shots.",
+      "description": "A low-gravity creative island built for chaotic build fights and trick shots.\n\nZero Gravity Arena drops gravity to 25% and fills the map with bouncing launchers, floating platforms and a ring of low-orbit loot.\n\nBring a squad: the island supports 16 players and tracks trick-shot multipliers on a live leaderboard.\n\n## Features\n- 25% gravity with adjustable slider\n- 16-player lobbies with private codes\n- Trick-shot multiplier leaderboard\n- Weekly rotating obstacle layout\n\n## Compatibility\nBuilt for Fortnite stable branch — gravity, arena, creative. Always back up your files before installing any mod.",
+      "version": "1.2.0",
+      "category": "fun",
+      "game": "Fortnite",
+      "tags": [
+        "gravity",
+        "arena",
+        "creative",
+        "chaos"
+      ],
+      "thumbnail": "/img/thumbs/zero-gravity-arena.svg",
+      "banner": "/img/banners/zero-gravity-arena.svg",
+      "screenshots": [
+        "/img/screenshots/zero-gravity-arena-1.svg",
+        "/img/screenshots/zero-gravity-arena-2.svg",
+        "/img/screenshots/zero-gravity-arena-3.svg"
+      ],
+      "install_instructions": "1. Open Fortnite and head to the Creative tab.\n2. Choose Island Code and enter the code included in the archive.\n3. Press Load and wait for the island to publish.\n4. Share the code with friends and drop in.",
+      "download_url": "/files/zero-gravity-arena.zip",
+      "file_name": "zero-gravity-arena-v1.2.0.zip",
+      "file_size": 1209,
+      "author": "modsmith",
+      "published_at": "2026-06-25",
+      "featured": false,
+      "downloads": 38120,
+      "rating": 4.17,
+      "rating_count": 6
+    },
+    {
+      "name": "Bedrock Shader Lite",
+      "slug": "bedrock-shader-lite",
+      "summary": "Soft shadows, waving foliage and glass-clear water that runs on budget devices.",
+      "description": "Soft shadows, waving foliage and glass-clear water that runs on budget devices.\r\n\r\nBedrock Shader Lite adds soft dynamic shadows, waving crops and reflective water without the GPU cost of a full ray-traced pack.\r\n\r\nIt is tuned for phones and tablets first, so the effect set scales down automatically on weaker hardware.\r\n\r\n## Features\r\n- Soft cascaded shadows\r\n- Waving leaves, grass and crops\r\n- Reflective water with gentle waves\r\n- Auto quality scaling on mobile\r\n\r\n## Compatibility\r\nBuilt for Minecraft Bedrock stable branch — shader, mobile, lighting. Always back up your files before installing any mod.",
+      "version": "1.3.6",
+      "category": "graphics",
+      "game": "Minecraft Bedrock",
+      "tags": [
+        "shader",
+        "mobile",
+        "lighting",
+        "water"
+      ],
+      "thumbnail": "/img/thumbs/bedrock-shader-lite.svg",
+      "banner": "/img/banners/bedrock-shader-lite.svg",
+      "screenshots": [
+        "/img/screenshots/bedrock-shader-lite-1.svg",
+        "/img/screenshots/bedrock-shader-lite-2.svg",
+        "/img/screenshots/bedrock-shader-lite-3.svg"
+      ],
+      "install_instructions": "1. Download BedrockShaderLite.mcpack.\r\n2. Tap the file to import it into Minecraft.\r\n3. In Settings > Global Resources, activate the pack.\r\n4. Create or load a world to see the new lighting.",
+      "download_url": "/files/bedrock-shader-lite.zip",
+      "file_name": "bedrock-shader-lite-v1.3.6.zip",
+      "file_size": 1197,
+      "author": "modsmith",
+      "published_at": "2026-06-20",
+      "featured": false,
+      "downloads": 71932,
+      "rating": 4.57,
+      "rating_count": 7
+    },
+    {
+      "name": "SkyRealms Overhaul",
+      "slug": "skyrealms-overhaul",
+      "summary": "A complete visual rebuild of Skyrim with 4K landscapes and dynamic weather.",
+      "description": "A complete visual rebuild of Skyrim with 4K landscapes and dynamic weather.\n\nSkyRealms rebuilds the province from the ground up: new mountain meshes, parallax landscapes, re-lit interiors and a weather system that shifts with the hours.\n\nThe overhaul is modular — install the core for a lighter footprint, then layer on the interior or weather packs as your hardware allows.\n\n## Features\n- 4K parallax landscapes and cliffs\n- Dynamic weather with 24 distinct states\n- Re-lit dungeons, caves and cities\n- Modular installs for low-end machines\n\n## Compatibility\nBuilt for Skyrim stable branch — landscape, weather, lighting. Always back up your files before installing any mod.",
+      "version": "5.0.0",
+      "category": "graphics",
+      "game": "Skyrim",
+      "tags": [
+        "landscape",
+        "weather",
+        "lighting",
+        "4k"
+      ],
+      "thumbnail": "/img/thumbs/skyrealms-overhaul.svg",
+      "banner": "/img/banners/skyrealms-overhaul.svg",
+      "screenshots": [
+        "/img/screenshots/skyrealms-overhaul-1.svg",
+        "/img/screenshots/skyrealms-overhaul-2.svg",
+        "/img/screenshots/skyrealms-overhaul-3.svg"
+      ],
+      "install_instructions": "1. Install the core archive with your preferred mod manager.\n2. Add the Interior and Weather modules on top (optional).\n3. Run LOOT so the load order stays stable.\n4. Start a new save to let all cells rebuild cleanly.",
+      "download_url": "/files/skyrealms-overhaul.zip",
+      "file_name": "skyrealms-overhaul-v5.0.0.zip",
+      "file_size": 1218,
+      "author": "shadow_byte",
+      "published_at": "2026-06-17",
+      "featured": true,
+      "downloads": 52980,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Redstone Studio Toolkit",
+      "slug": "redstone-studio-toolkit",
+      "summary": "Circuit visualiser, tick profiler and a blueprint exporter for redstone engineers.",
+      "description": "Circuit visualiser, tick profiler and a blueprint exporter for redstone engineers.\n\nRedstone Studio Toolkit draws power levels, signal paths and update order directly over your build, so debugging a 400-component contraption stops being guesswork.\n\nThe blueprint exporter turns any marked region into a shareable schematic with a one-command loader.\n\n## Features\n- Live signal-path overlay\n- Tick-by-tick update profiler\n- Schematic export and import\n- Zero impact on vanilla worlds\n\n## Compatibility\nBuilt for Minecraft latest branch — redstone, tools, circuit. Always back up your files before installing any mod.",
+      "version": "0.9.8",
+      "category": "utility",
+      "game": "Minecraft",
+      "tags": [
+        "redstone",
+        "tools",
+        "circuit",
+        "editor"
+      ],
+      "thumbnail": "/img/thumbs/redstone-studio-toolkit.svg",
+      "banner": "/img/banners/redstone-studio-toolkit.svg",
+      "screenshots": [
+        "/img/screenshots/redstone-studio-toolkit-1.svg",
+        "/img/screenshots/redstone-studio-toolkit-2.svg",
+        "/img/screenshots/redstone-studio-toolkit-3.svg"
+      ],
+      "install_instructions": "1. Install the mod jar into your mods folder (Fabric or Forge).\n2. Launch the world and press K to open the overlay.\n3. Mark a region with /rs select and export with /rs export.\n4. Share the generated .schematic file with your team.",
+      "download_url": "/files/redstone-studio-toolkit.zip",
+      "file_name": "redstone-studio-toolkit-v0.9.8.zip",
+      "file_size": 1265,
+      "author": "shadow_byte",
+      "published_at": "2026-05-07",
+      "featured": false,
+      "downloads": 29650,
+      "rating": 4.6,
+      "rating_count": 5
+    },
+    {
+      "name": "Night Ops Camo Vault",
+      "slug": "night-ops-camo-vault",
+      "summary": "Thirty-two matte tactical camos with matching watch, charm and finishing move.",
+      "description": "Thirty-two matte tactical camos with matching watch, charm and finishing move.\n\nNight Ops Camo Vault brings a full tactical cosmetic set: 32 matte camos across every weapon class, plus a matching watch, weapon charm and finishing move.\n\nTextures are authored at 4K with proper roughness maps so they read correctly in every lighting condition.\n\n## Features\n- 32 camos covering all weapon classes\n- Matching watch, charm and finishing move\n- 4K textures with correct material response\n- Works in Warzone and multiplayer\n\n## Compatibility\nBuilt for Warzone stable branch — camo, cosmetic, military. Always back up your files before installing any mod.",
+      "version": "2.6.1",
+      "category": "skins",
+      "game": "Warzone",
+      "tags": [
+        "camo",
+        "cosmetic",
+        "military",
+        "bundle"
+      ],
+      "thumbnail": "/img/thumbs/night-ops-camo-vault.svg",
+      "banner": "/img/banners/night-ops-camo-vault.svg",
+      "screenshots": [
+        "/img/screenshots/night-ops-camo-vault-1.svg",
+        "/img/screenshots/night-ops-camo-vault-2.svg",
+        "/img/screenshots/night-ops-camo-vault-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your Call of Duty install folder.\n2. Run the included validator to confirm file integrity.\n3. Launch the game and open the Camo tab.\n4. Apply any Night Ops camo to unlock the full set.",
+      "download_url": "/files/night-ops-camo-vault.zip",
+      "file_name": "night-ops-camo-vault-v2.6.1.zip",
+      "file_size": 1226,
+      "author": "shadow_byte",
+      "published_at": "2026-05-01",
+      "featured": false,
+      "downloads": 58430,
+      "rating": 4.5,
+      "rating_count": 6
+    },
+    {
+      "name": "Lag Slayer Network Fix",
+      "slug": "lag-slayer-network-fix",
+      "summary": "Smarter asset streaming and packet handling for smoother crowded experiences.",
+      "description": "Smarter asset streaming and packet handling for smoother crowded experiences.\n\nLag Slayer reworks how the client prioritises asset streaming and packet handling, which keeps frame times stable in experiences with hundreds of players.\n\nIt also exposes a ping graph and a region picker so you can always land on the closest server.\n\n## Features\n- Prioritised asset streaming\n- Real-time ping graph overlay\n- Manual region picker\n- Up to 40% fewer frame spikes\n\n## Compatibility\nBuilt for Roblox stable branch — ping, network, fps. Always back up your files before installing any mod.",
+      "version": "2.9.0",
+      "category": "performance",
+      "game": "Roblox",
+      "tags": [
+        "ping",
+        "network",
+        "fps",
+        "fix"
+      ],
+      "thumbnail": "/img/thumbs/lag-slayer-network-fix.svg",
+      "banner": "/img/banners/lag-slayer-network-fix.svg",
+      "screenshots": [
+        "/img/screenshots/lag-slayer-network-fix-1.svg",
+        "/img/screenshots/lag-slayer-network-fix-2.svg",
+        "/img/screenshots/lag-slayer-network-fix-3.svg"
+      ],
+      "install_instructions": "1. Download and extract the archive.\n2. Run the installer and choose your Roblox channel.\n3. Reboot the client when prompted.\n4. Open the overlay with Ctrl+L to verify your ping.",
+      "download_url": "/files/lag-slayer-network-fix.zip",
+      "file_name": "lag-slayer-network-fix-v2.9.0.zip",
+      "file_size": 1201,
+      "author": "modsmith",
+      "published_at": "2026-04-24",
+      "featured": false,
+      "downloads": 84520,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Quantum FPS Booster",
+      "slug": "quantum-fps-booster",
+      "summary": "Rebuilds the render pipeline for up to 3x higher FPS with zero visual loss.",
+      "description": "Rebuilds the render pipeline for up to 3x higher FPS with zero visual loss.\n\nQuantum FPS Booster rewires Minecraft's rendering hot path, batching chunk uploads and culling entities before they ever reach the GPU. The result is a smooth, stutter-free world even on integrated graphics.\n\nThe pack ships with three performance profiles — Potato, Balanced and Cinematic — so you can pick the trade-off that fits your rig. Everything is applied client side and works on every major launcher.\n\n## Features\n- Up to 3x FPS in busy villages and mob farms\n- Smart entity culling with distance-aware LODs\n- Automatic profile detection on first launch\n- Compatible with Sodium, OptiFine and Iris\n\n## Compatibility\nBuilt for Minecraft stable branch — fps, optimization, lag-free. Always back up your files before installing any mod.",
+      "version": "4.2.1",
+      "category": "performance",
+      "game": "Minecraft",
+      "tags": [
+        "fps",
+        "optimization",
+        "lag-free",
+        "shader-ready"
+      ],
+      "thumbnail": "/img/thumbs/quantum-fps-booster.svg",
+      "banner": "/img/banners/quantum-fps-booster.svg",
+      "screenshots": [
+        "/img/screenshots/quantum-fps-booster-1.svg",
+        "/img/screenshots/quantum-fps-booster-2.svg",
+        "/img/screenshots/quantum-fps-booster-3.svg"
+      ],
+      "install_instructions": "1. Download QuantumFPS-4.2.1.zip and keep it zipped.\n2. Open your Minecraft instance folder and locate the mods/ directory (Fabric/Quilt) or the coremods folder (Forge).\n3. Drop the archive in, launch the game and open Video Settings > Quantum.\n4. Pick a profile, hit Apply and enjoy the frames.",
+      "download_url": "/files/quantum-fps-booster.zip",
+      "file_name": "quantum-fps-booster-v4.2.1.zip",
+      "file_size": 1301,
+      "author": "modsmith",
+      "published_at": "2026-04-18",
+      "featured": true,
+      "downloads": 184320,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Apex Recoil Trainer",
+      "slug": "apex-recoil-trainer",
+      "summary": "Practice real recoil patterns with markers, timers and a damage breakdown.",
+      "description": "Practice real recoil patterns with markers, timers and a damage breakdown.\n\nApex Recoil Trainer overlays actual spray patterns in the firing range so you learn the shape of each weapon before you ever land in a match.\n\nSession timers, hit-distribution heat maps and streak counters turn practice into measurable progress.\n\n## Features\n- Accurate pattern overlays for 24 weapons\n- Heat maps for hit distribution\n- Session timers and streak tracking\n- Custom drills you can save\n\n## Compatibility\nBuilt for Apex Legends stable branch — aim, training, recoil. Always back up your files before installing any mod.",
+      "version": "1.7.3",
+      "category": "gameplay",
+      "game": "Apex Legends",
+      "tags": [
+        "aim",
+        "training",
+        "recoil",
+        "firing-range"
+      ],
+      "thumbnail": "/img/thumbs/apex-recoil-trainer.svg",
+      "banner": "/img/banners/apex-recoil-trainer.svg",
+      "screenshots": [
+        "/img/screenshots/apex-recoil-trainer-1.svg",
+        "/img/screenshots/apex-recoil-trainer-2.svg",
+        "/img/screenshots/apex-recoil-trainer-3.svg"
+      ],
+      "install_instructions": "1. Extract the trainer folder next to your game shortcut.\n2. Run RecoilTrainer.exe and pick your sensitivity.\n3. Launch Apex and enter the Firing Range.\n4. Toggle the overlay with the default hotkey F8.",
+      "download_url": "/files/apex-recoil-trainer.zip",
+      "file_name": "apex-recoil-trainer-v1.7.3.zip",
+      "file_size": 1207,
+      "author": "pixelqueen",
+      "published_at": "2026-04-10",
+      "featured": false,
+      "downloads": 26740,
+      "rating": 4.6,
+      "rating_count": 5
+    },
+    {
+      "name": "Turbo Mobile Boost",
+      "slug": "turbo-mobile-boost",
+      "summary": "Unlocks 90 FPS, cuts input latency and stabilises frame pacing on mid-range phones.",
+      "description": "Unlocks 90 FPS, cuts input latency and stabilises frame pacing on mid-range phones.\n\nTurbo Mobile Boost tunes the client's rendering budget to keep frame times flat, unlocking 90 FPS mode on devices the game normally locks at 60.\n\nIt also reworks touch sampling so taps register a few milliseconds faster — noticeable in close-range fights.\n\n## Features\n- 90 FPS unlock for supported chipsets\n- Reduced touch-to-fire latency\n- Thermal-friendly dynamic resolution\n- Battery profile for long sessions\n\n## Compatibility\nBuilt for PUBG Mobile stable branch — 90fps, android, ios. Always back up your files before installing any mod.",
+      "version": "6.0.3",
+      "category": "performance",
+      "game": "PUBG Mobile",
+      "tags": [
+        "90fps",
+        "android",
+        "ios",
+        "latency"
+      ],
+      "thumbnail": "/img/thumbs/turbo-mobile-boost.svg",
+      "banner": "/img/banners/turbo-mobile-boost.svg",
+      "screenshots": [
+        "/img/screenshots/turbo-mobile-boost-1.svg",
+        "/img/screenshots/turbo-mobile-boost-2.svg",
+        "/img/screenshots/turbo-mobile-boost-3.svg"
+      ],
+      "install_instructions": "1. Download and extract the config archive on your device.\n2. Copy the folder into Android/data/com.tencent.ig/files.\n3. Force-stop the game and reopen it.\n4. Select the new graphics preset in Settings > Graphics.",
+      "download_url": "/files/turbo-mobile-boost.zip",
+      "file_name": "turbo-mobile-boost-v6.0.3.zip",
+      "file_size": 1222,
+      "author": "luna_mods",
+      "published_at": "2026-04-01",
+      "featured": true,
+      "downloads": 132410,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Warzone Loadout Lab",
+      "slug": "warzone-loadout-lab",
+      "summary": "Save unlimited loadouts and compare recoil, TTK and range stats side by side.",
+      "description": "Save unlimited loadouts and compare recoil, TTK and range stats side by side.\n\nLoadout Lab stores unlimited presets and shows real recoil patterns, TTK curves and damage ranges for every attachment combination before you commit.\n\nShare a build with a link and your squad gets the exact same class in one click.\n\n## Features\n- Unlimited saved loadouts\n- Recoil and TTK comparison charts\n- Attachment impact highlights\n- One-click share links\n\n## Compatibility\nBuilt for Warzone stable branch — loadout, meta, stats. Always back up your files before installing any mod.",
+      "version": "2.2.0",
+      "category": "utility",
+      "game": "Warzone",
+      "tags": [
+        "loadout",
+        "meta",
+        "stats",
+        "tracker"
+      ],
+      "thumbnail": "/img/thumbs/warzone-loadout-lab.svg",
+      "banner": "/img/banners/warzone-loadout-lab.svg",
+      "screenshots": [
+        "/img/screenshots/warzone-loadout-lab-1.svg",
+        "/img/screenshots/warzone-loadout-lab-2.svg",
+        "/img/screenshots/warzone-loadout-lab-3.svg"
+      ],
+      "install_instructions": "1. Download and run the Loadout Lab installer.\n2. Link your platform account when prompted.\n3. Import your current classes from the Sync tab.\n4. Build and share new presets instantly.",
+      "download_url": "/files/warzone-loadout-lab.zip",
+      "file_name": "warzone-loadout-lab-v2.2.0.zip",
+      "file_size": 1191,
+      "author": "shadow_byte",
+      "published_at": "2026-02-23",
+      "featured": false,
+      "downloads": 61120,
+      "rating": 4.5,
+      "rating_count": 6
+    },
+    {
+      "name": "Neon Nights HD",
+      "slug": "neon-nights-hd",
+      "summary": "A cyberpunk night-time overhaul with volumetric neon, wet roads and dense fog.",
+      "description": "A cyberpunk night-time overhaul with volumetric neon, wet roads and dense fog.\n\nNeon Nights HD turns Los Santos after dark into a living synthwave postcard. Street lights bloom, rain collects on asphalt and every window throws colour onto the street below.\n\nThe pack includes a tuned time-cycle set, a LUT for colour grading and a Reshade preset that keeps your HUD crisp while the world glows around it.\n\n## Features\n- Volumetric neon bloom and god rays\n- Physically inspired wet-road reflections\n- Performance preset for mid-range GPUs\n- Includes 4K road and signage textures\n\n## Compatibility\nBuilt for GTA V stable branch — reshade, lighting, neon. Always back up your files before installing any mod.",
+      "version": "2.8.0",
+      "category": "graphics",
+      "game": "GTA V",
+      "tags": [
+        "reshade",
+        "lighting",
+        "neon",
+        "night"
+      ],
+      "thumbnail": "/img/thumbs/neon-nights-hd.svg",
+      "banner": "/img/banners/neon-nights-hd.svg",
+      "screenshots": [
+        "/img/screenshots/neon-nights-hd-1.svg",
+        "/img/screenshots/neon-nights-hd-2.svg",
+        "/img/screenshots/neon-nights-hd-3.svg"
+      ],
+      "install_instructions": "1. Extract the archive into your GTA V root folder.\n2. Open OpenIV and enable the provided .oiv package, or copy the timecycle files manually.\n3. Launch the game, go to Graphics and set Post FX to Very High.\n4. Optional: drop NeonNights.ini into your Reshade folder for the graded look.",
+      "download_url": "/files/neon-nights-hd.zip",
+      "file_name": "neon-nights-hd-v2.8.0.zip",
+      "file_size": 1270,
+      "author": "shadow_byte",
+      "published_at": "2026-02-05",
+      "featured": true,
+      "downloads": 96140,
+      "rating": 4.67,
+      "rating_count": 6
+    },
+    {
+      "name": "Builder Wand Plus",
+      "slug": "builder-wand-plus",
+      "summary": "Fill, mirror and pattern tools that make big builds ten times faster.",
+      "description": "Fill, mirror and pattern tools that make big builds ten times faster.\n\nBuilder Wand Plus adds fill, copy, mirror, circle and pattern tools with a preview ghost so you can see exactly what a placement will cost before you commit materials.\n\nUndo history runs 50 steps deep, so ambitious experiments are safe.\n\n## Features\n- Fill, mirror, circle and pattern tools\n- Live placement preview ghost\n- 50-step undo history\n- Material cost calculator\n\n## Compatibility\nBuilt for Terraria stable branch — building, qol, sandbox. Always back up your files before installing any mod.",
+      "version": "3.0.2",
+      "category": "utility",
+      "game": "Terraria",
+      "tags": [
+        "building",
+        "qol",
+        "sandbox",
+        "tools"
+      ],
+      "thumbnail": "/img/thumbs/builder-wand-plus.svg",
+      "banner": "/img/banners/builder-wand-plus.svg",
+      "screenshots": [
+        "/img/screenshots/builder-wand-plus-1.svg",
+        "/img/screenshots/builder-wand-plus-2.svg",
+        "/img/screenshots/builder-wand-plus-3.svg"
+      ],
+      "install_instructions": "1. Install tModLoader if you have not already.\n2. Drop BuilderWandPlus.tmod into your Mods folder.\n3. Enable the mod and reload your world.\n4. Equip the wand and press F to open the tool wheel.",
+      "download_url": "/files/builder-wand-plus.zip",
+      "file_name": "builder-wand-plus-v3.0.2.zip",
+      "file_size": 1183,
+      "author": "pixelqueen",
+      "published_at": "2026-01-29",
+      "featured": false,
+      "downloads": 25480,
+      "rating": 4.6,
+      "rating_count": 5
+    },
+    {
+      "name": "CraftEconomy Plus",
+      "slug": "crafteconomy-plus",
+      "summary": "Player shops, tax brackets, salary jobs and a live auction house for servers.",
+      "description": "Player shops, tax brackets, salary jobs and a live auction house for servers.\n\nCraftEconomy Plus gives your server a full economy loop: physical shops, a rotating auction house, salary jobs and configurable tax brackets that keep inflation in check.\n\nEverything is configurable per-world and the dashboard integrates with the major permission plugins.\n\n## Features\n- Physical and GUI player shops\n- Auction house with bids and buyouts\n- Salary jobs and daily rewards\n- Inflation controls with tax brackets\n\n## Compatibility\nBuilt for Minecraft stable branch — shop, coins, trading. Always back up your files before installing any mod.",
+      "version": "2.4.7",
+      "category": "economy",
+      "game": "Minecraft",
+      "tags": [
+        "shop",
+        "coins",
+        "trading",
+        "server"
+      ],
+      "thumbnail": "/img/thumbs/crafteconomy-plus.svg",
+      "banner": "/img/banners/crafteconomy-plus.svg",
+      "screenshots": [
+        "/img/screenshots/crafteconomy-plus-1.svg",
+        "/img/screenshots/crafteconomy-plus-2.svg",
+        "/img/screenshots/crafteconomy-plus-3.svg"
+      ],
+      "install_instructions": "1. Drop CraftEconomyPlus.jar into your server plugins/ folder.\n2. Restart the server and edit plugins/CraftEconomy/config.yml.\n3. Grant permissions with your permission plugin and run /eco setup.\n4. Create your first shop with /shop create.",
+      "download_url": "/files/crafteconomy-plus.zip",
+      "file_name": "crafteconomy-plus-v2.4.7.zip",
+      "file_size": 1238,
+      "author": "pixelqueen",
+      "published_at": "2025-12-14",
+      "featured": false,
+      "downloads": 41870,
+      "rating": 4.5,
+      "rating_count": 6
+    }
+  ]
+}

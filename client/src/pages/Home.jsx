@@ -1,0 +1,209 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from '../router';
+import { home, site } from '../data';
+import { formatCount } from '../lib';
+import { Icon, Button } from '../components/ui';
+import { ModCard, RankCard } from '../components/ModCard';
+import { SubscribeCard, CreditsBlock } from '../components/Support';
+
+function Section({ title, icon, sub, to, toLabel = 'View all', children }) {
+  return (
+    <section className="section">
+      <div className="section__head">
+        <div>
+          <h2 className="section__title">
+            <i />
+            {icon && <Icon name={icon} size={21} />}
+            {title}
+          </h2>
+          {sub && <p className="section__sub">{sub}</p>}
+        </div>
+        {to && (
+          <Link to={to} className="link row" style={{ gap: 7, fontSize: 14 }}>
+            {toLabel} <Icon name="arrowRight" size={16} />
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Hero({ stats }) {
+  const [q, setQ] = useState('');
+  const navigate = useNavigate();
+  const submit = (e) => {
+    e.preventDefault();
+    navigate(`/search${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
+  };
+  return (
+    <div className="hero">
+      <div className="container hero__inner">
+        <span className="hero__badge">
+          <i /> {site.announcement || `Live network · ${formatCount(stats.downloads)} total downloads`}
+        </span>
+        <h1 className="hero__title">
+          Discover. Download. <em>Mod. Play.</em>
+        </h1>
+        <p className="hero__sub">
+          A curated vault of performance boosters, graphic overhauls, skins and gameplay mods —
+          ready to install in one click, with no account and no ads.
+        </p>
+        <form className="hero__search" onSubmit={submit}>
+          <span style={{ display: 'grid', placeItems: 'center', paddingLeft: 10, color: 'var(--dim)' }}>
+            <Icon name="search" size={20} />
+          </span>
+          <input
+            className="input"
+            placeholder="Search mods, games, categories…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search mods"
+          />
+          <Button type="submit" variant="primary" size="lg">
+            Search
+          </Button>
+        </form>
+        <div className="hero__stats">
+          <div className="hero__stat">
+            <b>{formatCount(stats.mods)}</b>
+            <span>Mods</span>
+          </div>
+          <div className="hero__stat">
+            <b>{formatCount(stats.downloads)}</b>
+            <span>Downloads</span>
+          </div>
+          <div className="hero__stat">
+            <b>{formatCount(stats.modders)}</b>
+            <span>Modders</span>
+          </div>
+          <div className="hero__stat">
+            <b>{formatCount(stats.reviews)}</b>
+            <span>Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const navigate = useNavigate();
+  const { featured, trending, latest, popular, categories, games, stats } = home;
+
+  return (
+    <div className="page">
+      <div className="container">
+        <Hero stats={stats} />
+
+        <Section title="Browse categories" icon="layers" sub="Jump straight into the kind of mod you need" to="/mods">
+          <div className="grid-cats">
+            {categories.map((c) => (
+              <Link key={c.slug} to={`/mods?category=${c.slug}`} className="card card--hover cat-tile" style={{ ['--cat']: c.color }}>
+                <span className="cat-tile__count">{c.mod_count}</span>
+                <div className="cat-tile__icon" style={{ borderColor: c.color, boxShadow: `0 0 26px -10px ${c.color}` }}>
+                  {c.icon}
+                </div>
+                <h4>{c.name}</h4>
+                <p>{c.description}</p>
+              </Link>
+            ))}
+          </div>
+        </Section>
+
+        {featured.length > 0 && (
+          <Section title="Featured mods" icon="sparkles" sub="Hand-picked by the BPModsYT crew" to="/mods?featured=1">
+            <div className="grid-mods">
+              {featured.map((m) => (
+                <ModCard key={m.slug} mod={m} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        <Section title="Trending now" icon="trending" sub="Most downloaded across the network" to="/mods?sort=downloads">
+          <div className="grid-mods">
+            {trending.map((m, i) => (
+              <RankCard key={m.slug} mod={m} rank={i + 1} />
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Latest releases" icon="clock" sub="Fresh uploads from the community" to="/mods?sort=latest">
+          <div className="grid-mods">
+            {latest.map((m) => (
+              <ModCard key={m.slug} mod={m} />
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Popular mods" icon="trending" sub="All-time download leaders" to="/mods?sort=downloads">
+          <div className="grid-mods">
+            {popular.map((m) => (
+              <ModCard key={m.slug} mod={m} />
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Browse by game" icon="gamepad" sub="Pick your battlefield" to="/mods">
+          <div className="row row--wrap" style={{ gap: 11 }}>
+            {games.map((g) => (
+              <button key={g.slug} className="chip" onClick={() => navigate(`/mods?game=${g.slug}`)}>
+                <span style={{ fontSize: 17 }}>{g.icon}</span> {g.name}
+                <span className="dim">· {g.mod_count}</span>
+              </button>
+            ))}
+          </div>
+        </Section>
+
+        <section className="section">
+          <div className="section__head">
+            <div>
+              <h2 className="section__title">
+                <i />
+                <Icon name="heart" size={21} /> Support the channel
+              </h2>
+              <p className="section__sub">Subscribe for mod showcases, guides and giveaways</p>
+            </div>
+            <Link to="/support" className="link row" style={{ gap: 7, fontSize: 14 }}>
+              Support page <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
+          <div className="support-grid">
+            <SubscribeCard compact />
+            <CreditsBlock compact />
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="panel" style={{ textAlign: 'center', padding: '46px 26px', position: 'relative', overflow: 'hidden' }}>
+            <div
+              style={{
+                position: 'absolute',
+                inset: '-60% -20% auto -20%',
+                height: 320,
+                background: 'radial-gradient(circle at 50% 0%, rgba(123,92,255,.5), transparent 70%)',
+                pointerEvents: 'none',
+              }}
+            />
+            <h2 className="section__title center" style={{ justifyContent: 'center', position: 'relative' }}>
+              <span className="rgb-text">Ready to mod your game?</span>
+            </h2>
+            <p className="muted" style={{ maxWidth: 520, margin: '12px auto 0', position: 'relative' }}>
+              Every mod is a one-click install — no account, no fuss. Browse the vault, grab what you
+              need, and join the channel for showcases and giveaways.
+            </p>
+            <div className="row center mt-3" style={{ position: 'relative' }}>
+              <Button variant="primary" size="lg" onClick={() => navigate('/mods')} icon="grid">
+                Browse all mods
+              </Button>
+              <a className="btn btn--lg" href={site.youtube} target="_blank" rel="noopener noreferrer">
+                <Icon name="youtube" size={18} /> Subscribe on YouTube
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

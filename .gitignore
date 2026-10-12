@@ -1,0 +1,12 @@
+# Generated — always rebuilt, never commit
+node_modules/
+dist/
+.ui/
+
+# Local-only working files
+data/
+*.log
+.DS_Store
+
+# Stray project zip (do not confuse with the mod files in public/files/)
+/BPModsYT.zip
