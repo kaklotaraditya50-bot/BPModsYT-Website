@@ -217,8 +217,8 @@
     {
       "name": "Cyber Visor Crosshair",
       "slug": "cyber-visor-crosshair",
-      "summary": "",
-      "description": "",
+      "summary": "Reactive crosshair overlay for CS2 that scales with movement, firing and recoil recovery.",
+      "description": "Reactive crosshair overlay for CS2 that scales with movement, firing and recoil recovery.\n\nCyber Visor Crosshair swaps the default crosshair for a visor-style reticle that expands and contracts to match what your weapon is actually about to do, so the gap always lines up with the spread you are going to get.\n\nEverything is tuned from a small in-game panel: per-team colours, four dot styles, gap curve and a kill-confirm flash.\n\n## Features\n- Spread-reactive reticle that tracks movement and recoil\n- Per-team colours and four reticle styles\n- Hit and kill flash with opacity control\n- Scales cleanly from 4:3 to ultrawide\n\n## Compatibility\nBuilt for Counter-Strike 2 current build - reticle only, no gameplay files touched. Always back up your files before installing any mod.",
       "version": "1.1.7",
       "category": "utility",
       "game": "Counter-Strike 2",
