@@ -2,7 +2,8 @@
    (static files first, then an SPA rewrite to index.html) and reports
    console/page errors plus a text snippet per route.
 
-   usage:  npm run check:ui
+   usage:  npm run check:ui                       (against the local dist/ build)
+           BASE=https://example.com npm run check:ui   (against a deployed site)
    screenshots land in .ui/                                                    */
 const puppeteer = require('puppeteer-core');
 const http = require('http');
@@ -14,6 +15,7 @@ const DIST = path.join(ROOT, 'dist');
 const CHROME =
   process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const OUT = path.join(ROOT, '.ui');
+let SHOTS = OUT;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -65,14 +67,25 @@ const ROUTES = [
 ];
 
 (async () => {
-  if (!fs.existsSync(path.join(DIST, 'index.html'))) {
-    console.error('dist/index.html not found — run "npm run build" first.');
-    process.exit(2);
+  // BASE=https://... skips the local server and runs the same checks
+  // against a site that is already deployed.
+  const REMOTE = process.env.BASE ? process.env.BASE.replace(/\/+$/, '') : null;
+  let server = null;
+
+  if (!REMOTE) {
+    if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+      console.error('dist/index.html not found — run "npm run build" first.');
+      process.exit(2);
+    }
+    ({ server } = await serve(DIST));
   }
 
   fs.mkdirSync(OUT, { recursive: true });
-  const { server, port } = await serve(DIST);
-  const BASE = `http://127.0.0.1:${port}`;
+  const BASE = REMOTE || `http://127.0.0.1:${server.address().port}`;
+  // live runs get their own folder so they never clobber local screenshots
+  SHOTS = REMOTE ? path.join(OUT, 'live') : OUT;
+  fs.mkdirSync(SHOTS, { recursive: true });
+  console.log(`checking ${BASE}`);
 
   const browser = await puppeteer.launch({
     executablePath: CHROME,
@@ -96,7 +109,7 @@ const ROUTES = [
   const visit = async (route, name) => {
     await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 25000 });
     await new Promise((r) => setTimeout(r, 500));
-    await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: false });
+    await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: false });
     const info = await page.evaluate(() => ({
       text: (document.body.innerText || '').replace(/\s+/g, ' ').trim(),
       root: (document.getElementById('root') || {}).childElementCount || 0,
@@ -122,7 +135,7 @@ const ROUTES = [
   const detailOk = afterCard !== startUrl && afterCard.includes('/mod/');
   console.log(`${detailOk ? 'ok  ' : 'FAIL'} card -> mod detail  ${afterCard.replace(BASE, '')}`);
   if (!detailOk) fail('spa', 'clicking a mod card did not navigate');
-  await page.screenshot({ path: path.join(OUT, 'spa-mod-detail.png') });
+  await page.screenshot({ path: path.join(SHOTS, 'spa-mod-detail.png') });
 
   console.log('\n== downloads ==');
   const hrefs = await page.evaluate(() =>
@@ -192,7 +205,7 @@ const ROUTES = [
   if (missing.length) fail('credits', `footer missing: ${missing.join(', ')}`);
 
   await browser.close();
-  server.close();
+  if (server) server.close();
 
   console.log('\n== errors ==');
   if (!errors.length) console.log('none');
