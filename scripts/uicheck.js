@@ -199,8 +199,10 @@ const ROUTES = [
   console.log('\n== footer credits ==');
   await page.goto(BASE + '/', { waitUntil: 'networkidle2' });
   const footer = await page.evaluate(() => (document.querySelector('footer') || {}).innerText || '');
+  // case-insensitive: the design uppercases a lot of labels now
+  const hay = footer.toLowerCase();
   const credits = ['JatinGamerZ', 'OG BAAZIGAR', 'TRG MEGAMII', 'Copyright'];
-  const missing = credits.filter((c) => !footer.includes(c));
+  const missing = credits.filter((c) => !hay.includes(c.toLowerCase()));
   console.log(`${missing.length ? 'FAIL' : 'ok  '} credits in footer`);
   if (missing.length) fail('credits', `footer missing: ${missing.join(', ')}`);
 

@@ -96,6 +96,36 @@ export default function Home() {
       <div className="container">
         <Hero stats={stats} />
 
+        {featured.length > 0 && (
+          <div className="home-split">
+            <Section
+              title="Featured"
+              icon="sparkles"
+              sub="Hand-picked by the BPModsYT crew"
+              to="/mods?featured=1"
+            >
+              <div className="grid-mods grid-mods--tight">
+                {featured.map((m) => (
+                  <ModCard key={m.slug} mod={m} />
+                ))}
+              </div>
+            </Section>
+
+            <Section
+              title="Top downloaded"
+              icon="trending"
+              sub="Most downloaded across the network"
+              to="/mods?sort=downloads"
+            >
+              <div className="stack" style={{ gap: 12 }}>
+                {trending.map((m, i) => (
+                  <RankCard key={m.slug} mod={m} rank={i + 1} />
+                ))}
+              </div>
+            </Section>
+          </div>
+        )}
+
         <Section title="Browse categories" icon="layers" sub="Jump straight into the kind of mod you need" to="/mods">
           <div className="grid-cats">
             {categories.map((c) => (
@@ -107,24 +137,6 @@ export default function Home() {
                 <h4>{c.name}</h4>
                 <p>{c.description}</p>
               </Link>
-            ))}
-          </div>
-        </Section>
-
-        {featured.length > 0 && (
-          <Section title="Featured mods" icon="sparkles" sub="Hand-picked by the BPModsYT crew" to="/mods?featured=1">
-            <div className="grid-mods">
-              {featured.map((m) => (
-                <ModCard key={m.slug} mod={m} />
-              ))}
-            </div>
-          </Section>
-        )}
-
-        <Section title="Trending now" icon="trending" sub="Most downloaded across the network" to="/mods?sort=downloads">
-          <div className="grid-mods">
-            {trending.map((m, i) => (
-              <RankCard key={m.slug} mod={m} rank={i + 1} />
             ))}
           </div>
         </Section>
