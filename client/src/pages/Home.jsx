@@ -49,20 +49,31 @@ function Hero({ stats }) {
           A curated vault of performance boosters, graphic overhauls, skins and gameplay mods —
           ready to install in one click, with no account and no ads.
         </p>
-        <form className="hero__search" onSubmit={submit}>
-          <span style={{ display: 'grid', placeItems: 'center', paddingLeft: 10, color: 'var(--dim)' }}>
-            <Icon name="search" size={20} />
-          </span>
-          <input
-            className="input"
-            placeholder="Search mods, games, categories…"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            aria-label="Search mods"
-          />
-          <Button type="submit" variant="primary" size="lg">
-            Search
-          </Button>
+        <form className="term hero__search" onSubmit={submit}>
+          <div className="term__bar">
+            <span className="term__dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="term__title">root@bpmodsyt: ~/vault — search.sh</span>
+            <span className="term__tag">TLS 1.3 · SECURE</span>
+          </div>
+          <div className="term__body">
+            <span className="term__prompt" aria-hidden="true">
+              $
+            </span>
+            <input
+              className="input"
+              placeholder="find /vault -type mod -name &quot;*&quot;"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search mods"
+            />
+            <Button type="submit" variant="primary" size="lg">
+              Exec
+            </Button>
+          </div>
         </form>
         <div className="hero__stats">
           <div className="hero__stat">

@@ -94,6 +94,12 @@ const ROUTES = [
   });
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 1000 });
+  // headless Chrome reports prefers-reduced-motion: reduce by default, which
+  // would hide the animated backdrop from every screenshot. Shoot as a
+  // normal-motion user so the screenshots show what people actually see.
+  await page.emulateMediaFeatures([
+    { name: 'prefers-reduced-motion', value: 'no-preference' },
+  ]);
 
   const errors = [];
   const fail = (tag, msg) => errors.push(`[${tag}] ${msg}`);
