@@ -3,6 +3,7 @@ import { Link, useRouter } from '../router';
 import { site, stats } from '../data';
 import { toast } from '../store';
 import { Icon, Button } from './ui';
+import BootLog from './BootLog';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', icon: 'home' },
@@ -19,10 +20,17 @@ function isActive(path, to) {
 }
 
 export function Brand({ style }) {
+  const label = site.name || 'OG BAAZIGAR';
   return (
-    <Link to="/" className="brand" style={style} aria-label={`${site.name || 'OG BAAZIGAR'} home`}>
-      <span className="brand__mark">OG</span>
-      <span className="brand__text">
+    <Link to="/" className="brand" style={style} aria-label={`${label} home`}>
+      <span className="brand__mark">
+        <svg className="brand__ring" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20.5" stroke="currentColor" strokeWidth="1.6" strokeDasharray="5 7" />
+        </svg>
+        <i className="brand__scan" aria-hidden="true" />
+        <b className="brand__mark-text">OG</b>
+      </span>
+      <span className="brand__text" data-text={label}>
         OG <span>BAAZIGAR</span>
       </span>
     </Link>
@@ -103,6 +111,21 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
+          <div className="footer__term">
+            <div className="term__bar">
+              <span className="term__dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="term__title">system status</span>
+              <span className="term__tag">ONLINE</span>
+            </div>
+            <div className="footer__term-body">
+              <BootLog />
+            </div>
+          </div>
+
           <div>
             <Brand style={{ marginBottom: 14 }} />
             <p className="muted" style={{ maxWidth: 360, fontSize: 14 }}>

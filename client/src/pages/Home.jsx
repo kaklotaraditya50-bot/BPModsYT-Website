@@ -5,6 +5,8 @@ import { formatCount } from '../lib';
 import { Icon, Button } from '../components/ui';
 import { ModCard, RankCard } from '../components/ModCard';
 import { SubscribeCard, CreditsBlock } from '../components/Support';
+import HeroGrid from '../components/HeroGrid';
+import HeroCgi from '../components/HeroCgi';
 
 function Section({ title, icon, sub, to, toLabel = 'View all', children }) {
   return (
@@ -38,11 +40,13 @@ function Hero({ stats }) {
   };
   return (
     <div className="hero">
+      <HeroGrid />
+      <HeroCgi />
       <div className="container hero__inner">
         <span className="hero__badge">
           <i /> {site.announcement || `Live network · ${formatCount(stats.downloads)} total downloads`}
         </span>
-        <h1 className="hero__title">
+        <h1 className="hero__title glitch" data-text="Discover. Download. Mod. Play.">
           Discover. Download. <em>Mod. Play.</em>
         </h1>
         <p className="hero__sub">

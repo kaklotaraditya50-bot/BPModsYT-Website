@@ -56,6 +56,12 @@ const P = {
   youtube: <><rect x="2.5" y="5.5" width="19" height="13" rx="3.6" /><path d="m10.2 9.4 5 2.6-5 2.6z" /></>,
   play: <><circle cx="12" cy="12" r="9" /><path d="M10 8.6 15.4 12 10 15.4z" /></>,
   share: <><circle cx="18" cy="5.5" r="2.8" /><circle cx="6" cy="12" r="2.8" /><circle cx="18" cy="18.5" r="2.8" /><path d="m8.5 10.6 7-3.6M8.5 13.4l7 3.6" /></>,
+  terminal: <><rect x="2.5" y="4" width="19" height="16" rx="2.5" /><path d="m7 9.5 3 2.5-3 2.5" /><path d="M12.5 15h4.5" /></>,
+  skull: <><path d="M12 2.5a8 8 0 0 0-8 8c0 2.6 1.2 4.4 2.6 5.6.5.4.9 1 .9 1.7v1.7h9v-1.7c0-.7.4-1.3.9-1.7C18.8 14.9 20 13.1 20 10.5a8 8 0 0 0-8-8z" /><circle cx="9" cy="11" r="1.8" /><circle cx="15" cy="11" r="1.8" /><path d="M12 14.2v2.2" /></>,
+  code: <><path d="m8.5 8-4.5 4 4.5 4" /><path d="m15.5 8 4.5 4-4.5 4" /><path d="m13.5 5-3 14" /></>,
+  radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><path d="m12 12 6.4-6.4" /><circle cx="12" cy="12" r="1" /></>,
+  bug: <><path d="M8.5 8a3.5 3.5 0 0 1 7 0" /><rect x="7" y="8" width="10" height="11" rx="5" /><path d="M7 12.5H3.5M17 12.5h3.5M7.5 17H4.5M16.5 17h3M8 8.5 5.5 6M16 8.5 18.5 6" /></>,
+  key: <><circle cx="8" cy="14.5" r="4.5" /><path d="m11.5 11.5 8-8" /><path d="m16.5 6.5 2.5 2.5" /><path d="m19 4 2 2" /></>,
 };
 
 export function Icon({ name, size = 18, className = '', strokeWidth = 2 }) {
@@ -334,7 +340,9 @@ export function PageHead({ badge, title, children, actions }) {
       <div className="row spread row--wrap">
         <div>
           {badge && <span className="badge badge--rgb">{badge}</span>}
-          <h1>{title}</h1>
+          <h1 className="glitch" data-text={String(title)}>
+            {title}
+          </h1>
           {children}
         </div>
         {actions && <div className="row row--wrap">{actions}</div>}
