@@ -4,18 +4,29 @@ import { Icon, Button, Skeleton } from './ui';
 
 const FALLBACK_AVATAR = 'https://www.google.com/s2/favicons?domain=youtube.com&sz=256';
 
+const SUB_KEY = 'ogbaazigar_subscribed';
+/* flag written before the brand rename — kept only so it can be carried over */
+const LEGACY_SUB_KEY = 'bpmodsyt_subscribed';
+
 /** True once the visitor has clicked Subscribe (remembered on this device only). */
 function useSubscribed() {
   const [subscribed, setSubscribed] = useState(() => {
     try {
-      return localStorage.getItem('bpmodsyt_subscribed') === '1';
+      if (localStorage.getItem(SUB_KEY) === '1') return true;
+      if (localStorage.getItem(LEGACY_SUB_KEY) === '1') {
+        localStorage.setItem(SUB_KEY, '1');
+        localStorage.removeItem(LEGACY_SUB_KEY);
+        return true;
+      }
+      return false;
     } catch (_) {
       return false;
     }
   });
   const subscribe = () => {
     try {
-      localStorage.setItem('bpmodsyt_subscribed', '1');
+      localStorage.setItem(SUB_KEY, '1');
+      localStorage.removeItem(LEGACY_SUB_KEY);
     } catch (_) {}
     setSubscribed(true);
     window.open(site.youtube || channel.url, '_blank', 'noopener,noreferrer');
@@ -75,7 +86,7 @@ export function SubscribeCard({ compact = false }) {
       </div>
 
       <p className="sub-card__foot">
-        <Icon name="heart" size={14} /> Support with love — every subscription keeps BPModsYT growing.
+        <Icon name="heart" size={14} /> Support with love — every subscription keeps OG BAAZIGAR growing.
       </p>
     </div>
   );

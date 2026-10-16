@@ -1,8 +1,8 @@
 {
-  "name": "bpmodsyt",
+  "name": "og-baazigar-store",
   "version": "2.0.0",
   "private": true,
-  "description": "BPModsYT - Discover. Download. Mod. Play. A static liquid-glass mods store powered by content/mods.json.",
+  "description": "OG BAAZIGAR - Discover. Download. Mod. Play. A static hacker-terminal mods store powered by content/mods.json.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

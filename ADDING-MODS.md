@@ -1,4 +1,4 @@
-# How to add a mod to BPModsYT
+# How to add a mod to OG BAAZIGAR
 
 There is **no database and no admin panel**. The whole store is one file:
 

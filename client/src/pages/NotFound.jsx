@@ -9,7 +9,7 @@ export default function NotFound() {
       <Empty
         icon="search"
         title="404 — page not found"
-        text="That link does not exist on BPModsYT. It may have been renamed, unpublished or never existed."
+        text="That link does not exist on OG BAAZIGAR. It may have been renamed, unpublished or never existed."
         action={
           <div className="row center">
             <Button variant="primary" icon="home" onClick={() => navigate('/')}>
@@ -22,7 +22,7 @@ export default function NotFound() {
         }
       />
       <p className="tiny dim" style={{ textAlign: 'center', marginTop: 22 }}>
-        <Icon name="info" size={13} /> Error 404 · BPModsYT
+        <Icon name="info" size={13} /> Error 404 · OG BAAZIGAR
       </p>
     </div>
   );

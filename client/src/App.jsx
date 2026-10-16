@@ -37,7 +37,7 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    document.title = site.name ? `${site.name} — ${site.tagline || 'Discover. Download. Mod. Play.'}` : 'BPModsYT';
+    document.title = site.name ? `${site.name} — ${site.tagline || 'Discover. Download. Mod. Play.'}` : 'OG BAAZIGAR';
   }, []);
 
   return (

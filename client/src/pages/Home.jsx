@@ -56,7 +56,7 @@ function Hero({ stats }) {
               <i />
               <i />
             </span>
-            <span className="term__title">root@bpmodsyt: ~/vault — search.sh</span>
+            <span className="term__title">root@ogbaazigar: ~/vault — search.sh</span>
             <span className="term__tag">TLS 1.3 · SECURE</span>
           </div>
           <div className="term__body">
@@ -112,7 +112,7 @@ export default function Home() {
             <Section
               title="Featured"
               icon="sparkles"
-              sub="Hand-picked by the BPModsYT crew"
+              sub="Hand-picked by the OG BAAZIGAR crew"
               to="/mods?featured=1"
             >
               <div className="grid-mods grid-mods--tight">

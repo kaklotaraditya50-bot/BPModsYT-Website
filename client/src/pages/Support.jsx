@@ -18,7 +18,7 @@ export default function Support() {
         }
       >
         <p className="muted" style={{ maxWidth: 640 }}>
-          BPModsYT is built with love by the community. Subscribing to our YouTube channel is the
+          OG BAAZIGAR is built with love by the community. Subscribing to our YouTube channel is the
           fastest way to support us — you get mod showcases, install guides and giveaways, we get
           the motivation to keep shipping.
         </p>
@@ -86,7 +86,7 @@ export default function Support() {
             </span>
             <h4>Share the store</h4>
             <p className="muted small">
-              Send BPModsYT to your squad — {formatCount(stats.mods)} mods and{' '}
+              Send OG BAAZIGAR to your squad — {formatCount(stats.mods)} mods and{' '}
               {formatCount(stats.downloads)} downloads and counting. Every share pushes the network
               forward.
             </p>
@@ -123,7 +123,7 @@ export default function Support() {
             <span className="rgb-text">Credits & copyright</span>
           </h2>
           <p className="muted" style={{ maxWidth: 560, margin: '12px auto 0' }}>
-            BPModsYT is a community showcase. Huge thanks to everyone who wrote code, designed
+            OG BAAZIGAR is a community showcase. Huge thanks to everyone who wrote code, designed
             artwork, tested builds and pushed the project forward.
           </p>
           <div style={{ maxWidth: 560, margin: '22px auto 0', textAlign: 'left' }}>

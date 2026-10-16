@@ -20,10 +20,10 @@ function isActive(path, to) {
 
 export function Brand({ style }) {
   return (
-    <Link to="/" className="brand" style={style} aria-label={`${site.name || 'BPModsYT'} home`}>
-      <span className="brand__mark">BP</span>
+    <Link to="/" className="brand" style={style} aria-label={`${site.name || 'OG BAAZIGAR'} home`}>
+      <span className="brand__mark">OG</span>
       <span className="brand__text">
-        BP<span>Mods</span>YT
+        OG <span>BAAZIGAR</span>
       </span>
     </Link>
   );

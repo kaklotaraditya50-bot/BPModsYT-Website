@@ -245,7 +245,7 @@ export default function ModDetail({ slug }) {
               </div>
               <div className="grow" style={{ minWidth: 220 }}>
                 <p className="small muted" style={{ margin: 0 }}>
-                  Ratings are curated by the BPModsYT team from the YouTube showcase of this mod.
+                  Ratings are curated by the OG BAAZIGAR team from the YouTube showcase of this mod.
                   Want to share your own? Leave a comment on the video.
                 </p>
                 <a
