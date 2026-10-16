@@ -9,26 +9,35 @@ const LINES = [
   '> ACCESS GRANTED',
 ];
 
+const TOTAL = LINES.join('').length;
 const CHARS = 26; // typewriter step, in characters
 
-/* A small terminal boot log that types itself out. Decorative only — under
-   reduced motion it just prints the finished lines with no animation. */
+const prefersReduced = () => {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (_) {
+    return false;
+  }
+};
+
+/* A small terminal boot log that types itself out. Under reduced motion it
+   prints the finished lines straight away — the log is content, so it must
+   never be left blank. */
 export default function BootLog() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(() => (prefersReduced() ? TOTAL : 0));
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (prefersReduced()) return undefined;
     let n = 0;
-    const total = LINES.join('').length + LINES.length;
     const id = setInterval(() => {
       n += CHARS;
       setStep(n);
-      if (n >= total) clearInterval(id);
+      if (n >= TOTAL) clearInterval(id);
     }, 90);
     return () => clearInterval(id);
   }, []);
 
-  let budget = step;
+  let budget = Math.min(step, TOTAL);
   const shown = [];
   for (const line of LINES) {
     if (budget <= 0) break;

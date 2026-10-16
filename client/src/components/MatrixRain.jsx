@@ -185,16 +185,31 @@ export default function MatrixRain() {
       }
     };
 
-    /* ------------------------------------------------------------ reduced */
+    /* ------------------------------------------------------------ reduced
+       Freeze a full-density field rather than a near-empty one, so reduced
+       motion still looks like the site it is supposed to be. */
     if (reduced) {
       const h = window.innerHeight;
-      drops = drops.map(() => rand(0, h / COL));
-      codes = Array.from({ length: 6 }, () => ({
+      ctx.font = `${COL}px 'JetBrains Mono', ui-monospace, monospace`;
+      ctx.textBaseline = 'top';
+      for (let i = 0; i < cols; i++) {
+        const x = i * COL;
+        const top = rand(-4, h / COL);
+        const len = 5 + ((Math.random() * 9) | 0);
+        for (let k = 0; k < len; k++) {
+          const y = (top - k) * COL;
+          if (y < -COL || y > h) continue;
+          if (k === 0) ctx.fillStyle = 'rgba(220, 255, 225, 0.9)';
+          else ctx.fillStyle = `rgba(0, 255, 65, ${0.12 + (1 - k / len) * 0.46})`;
+          ctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], x, y);
+        }
+      }
+
+      codes = Array.from({ length: 5 }, () => ({
         x: Math.floor(rand(0, Math.max(1, cols - 34))) * COL,
-        y: rand(-6, h / COL - 2),
+        y: rand(0, h / COL - 2),
         text: CODE_LINES[(Math.random() * CODE_LINES.length) | 0],
       }));
-      drawGlyphs();
       drawCodes();
       drawRadar(2.1);
       return () => window.removeEventListener('resize', resize);

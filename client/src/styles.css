@@ -1228,15 +1228,6 @@ select {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .matrix {
-    display: none;
-  }
-  .term__prompt::after {
-    animation: none;
-  }
-}
-
 .hero__search {
   margin: 38px auto 0;
   max-width: 740px;
@@ -2918,6 +2909,9 @@ select {
   width: 108px;
   height: 108px;
   transform-style: preserve-3d;
+  /* base pose === the keyframe start, so the cube never collapses to a flat
+     square when the animation is switched off */
+  transform: rotateX(-24deg) rotateY(34deg);
   animation: cubeSpin 36s linear infinite;
   opacity: 0.5;
 }
@@ -2948,10 +2942,10 @@ select {
 }
 @keyframes cubeSpin {
   from {
-    transform: rotateX(-24deg) rotateY(0deg);
+    transform: rotateX(-24deg) rotateY(34deg);
   }
   to {
-    transform: rotateX(-24deg) rotateY(360deg);
+    transform: rotateX(-24deg) rotateY(394deg);
   }
 }
 
@@ -3117,6 +3111,8 @@ select {
   position: absolute;
   left: 0;
   right: 0;
+  /* resting position when the sweep is switched off */
+  top: 28%;
   height: 45%;
   background: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.45), transparent);
   animation: brandScan 3.6s linear infinite;
@@ -3257,6 +3253,10 @@ select {
 
 /* ------------------------------------------------------ motion preference */
 
+/* Windows reports `reduce` whenever "Animation effects" is off in
+   Settings > Accessibility, so this branch is what a lot of desktops get.
+   The contract is: stop the MOVEMENT, never remove the ART — the rain, the
+   grid, the radar and the cube all stay on screen, just frozen. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3265,5 +3265,67 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* the canvas keeps its static frame — it must not be hidden */
+  .matrix {
+    display: block !important;
+  }
+
+  /* the VHS bar only exists as movement; frozen in place it would read as
+     a stray grey band across the page */
+  .vhs-bar {
+    display: none;
+  }
+
+  .term__prompt::after,
+  .bootlog__caret {
+    animation: none;
+    opacity: 1;
+  }
+
+  .brand__scan {
+    animation: none;
+    top: 28%;
+    opacity: 0.75;
+  }
+
+  .brand__ring,
+  .reticle__ring,
+  .radar__sweep {
+    animation: none;
+  }
+
+  /* hueShift gradients finish on their tail colour (flat green) when the
+     shift is cut — hold them mid-ramp so the amber/red accent survives */
+  .rgb-text,
+  .btn--primary,
+  .btn--primary:hover,
+  .badge--rgb,
+  .nav::after,
+  .brand__text span,
+  .nav__link.is-active::after,
+  .hero__title em,
+  .mod-card__title a:hover,
+  .rank-card__no,
+  .pagination button.is-active,
+  .tabs button.is-active,
+  .footer::before {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  /* hover still gives the chromatic split — user-initiated, no flicker */
+  .glitch:hover::before,
+  .brand:hover .brand__text::before {
+    opacity: 0.75;
+    transform: translate(-2px, 0);
+    animation: none;
+  }
+  .glitch:hover::after,
+  .brand:hover .brand__text::after {
+    opacity: 0.75;
+    transform: translate(2px, 0);
+    animation: none;
   }
 }
