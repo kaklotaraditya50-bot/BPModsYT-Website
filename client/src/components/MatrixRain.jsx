@@ -121,11 +121,14 @@ export default function MatrixRain() {
     const drawRadar = (angle) => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const cx = w - RADAR_R - 26;
-      const cy = h - RADAR_R - 26;
-      const r = RADAR_R;
+      /* phones: shrink and dim it so it never sits on top of the stat grid */
+      const small = w < 760;
+      const r = small ? RADAR_R * 0.6 : RADAR_R;
+      const cx = w - r - (small ? 8 : 26);
+      const cy = h - r - (small ? 8 : 26);
 
       ctx.save();
+      ctx.globalAlpha = small ? 0.5 : 1;
       ctx.lineWidth = 1;
       for (const k of [1, 0.66, 0.33]) {
         ctx.strokeStyle = 'rgba(0, 255, 65, 0.13)';
@@ -156,33 +159,6 @@ export default function MatrixRain() {
       ctx.lineTo(r, 0);
       ctx.stroke();
       ctx.restore();
-    };
-
-    const drawGlitch = (now) => {
-      const cycle = 7000;
-      const phase = now % cycle;
-      if (phase > 380) return;
-      const w = window.innerWidth;
-
-      for (let b = 0; b < 3; b++) {
-        const y = ((now * 0.9 + b * 331) % window.innerHeight) | 0;
-        const hgt = 6 + ((b * 7) % 14);
-        ctx.fillStyle = b % 2 ? 'rgba(0, 255, 65, 0.1)' : 'rgba(255, 45, 45, 0.1)';
-        ctx.fillRect(0, y, w, hgt);
-        ctx.fillStyle = 'rgba(220, 255, 225, 0.16)';
-        ctx.fillRect(0, y, w, 1);
-
-        ctx.font = `${COL}px 'JetBrains Mono', ui-monospace, monospace`;
-        ctx.textBaseline = 'top';
-        for (let i = 0; i < 46; i++) {
-          const x = ((i * 37 + b * 91) % w) | 0;
-          const g = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-          ctx.fillStyle = 'rgba(255, 45, 45, 0.5)';
-          ctx.fillText(g, x - 3, y + 2);
-          ctx.fillStyle = 'rgba(0, 255, 65, 0.5)';
-          ctx.fillText(g, x + 3, y + 2);
-        }
-      }
     };
 
     /* ------------------------------------------------------------ reduced
@@ -235,7 +211,6 @@ export default function MatrixRain() {
       drawCodes();
       stepCodes();
       drawRadar(now * 0.0011);
-      drawGlitch(now);
 
       raf = requestAnimationFrame(frame);
     };

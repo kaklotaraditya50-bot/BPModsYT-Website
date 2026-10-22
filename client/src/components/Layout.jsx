@@ -30,7 +30,7 @@ export function Brand({ style }) {
         <i className="brand__scan" aria-hidden="true" />
         <b className="brand__mark-text">OG</b>
       </span>
-      <span className="brand__text" data-text={label}>
+      <span className="brand__text">
         OG <span>BAAZIGAR</span>
       </span>
     </Link>
@@ -93,6 +93,20 @@ export function Navbar() {
           </div>
         </div>
       )}
+
+      {/* iOS-style floating glass tab bar — the mobile/landscape primary nav */}
+      <nav className="tabbar" aria-label="Sections">
+        {NAV_LINKS.map((l) => (
+          <Link
+            key={l.to}
+            to={l.to}
+            className={`tabbar__item ${isActive(path, l.to) ? 'is-active' : ''}`}
+          >
+            <Icon name={l.icon} size={19} />
+            <span>{l.label}</span>
+          </Link>
+        ))}
+      </nav>
     </>
   );
 }

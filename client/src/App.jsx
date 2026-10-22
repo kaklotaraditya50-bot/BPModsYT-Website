@@ -50,7 +50,6 @@ export default function App() {
       <MatrixRain />
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
-      <div className="vhs-bar" aria-hidden="true" />
       {site.announcement && (
         <div className="announce">
           <Icon name="sparkles" size={14} />

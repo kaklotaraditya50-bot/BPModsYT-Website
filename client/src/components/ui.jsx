@@ -340,9 +340,7 @@ export function PageHead({ badge, title, children, actions }) {
       <div className="row spread row--wrap">
         <div>
           {badge && <span className="badge badge--rgb">{badge}</span>}
-          <h1 className="glitch" data-text={String(title)}>
-            {title}
-          </h1>
+          <h1>{title}</h1>
           {children}
         </div>
         {actions && <div className="row row--wrap">{actions}</div>}

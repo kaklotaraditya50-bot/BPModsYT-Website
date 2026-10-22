@@ -46,7 +46,7 @@ function Hero({ stats }) {
         <span className="hero__badge">
           <i /> {site.announcement || `Live network · ${formatCount(stats.downloads)} total downloads`}
         </span>
-        <h1 className="hero__title glitch" data-text="Discover. Download. Mod. Play.">
+        <h1 className="hero__title">
           Discover. Download. <em>Mod. Play.</em>
         </h1>
         <p className="hero__sub">
