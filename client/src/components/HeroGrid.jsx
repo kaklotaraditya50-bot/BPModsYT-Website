@@ -1,8 +1,15 @@
 import React, { useEffect, useRef } from 'react';
+import { useTier } from '../fx';
 
 /* Hand-written WebGL "cyber horizon" for the hero.
    No three.js — the whole shader is a few dozen lines and keeps the bundle
-   where it is. Renders nothing at all if WebGL is unavailable. */
+   where it is. Renders nothing at all if WebGL is unavailable.
+
+   Cost is tiered, because a fullscreen shader is exactly the sort of thing
+   that eats a phone: `high` runs native resolution at 60, `mid` caps at 1.25x
+   and 30fps, `low` renders at 0.7x scale and 20fps. Every tier also stops
+   drawing entirely when the hero scrolls out of view or the tab hides —
+   nobody is looking at it then. */
 
 const VERT = `
 attribute vec2 a_pos;
@@ -69,12 +76,20 @@ function compile(gl, type, src) {
   return s;
 }
 
+/** Resolution + frame budget for a tier. */
+const PLAN = {
+  high: { scale: 1, maxDpr: 2, minFrameMs: 0 },
+  mid: { scale: 1, maxDpr: 1.25, minFrameMs: 32 },
+  low: { scale: 0.7, maxDpr: 1, minFrameMs: 48 },
+};
+
 export default function HeroGrid() {
   const ref = useRef(null);
+  const tier = useTier();
 
   useEffect(() => {
     const cv = ref.current;
-    if (!cv) return;
+    if (!cv) return undefined;
 
     const gl = cv.getContext('webgl', {
       alpha: true,
@@ -82,17 +97,17 @@ export default function HeroGrid() {
       premultipliedAlpha: true,
       powerPreference: 'low-power',
     });
-    if (!gl) return; // no WebGL — leave the canvas blank
+    if (!gl) return undefined; // no WebGL — leave the canvas blank
 
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
+    if (!vs || !fs) return undefined;
 
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return undefined;
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();
@@ -105,12 +120,17 @@ export default function HeroGrid() {
     const uRes = gl.getUniformLocation(prog, 'u_res');
     const uTime = gl.getUniformLocation(prog, 'u_time');
 
+    const plan = PLAN[tier] || PLAN.mid;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let raf = 0;
-    let running = true;
-    let t0 = performance.now();
+    let running = false;
+    let inView = true;
+    let lastDraw = 0;
+    const t0 = performance.now(); // never reset — time flows across pauses
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, plan.maxDpr) * plan.scale;
       const w = cv.clientWidth || window.innerWidth;
       const h = cv.clientHeight || window.innerHeight;
       cv.width = Math.max(1, Math.floor(w * dpr));
@@ -118,49 +138,64 @@ export default function HeroGrid() {
       gl.viewport(0, 0, cv.width, cv.height);
     };
 
-    const draw = () => {
+    const draw = (now) => {
+      if (plan.minFrameMs && now - lastDraw < plan.minFrameMs) return;
+      lastDraw = now;
       gl.uniform2f(uRes, cv.width, cv.height);
-      gl.uniform1f(uTime, (performance.now() - t0) / 1000);
+      gl.uniform1f(uTime, (now - t0) / 1000);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
-    const frame = () => {
+    const frame = (now) => {
       if (!running) return;
-      draw();
       raf = requestAnimationFrame(frame);
+      draw(now || performance.now());
     };
 
-    const onVis = () => {
-      if (document.hidden) {
+    /* runs only when the hero is on screen AND the tab is showing */
+    const sync = () => {
+      const should = inView && !document.hidden && !reduced;
+      if (should && !running) {
+        running = true;
+        frame(performance.now());
+      } else if (!should && running) {
         running = false;
         cancelAnimationFrame(raf);
-      } else if (!running) {
-        running = true;
-        t0 = performance.now();
-        frame();
       }
     };
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     resize();
     window.addEventListener('resize', resize);
 
-    if (reduced) draw();
-    else frame();
+    if (reduced) draw(performance.now());
+    else sync();
 
-    document.addEventListener('visibilitychange', onVis);
+    document.addEventListener('visibilitychange', sync);
+
+    let io;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          sync();
+        },
+        { rootMargin: '160px' }
+      );
+      io.observe(cv);
+    }
 
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      if (io) io.disconnect();
       window.removeEventListener('resize', resize);
-      document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('visibilitychange', sync);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
       gl.deleteBuffer(buf);
     };
-  }, []);
+  }, [tier]);
 
   return <canvas ref={ref} className="hero__grid" aria-hidden="true" />;
 }

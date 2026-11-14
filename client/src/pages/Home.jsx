@@ -7,10 +7,12 @@ import { ModCard, RankCard } from '../components/ModCard';
 import { SubscribeCard, CreditsBlock } from '../components/Support';
 import HeroGrid from '../components/HeroGrid';
 import HeroCgi from '../components/HeroCgi';
+import HeroScene from '../components/HeroScene';
+import { Reveal } from '../fx';
 
 function Section({ title, icon, sub, to, toLabel = 'View all', children }) {
   return (
-    <section className="section">
+    <Reveal as="section" className="section">
       <div className="section__head">
         <div>
           <h2 className="section__title">
@@ -27,11 +29,11 @@ function Section({ title, icon, sub, to, toLabel = 'View all', children }) {
         )}
       </div>
       {children}
-    </section>
+    </Reveal>
   );
 }
 
-function Hero({ stats }) {
+function Hero({ stats, cards }) {
   const [q, setQ] = useState('');
   const navigate = useNavigate();
   const submit = (e) => {
@@ -41,6 +43,7 @@ function Hero({ stats }) {
   return (
     <div className="hero">
       <HeroGrid />
+      <HeroScene items={cards} />
       <HeroCgi />
       <div className="container hero__inner">
         <span className="hero__badge">
@@ -109,7 +112,7 @@ export default function Home() {
   return (
     <div className="page">
       <div className="container">
-        <Hero stats={stats} />
+        <Hero stats={stats} cards={[...featured, ...latest, ...popular]} />
 
         {featured.length > 0 && (
           <div className="home-split">
@@ -183,7 +186,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <section className="section">
+        <Reveal as="section" className="section">
           <div className="section__head">
             <div>
               <h2 className="section__title">
@@ -200,9 +203,9 @@ export default function Home() {
             <SubscribeCard compact />
             <CreditsBlock compact />
           </div>
-        </section>
+        </Reveal>
 
-        <section className="section">
+        <Reveal as="section" className="section">
           <div className="panel" style={{ textAlign: 'center', padding: '46px 26px', position: 'relative', overflow: 'hidden' }}>
             <div
               style={{
@@ -229,7 +232,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </section>
+        </Reveal>
       </div>
     </div>
   );

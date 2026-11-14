@@ -4,6 +4,7 @@ import { channel, site, stats } from '../data';
 import { formatCount } from '../lib';
 import { Icon, PageHead } from '../components/ui';
 import { SubscribeCard, CreditsBlock } from '../components/Support';
+import { Reveal } from '../fx';
 
 export default function Support() {
   return (
@@ -24,12 +25,14 @@ export default function Support() {
         </p>
       </PageHead>
 
-      <div className="support-grid">
-        <SubscribeCard />
-        <CreditsBlock />
-      </div>
+      <Reveal>
+        <div className="support-grid">
+          <SubscribeCard />
+          <CreditsBlock />
+        </div>
+      </Reveal>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="section__head">
           <div>
             <h2 className="section__title">
@@ -115,9 +118,9 @@ export default function Support() {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="panel" style={{ textAlign: 'center', padding: '40px 24px' }}>
           <h2 className="section__title center" style={{ justifyContent: 'center' }}>
             <span className="rgb-text">Credits & copyright</span>
@@ -130,7 +133,7 @@ export default function Support() {
             <CreditsBlock />
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from '../router';
 import { categories, games, queryMods, getAuthor, mods } from '../data';
 import { Icon, Empty, Pagination, Button, PageHead } from '../components/ui';
 import { ModCard } from '../components/ModCard';
+import { Reveal } from '../fx';
 
 const SORTS = [
   ['latest', 'Newest first'],
@@ -62,28 +63,30 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
 
   return (
     <div className="page container">
-      <PageHead
-        badge={badge}
-        title={title}
-        actions={
-          <div className="stat-inline">
-            <div>
-              <b>{result.total}</b>
-              <span>Results</span>
+      <Reveal>
+        <PageHead
+          badge={badge}
+          title={title}
+          actions={
+            <div className="stat-inline">
+              <div>
+                <b>{result.total}</b>
+                <span>Results</span>
+              </div>
             </div>
-          </div>
-        }
-      >
-        {authorInfo ? (
-          <p>
-            {authorInfo.bio || `Mods published by ${authorInfo.username}.`} {authorInfo.role}
-          </p>
-        ) : q ? (
-          <p>Showing results for “{q}”</p>
-        ) : (
-          <p>Filter by category, game and popularity — everything is downloadable in one click.</p>
-        )}
-      </PageHead>
+          }
+        >
+          {authorInfo ? (
+            <p>
+              {authorInfo.bio || `Mods published by ${authorInfo.username}.`} {authorInfo.role}
+            </p>
+          ) : q ? (
+            <p>Showing results for “{q}”</p>
+          ) : (
+            <p>Filter by category, game and popularity — everything is downloadable in one click.</p>
+          )}
+        </PageHead>
+      </Reveal>
 
       <div className="filters glass" style={{ marginTop: 22 }}>
         <span className="input-icon">
@@ -174,11 +177,13 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
               Page {result.page} of {result.pages}
             </span>
           </div>
-          <div className="grid-mods">
-            {result.items.map((m) => (
-              <ModCard key={m.slug} mod={m} />
-            ))}
-          </div>
+          <Reveal key={`${q}|${category}|${game}|${author}|${sort}|${page}`}>
+            <div className="grid-mods">
+              {result.items.map((m) => (
+                <ModCard key={m.slug} mod={m} />
+              ))}
+            </div>
+          </Reveal>
           <Pagination
             page={result.page}
             pages={result.pages}

@@ -1239,7 +1239,7 @@ select {
 .hero__search {
   position: relative;
   display: block;
-  background: rgba(4, 10, 6, 0.6);
+  background: rgba(4, 10, 6, 0.7);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -3440,5 +3440,414 @@ select {
     right: 14px;
     bottom: 14px;
     max-width: 320px;
+  }
+}
+
+/* ==========================================================================
+   3D MOTION LAYER
+   Everything added for the spatial rebuild of the site lives here so the
+   original sheet stays readable. Three parts:
+
+     1. the hero stage  — a perspective fan of mod cards over HUD rings,
+                          driven by `--px/--py` (pointer) and `--sp` (scroll)
+     2. the reveal system — `.rv` blocks tipping up into place as they enter
+     3. the device tier  — `html[data-perf="mid|low"]` trims cost, never depth
+
+   `--sp` (0 → 1 across the first screen) and `--px/--py` (pointer, −1 → 1)
+   are the ONLY inputs. Both are written once per frame, transform-only.
+   ========================================================================== */
+
+:root {
+  --sp: 0;
+  --px: 0;
+  --py: 0;
+}
+
+/* ------------------------------------------------- 1. the hero 3D stage */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 1200px;
+  perspective-origin: 50% 46%;
+  --cw: 172px;
+  --ch: 220px;
+  --spread: 154px;
+  --ring: min(900px, 132vw);
+  /* the stage leaves as the headline arrives */
+  opacity: calc(1 - var(--sp) * 1.3);
+}
+
+.scene__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--px) * 6deg)) rotateX(calc(var(--py) * -4deg));
+}
+
+/* --- flat HUD rings: the floor the fan floats above ---------------------- */
+.scene__ring {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  width: var(--ring);
+  height: var(--ring);
+  margin-left: calc(var(--ring) / -2);
+  margin-top: calc(var(--ring) / -2);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 65, 0.17);
+  box-shadow: inset 0 0 70px -26px rgba(0, 255, 65, 0.55);
+  transform: rotateX(77deg) translateZ(-40px);
+}
+.scene__ring--b {
+  --ring: calc(min(900px, 132vw) * 0.6);
+  top: 78%;
+  border-style: dashed;
+  border-color: rgba(0, 255, 65, 0.22);
+  box-shadow: none;
+  transform: rotateX(77deg) translateZ(-16px);
+}
+.scene__ring--b i {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 176, 0, 0.3);
+  animation: ringSpin 52s linear infinite;
+}
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- the fan ------------------------------------------------------------ */
+.scene__fan {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.scene__slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--ch) / -2);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  /* the cards closest to the headline stay back-lit so the copy always wins;
+     they brighten again as the scroll pushes them toward the reader */
+  opacity: calc(var(--vis, 1) + var(--sp) * 0.7);
+  /* the arc: outer cards step sideways, droop, recede and turn inward.
+     the `--sp` terms push the fan toward the reader as they scroll away. */
+  transform: translate3d(
+      calc(var(--spread) * var(--col) + var(--spread) * var(--col) * var(--sp) * 0.5),
+      calc(var(--ax) * 15px - var(--sp) * 34px),
+      calc(var(--ax) * -120px + var(--sp) * 330px)
+    )
+    rotateY(var(--ry));
+}
+
+.scene__card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 30px 64px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(0, 255, 65, 0.28), 0 0 46px -14px rgba(0, 255, 65, 0.85);
+  animation: fanFloat 7.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -1.5s);
+}
+.scene__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+}
+/* phosphor wash + weight at the foot of each card so they read as objects */
+.scene__card-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 255, 65, 0.2), transparent 46%, rgba(0, 0, 0, 0.42));
+  box-shadow: inset 0 0 34px -6px rgba(0, 255, 65, 0.6);
+}
+@keyframes fanFloat {
+  from {
+    transform: translate3d(0, -8px, 0) rotateZ(-0.7deg);
+  }
+  to {
+    transform: translate3d(0, 10px, 0) rotateZ(0.7deg);
+  }
+}
+
+/* the middle of the fan sits behind the copy — hold that middle down (the
+   cards dim themselves too, via --vis, so this can stay light enough to let
+   the horizon grid read through) */
+.scene__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 42% 32% at 50% 44%,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.48) 55%,
+    rgba(0, 0, 0, 0.14) 80%,
+    transparent 94%
+  );
+}
+
+/* --- copy depth: the hero settles in, then lifts away on scroll ---------- */
+.hero__badge,
+.hero__title,
+.hero__sub,
+.hero__search,
+.hero__stats {
+  animation: rise3d 0.9s var(--ease-out) backwards;
+}
+.hero__title {
+  animation-delay: 0.06s;
+}
+.hero__sub {
+  animation-delay: 0.14s;
+}
+.hero__search {
+  animation-delay: 0.22s;
+}
+.hero__stats {
+  animation-delay: 0.3s;
+}
+@keyframes rise3d {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 46px, -190px) rotateX(14deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero__inner {
+  /* lift only — never opacity: on a tall phone hero the copy can still be on
+     screen (and needed) long after `--sp` has reached 1 */
+  transform: translate3d(0, calc(var(--sp) * -48px), 0);
+}
+
+/* ------------------------------------------- 2. scroll-in reveal system */
+
+.rv {
+  opacity: 0;
+  transform: perspective(1300px) translate3d(0, var(--rv-rise, 36px), 0) rotateX(var(--rv-tilt, 9deg));
+  transform-origin: 50% 100%;
+  transition: opacity 0.7s var(--ease-out) var(--rv-delay, 0ms), transform 0.95s var(--ease-out) var(--rv-delay, 0ms);
+}
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* children step in behind their section — `backwards` (not `both`) so the
+   fill never pins `transform: none` over a later hover/tilt */
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > * {
+  animation: riseIn 0.65s var(--ease-out) backwards;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(2) {
+  animation-delay: 0.11s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(3) {
+  animation-delay: 0.17s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(4) {
+  animation-delay: 0.23s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(5) {
+  animation-delay: 0.29s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(6) {
+  animation-delay: 0.35s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(7) {
+  animation-delay: 0.41s;
+}
+.rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > *:nth-child(n + 8) {
+  animation-delay: 0.47s;
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 24px, -50px) rotateX(7deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------- 3. pointer 3D tilt */
+.tilt.is-tilt {
+  transition: transform 0.09s linear, border-color var(--t-med), box-shadow var(--t-med);
+  border-color: rgba(0, 255, 65, 0.42);
+  box-shadow: var(--shadow-lift);
+  z-index: 4;
+}
+.tilt.is-tilt::before {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------- scroll savings */
+/* Sections below the fold paint nothing until they near the viewport. The
+   `auto` remembered size means the scrollbar never guesses twice. */
+.section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 780px;
+}
+
+/* ==========================================================================
+   DEVICE TIERS
+   `mid` keeps every effect and shrinks it. `low` keeps the 3D — that is the
+   whole point — and removes only the things that cost real milliseconds:
+   live backdrop blurs, animated 130px colour blobs, the conic radar sweep,
+   the per-frame hue shift under a drop-shadow, and the card float.
+   ========================================================================== */
+
+html[data-perf='mid'] {
+  --glass-blur: blur(13px) saturate(160%);
+  --glass-blur-lite: blur(9px) saturate(140%);
+}
+/* one cheap, uniform blur instead of thirteen bespoke ones — and only on the
+   elements that actually carry one (never the canvases) */
+html[data-perf='mid']
+  :is(.glass, .panel, .textarea, .nav, .tabbar, .drawer, .term, .hero__search, .cat-tile__count, .toast, .modal-backdrop, .modal, .lightbox, .sub-card, .credits, .footer__term) {
+  backdrop-filter: blur(12px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
+}
+html[data-perf='mid'] .blob {
+  filter: blur(90px);
+}
+
+html[data-perf='low'] {
+  --glass-blur: none;
+  --glass-blur-lite: none;
+}
+html[data-perf='low']
+  :is(.glass, .panel, .textarea, .nav, .tabbar, .drawer, .term, .hero__search, .cat-tile__count, .toast, .modal-backdrop, .modal, .lightbox, .sub-card, .credits, .footer__term) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* opaque stand-ins so removing the blur never costs legibility */
+html[data-perf='low'] .nav {
+  background: rgba(3, 9, 6, 0.94);
+}
+html[data-perf='low']
+  :is(.tabbar, .drawer, .glass, .panel, .card, .term, .hero__search, .sub-card, .credits, .footer__term, .toast, .modal, .filters) {
+  background-color: rgba(4, 11, 7, 0.95);
+}
+html[data-perf='low'] .blob {
+  animation: none;
+  filter: blur(70px);
+  opacity: 0.17;
+}
+html[data-perf='low'] .radar,
+html[data-perf='low'] .scene__ring--b i {
+  display: none;
+}
+html[data-perf='low'] .scene__card {
+  animation: none;
+}
+html[data-perf='low'] .hero__title em {
+  animation: none;
+  background-position: 50% 50%;
+  filter: none;
+}
+html[data-perf='low'] .matrix {
+  opacity: 0.32;
+}
+
+/* phones: the horizon is the 3D floor — keep it unless the device said no */
+@media (max-width: 640px) {
+  html[data-perf='high'] .hero__grid,
+  html[data-perf='mid'] .hero__grid {
+    display: block;
+  }
+}
+
+@media (max-width: 860px) {
+  .scene {
+    --cw: 150px;
+    --ch: 194px;
+    --spread: 124px;
+  }
+}
+@media (max-width: 640px) {
+  .scene {
+    --cw: 124px;
+    --ch: 160px;
+    perspective: 900px;
+  }
+  /* the cards ride higher on a phone so most of them clear the terminal,
+     and they sit further back — on a 390px screen they are atmosphere,
+     not content, and copy always wins */
+  .scene__fan {
+    top: 47%;
+  }
+  .scene__slot {
+    opacity: calc(var(--vis, 1) * 0.74 + var(--sp) * 0.7);
+  }
+  /* the search terminal is the one surface that must never show what is
+     travelling behind it */
+  .term,
+  .hero__search {
+    background: rgba(4, 10, 6, 0.9);
+  }
+  .scene__scrim {
+    background: radial-gradient(
+      ellipse 58% 34% at 50% 46%,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.46) 55%,
+      rgba(0, 0, 0, 0.12) 80%,
+      transparent 94%
+    );
+  }
+}
+
+/* ---------------------------------------------------- motion preference */
+@media (prefers-reduced-motion: reduce) {
+  /* no reveal theatre: the content is simply there */
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rv.is-in :is(.grid-mods, .grid-cats, .stack, .support-grid) > * {
+    animation: none;
+  }
+  /* freeze the scroll-driven depth too — scroll-linked is still motion */
+  :root {
+    --sp: 0 !important;
+  }
+  .hero__inner {
+    transform: none;
+    opacity: 1;
+  }
+  .scene__stage {
+    transform: none;
+  }
+  .scene__slot {
+    transform: translate3d(calc(var(--spread) * var(--col)), calc(var(--ax) * 15px), calc(var(--ax) * -120px))
+      rotateY(var(--ry));
+  }
+  .scene__card {
+    animation: none;
   }
 }

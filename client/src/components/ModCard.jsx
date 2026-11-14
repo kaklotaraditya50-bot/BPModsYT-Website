@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from '../router';
 import { formatCount, formatDate } from '../lib';
 import { Icon, Stars } from './ui';
+import { useTilt } from '../fx';
 
 const daysSince = (value) => {
   if (!value) return Infinity;
@@ -12,8 +13,9 @@ const daysSince = (value) => {
 
 export function ModCard({ mod }) {
   const isNew = daysSince(mod.created_at) < 14;
+  const ref = useTilt();
   return (
-    <article className="card card--hover mod-card">
+    <article ref={ref} className="card card--hover mod-card tilt">
       <Link to={`/mod/${mod.slug}`} className="mod-card__media" aria-label={mod.name}>
         {mod.thumbnail ? (
           <img src={mod.thumbnail} alt={mod.name} loading="lazy" />
@@ -63,8 +65,9 @@ export function ModCard({ mod }) {
 }
 
 export function RankCard({ mod, rank }) {
+  const ref = useTilt(6);
   return (
-    <article className="card card--hover rank-card">
+    <article ref={ref} className="card card--hover rank-card tilt">
       <span className="rank-card__no">{String(rank).padStart(2, '0')}</span>
       <Link to={`/mod/${mod.slug}`}>
         <img className="rank-card__img" src={mod.thumbnail} alt={mod.name} loading="lazy" />

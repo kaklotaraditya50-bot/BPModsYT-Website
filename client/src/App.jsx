@@ -4,6 +4,7 @@ import { site } from './data';
 import { Icon, Button } from './components/ui';
 import { Navbar, Footer } from './components/Layout';
 import MatrixRain from './components/MatrixRain';
+import { startPerfWatch, useScrollFX } from './fx';
 
 import Home from './pages/Home';
 import Browse from './pages/Browse';
@@ -31,6 +32,12 @@ function matchRoute(path) {
 
 export default function App() {
   const { path } = useRouter();
+
+  useScrollFX();
+
+  // one shared frame-time watchdog: it demotes <html data-perf> if the device
+  // is actually struggling, whatever the device claims about itself
+  useEffect(() => startPerfWatch(), []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });

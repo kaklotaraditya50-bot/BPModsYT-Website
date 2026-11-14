@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useTier } from '../fx';
 
 const GLYPHS =
   '0123456789ABCDEF' +
@@ -27,11 +28,22 @@ const GLYPH_SPEED = 0.5;
 const CODE_SPEED = 0.32;
 const RADAR_R = 108;
 
+/* A fullscreen per-frame canvas is the most expensive thing this page runs,
+   so it is the first thing to be metered: `high` runs native-ish at 60fps,
+   `mid` at 1.25x / 30fps, `low` at 1x / 25fps with the rotating radar sweep
+   dropped (the sweep is a conic gradient re-rasterised every frame). */
+const PLAN = {
+  high: { maxDpr: 2, minFrameMs: 0, radar: true },
+  mid: { maxDpr: 1.25, minFrameMs: 32, radar: true },
+  low: { maxDpr: 1, minFrameMs: 40, radar: false },
+};
+
 /* Falling-glyph backdrop. Purely decorative — it pauses itself when the tab
    is hidden and settles to a single static frame if the user prefers
    reduced motion, so the art is still there, just not moving. */
 export default function MatrixRain() {
   const ref = useRef(null);
+  const tier = useTier();
 
   useEffect(() => {
     const cv = ref.current;
@@ -40,6 +52,7 @@ export default function MatrixRain() {
     const ctx = cv.getContext('2d', { alpha: true });
     if (!ctx) return;
 
+    const plan = PLAN[tier] || PLAN.mid;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let raf = 0;
@@ -47,12 +60,13 @@ export default function MatrixRain() {
     let drops = [];
     let codes = [];
     let t0 = performance.now();
+    let lastDraw = 0;
     let running = true;
 
     const rand = (a, b) => a + Math.random() * (b - a);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, plan.maxDpr);
       const w = window.innerWidth;
       const h = window.innerHeight;
       cv.width = Math.floor(w * dpr);
@@ -193,16 +207,24 @@ export default function MatrixRain() {
 
     /* -------------------------------------------------------------- animate */
 
-    const frame = () => {
+    const frame = (now) => {
       if (!running) return;
-      const now = performance.now() - t0;
+      raf = requestAnimationFrame(frame);
+
+      const t = now || performance.now();
+      if (plan.minFrameMs && t - lastDraw < plan.minFrameMs) return;
+      lastDraw = t;
+
+      const elapsed = t - t0;
       const w = window.innerWidth;
       const h = window.innerHeight;
 
       // erase rather than paint black — the canvas must stay transparent so
-      // the page backdrop shows through between glyphs
+      // the page backdrop shows through between glyphs. Decay is matched to
+      // the frame budget so a 25fps tier leaves the same trail as a 60fps one
+      const fade = plan.minFrameMs ? 1 - Math.pow(1 - 0.085, 1 + plan.minFrameMs / 16) : 0.085;
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.085)';
+      ctx.fillStyle = `rgba(0, 0, 0, ${fade.toFixed(3)})`;
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
 
@@ -210,9 +232,7 @@ export default function MatrixRain() {
       stepGlyphs();
       drawCodes();
       stepCodes();
-      drawRadar(now * 0.0011);
-
-      raf = requestAnimationFrame(frame);
+      if (plan.radar) drawRadar(elapsed * 0.0011);
     };
 
     const onVis = () => {
@@ -235,7 +255,7 @@ export default function MatrixRain() {
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, []);
+  }, [tier]);
 
   return <canvas ref={ref} className="matrix" aria-hidden="true" />;
 }

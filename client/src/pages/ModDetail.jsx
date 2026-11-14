@@ -5,6 +5,7 @@ import { formatBytes, formatCount, formatDate } from '../lib';
 import { toast } from '../store';
 import { Icon, Stars, Button, RatingLine, Avatar, Empty } from '../components/ui';
 import { ModCard } from '../components/ModCard';
+import { Reveal } from '../fx';
 
 function renderProse(text) {
   const lines = String(text || '').replace(/\r/g, '').split('\n');
@@ -129,7 +130,8 @@ export default function ModDetail({ slug }) {
 
   return (
     <div className="page container">
-      <div className="detail-hero">
+      <Reveal>
+        <div className="detail-hero">
         <div className="detail-hero__banner">
           <img src={mod.banner || mod.thumbnail} alt="" />
         </div>
@@ -168,12 +170,13 @@ export default function ModDetail({ slug }) {
             </Button>
           </div>
         </div>
-      </div>
+        </div>
+      </Reveal>
 
       <div className="detail-grid">
         <div className="stack" style={{ gap: 24 }}>
           {mod.description && (
-            <section className="panel">
+            <Reveal as="section" className="panel">
               <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
                 <i /> About this mod
               </h2>
@@ -187,11 +190,11 @@ export default function ModDetail({ slug }) {
                   ))}
                 </div>
               )}
-            </section>
+            </Reveal>
           )}
 
           {mod.screenshots && mod.screenshots.length > 0 && (
-            <section className="panel">
+            <Reveal as="section" className="panel">
               <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
                 <i /> Screenshots
               </h2>
@@ -202,11 +205,11 @@ export default function ModDetail({ slug }) {
                   </div>
                 ))}
               </div>
-            </section>
+            </Reveal>
           )}
 
           {steps.length > 0 && (
-            <section className="panel">
+            <Reveal as="section" className="panel">
               <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
                 <i /> Installation
               </h2>
@@ -226,10 +229,10 @@ export default function ModDetail({ slug }) {
                   Always back up your saves and original files before installing a mod.
                 </span>
               </div>
-            </section>
+            </Reveal>
           )}
 
-          <section className="panel">
+          <Reveal as="section" className="panel">
             <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
               <i /> Ratings & reviews
             </h2>
@@ -258,10 +261,10 @@ export default function ModDetail({ slug }) {
                 </a>
               </div>
             </div>
-          </section>
+          </Reveal>
 
           {related.length > 0 && (
-            <section className="panel">
+            <Reveal as="section" className="panel">
               <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
                 <i /> You might also like
               </h2>
@@ -270,7 +273,7 @@ export default function ModDetail({ slug }) {
                   <ModCard key={m.slug} mod={m} />
                 ))}
               </div>
-            </section>
+            </Reveal>
           )}
         </div>
 
