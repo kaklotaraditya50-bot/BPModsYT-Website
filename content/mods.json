@@ -1,5 +1,5 @@
 {
-  "_guide": "HOW TO ADD, EDIT OR DELETE A MOD: edit this file on github.com (click the pencil icon), then Commit changes. Vercel rebuilds the site automatically. To ADD a mod: copy one { } block inside \"mods\", change the values. To EDIT: change the values in place. To DELETE: remove that whole { } block. Only name, slug, category and download_url are required. \"slug\" must be unique and use only letters, numbers and dashes. _guide, _required and _example are notes for you - the site ignores them.",
+  "_guide": "HOW TO ADD, EDIT OR DELETE A PROJECT: edit this file on github.com (click the pencil icon), then Commit changes. Vercel rebuilds the site automatically. To ADD a project: copy one { } block inside \"mods\", change the values. To EDIT: change the values in place. To DELETE: remove that whole { } block. Only name, slug, category and download_url are required. \"slug\" must be unique and use only letters, numbers and dashes. Category must be one of the \"categories\" list; game must be one of the \"games\" list (Server Plugins / Client Mods / Resource Packs). _guide, _required and _example are notes for you - the site ignores them.",
   "_required": [
     "name",
     "slug",
@@ -7,30 +7,30 @@
     "download_url"
   ],
   "_example": {
-    "name": "My Cool Mod",
-    "slug": "my-cool-mod",
+    "name": "My Cool Plugin",
+    "slug": "my-cool-plugin",
     "version": "1.0.0",
     "summary": "One line about what it does.",
     "description": "## Features\n- Feature one\n- Feature two",
-    "category": "graphics",
-    "game": "Minecraft",
+    "category": "management",
+    "game": "Server Plugins",
     "tags": [
-      "fps",
-      "shaders"
+      "paper",
+      "essentials"
     ],
-    "thumbnail": "/img/placeholder.svg",
-    "download_url": "https://github.com/YOUR-NAME/YOUR-REPO/releases/download/v1.0.0/my-cool-mod.zip",
-    "file_name": "my-cool-mod.zip",
+    "thumbnail": "/img/thumbs/my-cool-plugin.svg",
+    "download_url": "https://cdn.modrinth.com/data/PROJECT/versions/VERSION/MyCoolPlugin-1.0.0.jar",
+    "file_name": "MyCoolPlugin-1.0.0.jar",
     "file_size": 102400,
-    "author": "your_username",
+    "author": "ogbaazigar",
     "published_at": "2026-10-08",
     "featured": false
   },
   "site": {
     "name": "OG BAAZIGAR",
-    "tagline": "Discover. Download. Mod. Play.",
+    "tagline": "Plugins. Mods. Resource packs. One click.",
     "announcement": "",
-    "footer_text": "OG BAAZIGAR is a demo showcase project. All mods are fictional samples.",
+    "footer_text": "An independent Minecraft store. Every file is the official build, linked straight to the source — no redirect pages, no ads, no waiting.",
     "youtube": "https://www.youtube.com/@trg_megamii",
     "youtube_handle": "@trg_megamii",
     "credits": [
@@ -52,962 +52,1452 @@
   },
   "categories": [
     {
+      "name": "Crossplay",
+      "slug": "crossplay",
+      "icon": "🌐",
+      "color": "#00e5ff",
+      "description": "Bedrock <-> Java bridges and version translators"
+    },
+    {
+      "name": "Permissions",
+      "slug": "permissions",
+      "icon": "🔑",
+      "color": "#ffd166",
+      "description": "Ranks, groups and permission management"
+    },
+    {
+      "name": "Voice Chat",
+      "slug": "voice",
+      "icon": "🎤",
+      "color": "#ff2d95",
+      "description": "Proximity voice chat for real servers"
+    },
+    {
+      "name": "Server Management",
+      "slug": "management",
+      "icon": "🛠️",
+      "color": "#7b5cff",
+      "description": "Tab, placeholders, logging and server core"
+    },
+    {
+      "name": "World & Protection",
+      "slug": "world",
+      "icon": "🗺️",
+      "color": "#39ff88",
+      "description": "World editing, rollback and grief protection"
+    },
+    {
       "name": "Performance",
       "slug": "performance",
       "icon": "⚡",
-      "color": "#00e5ff",
-      "description": "FPS boosters, optimisers and latency fixes"
+      "color": "#00ffc2",
+      "description": "Server TPS and client FPS boosters"
     },
     {
-      "name": "Graphics",
-      "slug": "graphics",
-      "icon": "🌈",
-      "color": "#ff2d95",
-      "description": "Shaders, texture packs and visual overhauls"
-    },
-    {
-      "name": "Skins",
-      "slug": "skins",
-      "icon": "🎨",
-      "color": "#7b5cff",
-      "description": "Character skins, camos and cosmetic bundles"
-    },
-    {
-      "name": "Weapons",
-      "slug": "weapons",
-      "icon": "🔫",
+      "name": "PvP & Combat",
+      "slug": "pvp",
+      "icon": "⚔️",
       "color": "#ff7a45",
-      "description": "Weapon packs, rebalances and attachments"
+      "description": "Combat, arenas, anticheat and minigames"
     },
     {
-      "name": "Vehicles",
-      "slug": "vehicles",
-      "icon": "🏎️",
-      "color": "#39ff88",
-      "description": "Handling, garages and vehicle collections"
+      "name": "Shaders",
+      "slug": "shaders",
+      "icon": "🌈",
+      "color": "#b18cff",
+      "description": "Shader packs and render pipelines"
     },
     {
       "name": "Utility",
       "slug": "utility",
-      "icon": "🛠️",
-      "color": "#ffd166",
-      "description": "Tools, editors and quality-of-life helpers"
-    },
-    {
-      "name": "Economy",
-      "slug": "economy",
-      "icon": "💰",
+      "icon": "🧰",
       "color": "#4dffa6",
-      "description": "Shops, coins, trading and progression systems"
+      "description": "Client-side quality-of-life and info mods"
     },
     {
-      "name": "Gameplay",
-      "slug": "gameplay",
-      "icon": "🎯",
-      "color": "#ff5f9e",
-      "description": "Mechanics, modes and total gameplay reworks"
-    },
-    {
-      "name": "Fun",
-      "slug": "fun",
-      "icon": "🎉",
-      "color": "#00ffc2",
-      "description": "Chaotic mods that exist purely for laughs"
+      "name": "Resource Packs",
+      "slug": "textures",
+      "icon": "🖼️",
+      "color": "#ffc94d",
+      "description": "Texture packs, PvP visuals and HUDs"
     }
   ],
   "games": [
     {
-      "name": "Minecraft",
-      "slug": "minecraft",
-      "icon": "⛏️"
+      "name": "Server Plugins",
+      "slug": "server-plugins",
+      "icon": "🧩",
+      "short": "Plugin"
     },
     {
-      "name": "GTA V",
-      "slug": "gta-v",
-      "icon": "🌆"
+      "name": "Client Mods",
+      "slug": "client-mods",
+      "icon": "⚙️",
+      "short": "Mod"
     },
     {
-      "name": "Roblox",
-      "slug": "roblox",
-      "icon": "🟥"
-    },
-    {
-      "name": "PUBG Mobile",
-      "slug": "pubg-mobile",
-      "icon": "🪖"
-    },
-    {
-      "name": "GTA San Andreas",
-      "slug": "gta-san-andreas",
-      "icon": "🌴"
-    },
-    {
-      "name": "Minecraft Bedrock",
-      "slug": "minecraft-bedrock",
-      "icon": "🧱"
-    },
-    {
-      "name": "Fortnite",
-      "slug": "fortnite",
-      "icon": "🌪️"
-    },
-    {
-      "name": "Counter-Strike 2",
-      "slug": "counter-strike-2",
-      "icon": "💣"
-    },
-    {
-      "name": "Skyrim",
-      "slug": "skyrim",
-      "icon": "🐉"
-    },
-    {
-      "name": "Terraria",
-      "slug": "terraria",
-      "icon": "🌒"
-    },
-    {
-      "name": "Rust",
-      "slug": "rust",
-      "icon": "🔩"
-    },
-    {
-      "name": "Among Us",
-      "slug": "among-us",
-      "icon": "ඞ"
-    },
-    {
-      "name": "Warzone",
-      "slug": "warzone",
-      "icon": "🎖️"
-    },
-    {
-      "name": "Apex Legends",
-      "slug": "apex-legends",
-      "icon": "🚀"
+      "name": "Resource Packs",
+      "slug": "resource-packs",
+      "icon": "🎨",
+      "short": "Pack"
     }
   ],
   "authors": [
     {
-      "username": "luna_mods",
-      "display_name": "LunaMods",
-      "avatar": "/img/avatars/luna_mods.svg",
-      "bio": "Reviewer. I read every changelog."
+      "username": "geysermc",
+      "display_name": "GeyserMC",
+      "bio": "Cross-platform team behind Geyser and Floodgate."
     },
     {
-      "username": "modsmith",
-      "display_name": "ModSmith",
-      "avatar": "/img/avatars/modsmith.svg",
-      "bio": "I break things so you do not have to."
+      "username": "henkelmax",
+      "display_name": "henkelmax",
+      "bio": "Author of Simple Voice Chat."
     },
     {
-      "username": "pixelqueen",
-      "display_name": "PixelQueen",
-      "avatar": "/img/avatars/pixelqueen.svg",
-      "bio": "Texture packs, shaders and pretty skies."
+      "username": "viaversion",
+      "display_name": "ViaVersion",
+      "bio": "Version translation suite for modern servers."
     },
     {
-      "username": "shadow_byte",
-      "display_name": "Shadow Prime",
-      "avatar": "/img/avatars/shadow_byte.svg",
-      "bio": "Testing bio"
+      "username": "luckperms",
+      "display_name": "LuckPerms",
+      "bio": "Permissions made fast, flexible and scalable."
+    },
+    {
+      "username": "lucko",
+      "display_name": "lucko",
+      "bio": "Author of spark and co-author of LuckPerms."
+    },
+    {
+      "username": "neznamy",
+      "display_name": "NEZNAMY",
+      "bio": "Author of TAB — tab, scoreboard and scoreboard API."
+    },
+    {
+      "username": "ajgeiss",
+      "display_name": "ajgeiss0702",
+      "bio": "Author of ajLeaderboards."
+    },
+    {
+      "username": "essentialsx",
+      "display_name": "EssentialsX",
+      "bio": "The classic server essentials suite."
+    },
+    {
+      "username": "enginehub",
+      "display_name": "EngineHub",
+      "bio": "WorldEdit and WorldGuard — the world toolkit."
+    },
+    {
+      "username": "playpro",
+      "display_name": "PlayPro",
+      "bio": "CoreProtect — block logging and rollback."
+    },
+    {
+      "username": "griefprevention",
+      "display_name": "GriefPrevention",
+      "bio": "Land claims without drama."
+    },
+    {
+      "username": "placeholderapi",
+      "display_name": "PlaceholderAPI",
+      "bio": "The placeholder standard for Bukkit."
+    },
+    {
+      "username": "pop4959",
+      "display_name": "pop4959",
+      "bio": "Chunky — fast world pre-generation."
+    },
+    {
+      "username": "discordsrv",
+      "display_name": "DiscordSRV",
+      "bio": "Discord <-> Minecraft bridge."
+    },
+    {
+      "username": "grim",
+      "display_name": "GrimAnticheat",
+      "bio": "Modern movement-focused anticheat."
+    },
+    {
+      "username": "andrei1058",
+      "display_name": "andrei1058",
+      "bio": "BedWars1058 — the BedWars plugin."
+    },
+    {
+      "username": "skywarsplus",
+      "display_name": "DinukChehara",
+      "bio": "SkyWarsPlus minigame plugin."
+    },
+    {
+      "username": "nikeyv1",
+      "display_name": "NikeyV1",
+      "bio": "CombatLog — combat tagging done right."
+    },
+    {
+      "username": "axionize",
+      "display_name": "Axionize",
+      "bio": "KnockbackSync — consistent knockback."
+    },
+    {
+      "username": "dumbo",
+      "display_name": "dumbo-the-developer",
+      "bio": "Duels — arena duels for practice servers."
+    },
+    {
+      "username": "caffeine",
+      "display_name": "CaffeineMC",
+      "bio": "Sodium and Lithium — the FPS duo."
+    },
+    {
+      "username": "iris",
+      "display_name": "IrisShaders",
+      "bio": "Iris — the Fabric shader loader."
+    },
+    {
+      "username": "fabricmc",
+      "display_name": "FabricMC",
+      "bio": "Fabric API — the modding backbone."
+    },
+    {
+      "username": "squeek502",
+      "display_name": "squeek502",
+      "bio": "AppleSkin — food info for your HUD."
+    },
+    {
+      "username": "snownee",
+      "display_name": "Snownee",
+      "bio": "Jade — what am I looking at?"
+    },
+    {
+      "username": "terraformers",
+      "display_name": "TerraformersMC",
+      "bio": "Mod Menu — the Fabric mod list."
+    },
+    {
+      "username": "faithful",
+      "display_name": "Faithful Team",
+      "bio": "Faithful texture packs, community driven."
+    },
+    {
+      "username": "ogbaazigar",
+      "display_name": "OG BAAZIGAR",
+      "bio": "Curated and mirrored by the store team."
     }
   ],
   "mods": [
     {
-      "name": "Cyber Visor Crosshair",
-      "slug": "cyber-visor-crosshair",
-      "summary": "Reactive crosshair overlay for CS2 that scales with movement, firing and recoil recovery.",
-      "description": "Reactive crosshair overlay for CS2 that scales with movement, firing and recoil recovery.\n\nCyber Visor Crosshair swaps the default crosshair for a visor-style reticle that expands and contracts to match what your weapon is actually about to do, so the gap always lines up with the spread you are going to get.\n\nEverything is tuned from a small in-game panel: per-team colours, four dot styles, gap curve and a kill-confirm flash.\n\n## Features\n- Spread-reactive reticle that tracks movement and recoil\n- Per-team colours and four reticle styles\n- Hit and kill flash with opacity control\n- Scales cleanly from 4:3 to ultrawide\n\n## Compatibility\nBuilt for Counter-Strike 2 current build - reticle only, no gameplay files touched. Always back up your files before installing any mod.",
-      "version": "1.1.7",
-      "category": "utility",
-      "game": "Counter-Strike 2",
-      "tags": [],
-      "thumbnail": "/img/thumbs/cyber-visor-crosshair.svg",
-      "banner": "/img/banners/cyber-visor-crosshair.svg",
-      "screenshots": [
-        "/img/screenshots/cyber-visor-crosshair-1.svg",
-        "/img/screenshots/cyber-visor-crosshair-2.svg",
-        "/img/screenshots/cyber-visor-crosshair-3.svg"
-      ],
-      "install_instructions": "",
-      "download_url": "/files/cyber-visor-crosshair.zip",
-      "file_name": "cyber-visor-crosshair-v1.1.7.zip",
-      "file_size": 1212,
-      "author": "modsmith",
-      "published_at": "2026-09-26",
-      "featured": false,
-      "downloads": 19877,
-      "rating": 4.33,
-      "rating_count": 6
-    },
-    {
-      "name": "Neon Drift Handling Pack",
-      "slug": "neon-drift-handling-pack",
-      "summary": "Reworked drift physics with weight transfer, tyre smoke and neon underglow.",
-      "description": "Reworked drift physics with weight transfer, tyre smoke and neon underglow.\n\nNeon Drift rebuilds vehicle physics so cars rotate with real weight transfer, hold a slide longer and let you counter-steer without snapping straight.\n\nPair it with the neon underglow kit and colour-matched smoke for full retro night-run energy.\n\n## Features\n- Realistic weight transfer and slip angles\n- Tunable drift presets per vehicle class\n- Neon underglow with 16 colour channels\n- Colour-matched tyre smoke\n\n## Compatibility\nBuilt for GTA San Andreas stable branch — drift, handling, physics. Always back up your files before installing any mod.",
-      "version": "4.0.2",
-      "category": "vehicles",
-      "game": "GTA San Andreas",
+      "name": "Geyser",
+      "slug": "geyser",
+      "summary": "A bridge/proxy allowing you to connect to Minecraft: Java Edition servers with Minecraft: Bedrock Edition.",
+      "description": "Geyser is a bridge between Minecraft: Bedrock Edition and Minecraft: Java Edition, closing the gap from those wanting to play true cross-platform.\n\nGeyser is an Open Collaboration project.\n\n## What is Geyser?\nGeyser is a proxy, bridging the gap between Minecraft: Bedrock Edition and Minecraft: Java Edition servers.\nThe ultimate goal of this project is to allow Minecraft: Bedrock Edition users to join Minecraft: Java Edition servers as seamlessly as possible. However, due to the nature of Geyser translating packets over the network of two different games, *do not expect everything to work perfectly!*\n\nSpecial thanks to the DragonProxy project for being a trailblazer in protocol translation and for all the team members who have joined us here!\n\n## Supported Versions\n\n## Setting Up\nTake a look here for how to set up Geyser.\n\n## Links:\n- Website: https://geysermc.org\n- Docs: https://geysermc.org/wiki/geyser/\n- Download: https://geysermc.org/download\n- Discord: https://discord.gg/geysermc\n- Donate: https://opencollective.com/geysermc\n- Test Server: `test.geysermc.org` port `25565` for Java and `19132` for Bedrock\n\n## What's Left to be Added/Fixed\n- Near-perfect movement (to the point where anticheat on large servers is unlikely to ban you)\n- Some Entity Flags\n\n## What can't be fixed\nThere are a few things Geyser is unable to support due to various differences between Minecraft Bedrock and Java. For a list of these limitations, see the Current Limitations page.\n\n## Compiling\n1. Clone the repo to your computer\n2",
+      "version": "2.12.1-b1302",
+      "category": "crossplay",
+      "game": "Server Plugins",
       "tags": [
-        "drift",
-        "handling",
-        "physics",
-        "retro"
+        "paper",
+        "spigot",
+        "bedrock",
+        "java",
+        "bridge"
       ],
-      "thumbnail": "/img/thumbs/neon-drift-handling-pack.svg",
-      "banner": "/img/banners/neon-drift-handling-pack.svg",
+      "thumbnail": "/img/thumbs/geyser.svg",
+      "banner": "/img/banners/geyser.svg",
       "screenshots": [
-        "/img/screenshots/neon-drift-handling-pack-1.svg",
-        "/img/screenshots/neon-drift-handling-pack-2.svg",
-        "/img/screenshots/neon-drift-handling-pack-3.svg"
+        "/img/screenshots/geyser-features.svg"
       ],
-      "install_instructions": "1. Extract the archive into your GTA SA directory.\n2. Replace handling.cfg with the included file (make a backup).\n3. Copy the neon textures into models/txd.\n4. Load a save and hold handbrake into the first corner.",
-      "download_url": "/files/neon-drift-handling-pack.zip",
-      "file_name": "neon-drift-handling-pack-v4.0.2.zip",
-      "file_size": 1245,
-      "author": "luna_mods",
-      "published_at": "2026-09-06",
-      "featured": false,
-      "downloads": 44870,
-      "rating": 4.5,
-      "rating_count": 6
-    },
-    {
-      "name": "Infinite Garage Pack",
-      "slug": "infinite-garage-pack",
-      "summary": "42 hand-tuned vehicles with a persistent custom garage and live tuning menu.",
-      "description": "42 hand-tuned vehicles with a persistent custom garage and live tuning menu.\n\nInfinite Garage Pack adds a personal garage that persists across sessions, with 42 vehicles modelled and re-tuned for believable handling.\n\nEvery car carries its own tuning sheet — suspension, gearing, brake bias — and the menu lets you save three presets per vehicle.\n\n## Features\n- 42 unique vehicles with custom handling\n- Persistent garage across sessions\n- Live tuning menu with preset saving\n- Works in story mode and online-friendly lobbies\n\n## Compatibility\nBuilt for GTA V stable branch — cars, garage, tuning. Always back up your files before installing any mod.",
-      "version": "3.1.0",
-      "category": "vehicles",
-      "game": "GTA V",
-      "tags": [
-        "cars",
-        "garage",
-        "tuning",
-        "collection"
-      ],
-      "thumbnail": "/img/thumbs/infinite-garage-pack.svg",
-      "banner": "/img/banners/infinite-garage-pack.svg",
-      "screenshots": [
-        "/img/screenshots/infinite-garage-pack-1.svg",
-        "/img/screenshots/infinite-garage-pack-2.svg",
-        "/img/screenshots/infinite-garage-pack-3.svg"
-      ],
-      "install_instructions": "1. Extract the archive into your GTA V root directory.\n2. Open OpenIV, enable Edit mode and install garage.oiv.\n3. Copy the handling.meta file into update/update.rpf/common/data.\n4. Start the game and drive to any safehouse garage marker.",
-      "download_url": "/files/infinite-garage-pack.zip",
-      "file_name": "infinite-garage-pack-v3.1.0.zip",
-      "file_size": 1250,
-      "author": "luna_mods",
-      "published_at": "2026-08-30",
+      "icon": "/img/icons/geyser.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/jD1ymn6s/Geyser-Spigot.jar",
+      "file_name": "Geyser-Spigot.jar",
+      "file_size": 52216329,
+      "license": "MIT",
+      "source_url": "https://github.com/GeyserMC/Geyser/",
+      "author": "geysermc",
+      "published_at": "2026-11-12",
       "featured": true,
-      "downloads": 78450,
-      "rating": 4.67,
-      "rating_count": 6
-    },
-    {
-      "name": "Village Economy Overhaul",
-      "slug": "village-economy-overhaul",
-      "summary": "Rebalanced trades, dynamic pricing and career progression for every villager.",
-      "description": "Rebalanced trades, dynamic pricing and career progression for every villager.\n\nVillage Economy Overhaul makes trading feel like a system again: prices react to supply, villagers gain careers over time and exploits are patched out.\n\nEmerald sinks and restitution mechanics keep long-running worlds from inflating into absurdity.\n\n## Features\n- Dynamic supply-driven pricing\n- Career progression with tier unlocks\n- Emerald sinks and daily restocks\n- Fully configurable in datapack JSON\n\n## Compatibility\nBuilt for Minecraft stable branch — villagers, trading, balance. Always back up your files before installing any mod.",
-      "version": "2.1.9",
-      "category": "economy",
-      "game": "Minecraft",
-      "tags": [
-        "villagers",
-        "trading",
-        "balance",
-        "survival"
-      ],
-      "thumbnail": "/img/thumbs/village-economy-overhaul.svg",
-      "banner": "/img/banners/village-economy-overhaul.svg",
-      "screenshots": [
-        "/img/screenshots/village-economy-overhaul-1.svg",
-        "/img/screenshots/village-economy-overhaul-2.svg",
-        "/img/screenshots/village-economy-overhaul-3.svg"
-      ],
-      "install_instructions": "1. Download the datapack zip.\n2. Drop it into your world save's datapacks/ folder.\n3. Run /reload and confirm with /datapack list.\n4. Trade with any villager to see the new pricing.",
-      "download_url": "/files/village-economy-overhaul.zip",
-      "file_name": "village-economy-overhaul-v2.1.9.zip",
-      "file_size": 1214,
-      "author": "pixelqueen",
-      "published_at": "2026-08-17",
-      "featured": false,
-      "downloads": 33240,
-      "rating": 4.6,
-      "rating_count": 5
-    },
-    {
-      "name": "Survival HUD Redux",
-      "slug": "survival-hud-redux",
-      "summary": "A minimal HUD that surfaces durability, temperature and bullet counts where you need them.",
-      "description": "A minimal HUD that surfaces durability, temperature and bullet counts where you need them.\n\nSurvival HUD Redux strips the clutter and puts exactly four things on screen: health context, weapon state, compass bearing and the next environmental threat.\n\nEvery module can be moved, scaled or disabled from the in-game wheel.\n\n## Features\n- Modular, drag-to-place HUD widgets\n- Weapon durability and round counter\n- Compass with cardinal degrees\n- Temperature and night-time warnings\n\n## Compatibility\nBuilt for Rust stable branch — hud, minimal, stats. Always back up your files before installing any mod.",
-      "version": "3.3.1",
-      "category": "gameplay",
-      "game": "Rust",
-      "tags": [
-        "hud",
-        "minimal",
-        "stats",
-        "compass"
-      ],
-      "thumbnail": "/img/thumbs/survival-hud-redux.svg",
-      "banner": "/img/banners/survival-hud-redux.svg",
-      "screenshots": [
-        "/img/screenshots/survival-hud-redux-1.svg",
-        "/img/screenshots/survival-hud-redux-2.svg",
-        "/img/screenshots/survival-hud-redux-3.svg"
-      ],
-      "install_instructions": "1. Extract the mod folder into your Rust oxide plugins directory.\n2. Restart the server or run oxide.reload SurvivalHUD.\n3. Press F7 in game to open the layout editor.\n4. Drag widgets where you want and save the profile.",
-      "download_url": "/files/survival-hud-redux.zip",
-      "file_name": "survival-hud-redux-v3.3.1.zip",
-      "file_size": 1236,
-      "author": "pixelqueen",
-      "published_at": "2026-08-01",
-      "featured": false,
-      "downloads": 47310,
-      "rating": 4.17,
-      "rating_count": 6
-    },
-    {
-      "name": "Rust Loot Radar",
-      "slug": "rust-loot-radar",
-      "summary": "A live map overlay for crate spawns, node routes and raid cost planning.",
-      "description": "A live map overlay for crate spawns, node routes and raid cost planning.\n\nRust Loot Radar plots crate timers, mineral routes and base raid costs onto an interactive map so your team can plan a session in seconds.\n\nRoute planner estimates sulfur cost and travel time between any two points on the map.\n\n## Features\n- Live crate and airdrop timers\n- Node route planner with fuel estimates\n- Raid cost calculator per wall type\n- Team sharing with read-only links\n\n## Compatibility\nBuilt for Rust stable branch — loot, maps, nodes. Always back up your files before installing any mod.",
-      "version": "1.8.4",
-      "category": "utility",
-      "game": "Rust",
-      "tags": [
-        "loot",
-        "maps",
-        "nodes",
-        "planner"
-      ],
-      "thumbnail": "/img/thumbs/rust-loot-radar.svg",
-      "banner": "/img/banners/rust-loot-radar.svg",
-      "screenshots": [
-        "/img/screenshots/rust-loot-radar-1.svg",
-        "/img/screenshots/rust-loot-radar-2.svg",
-        "/img/screenshots/rust-loot-radar-3.svg"
-      ],
-      "install_instructions": "1. Extract the archive and run LootRadar.exe.\n2. Point it at your client install so it can read the map seed.\n3. Press Ctrl+M in game to toggle the overlay.\n4. Share a read-only link with your team.",
-      "download_url": "/files/rust-loot-radar.zip",
-      "file_name": "rust-loot-radar-v1.8.4.zip",
-      "file_size": 1181,
-      "author": "luna_mods",
-      "published_at": "2026-07-27",
-      "featured": false,
-      "downloads": 22110,
-      "rating": 4.2,
-      "rating_count": 5
-    },
-    {
-      "name": "Speed Hub X",
-      "slug": "speed-hub-x",
-      "summary": "Movement, cosmetic and camera tools that work across thousands of experiences.",
-      "description": "Movement, cosmetic and camera tools that work across thousands of experiences.\n\nSpeed Hub X bundles movement modifiers, camera tweaks and a cosmetics locker into one interface that persists across every experience you join.\n\nEverything is hotkey driven and nothing is injected into the experience itself, so it stays within Roblox client boundaries.\n\n## Features\n- Adjustable walk, sprint and jump curves\n- FOV and camera shake controls\n- Cosmetic locker with saved outfits\n- Hotkey-driven minimal interface\n\n## Compatibility\nBuilt for Roblox stable branch — speed, customization, skins. Always back up your files before installing any mod.",
-      "version": "5.5.0",
-      "category": "gameplay",
-      "game": "Roblox",
-      "tags": [
-        "speed",
-        "customization",
-        "skins",
-        "tools"
-      ],
-      "thumbnail": "/img/thumbs/speed-hub-x.svg",
-      "banner": "/img/banners/speed-hub-x.svg",
-      "screenshots": [
-        "/img/screenshots/speed-hub-x-1.svg",
-        "/img/screenshots/speed-hub-x-2.svg",
-        "/img/screenshots/speed-hub-x-3.svg"
-      ],
-      "install_instructions": "1. Download and extract the archive.\n2. Run the loader and let it detect your Roblox install.\n3. Join any experience and press Right Shift to open the hub.\n4. Save your profile for automatic loading next time.",
-      "download_url": "/files/speed-hub-x.zip",
-      "file_name": "speed-hub-x-v5.5.0.zip",
-      "file_size": 1178,
-      "author": "shadow_byte",
-      "published_at": "2026-07-21",
-      "featured": false,
-      "downloads": 118420,
+      "downloads": 1534415,
       "rating": 4.5,
-      "rating_count": 6
+      "rating_count": 42
     },
     {
-      "name": "Bean Havoc Mode",
-      "slug": "bean-havoc-mode",
-      "summary": "Twelve chaotic role twists, throwable props and a party mode for 15 players.",
-      "description": "Twelve chaotic role twists, throwable props and a party mode for 15 players.\n\nBean Havoc Mode layers twelve roles on top of vanilla play — the Jester wins by getting voted out, the Mimic copies the last killed player and the Gambler bets on the next ejection.\n\nAdd throwable props and a 15-player lobby and you get the loudest party mode on the ship.\n\n## Features\n- 12 configurable special roles\n- 15 player lobby support\n- Throwable props and emotes\n- Party mode with random role shuffles\n\n## Compatibility\nBuilt for Among Us stable branch — chaos, roles, mini-games. Always back up your files before installing any mod.",
-      "version": "1.4.9",
-      "category": "fun",
-      "game": "Among Us",
+      "name": "Floodgate",
+      "slug": "floodgate",
+      "summary": "Hybrid mode mod to allow for connections from Geyser to join online mode servers.",
+      "description": "# Floodgate-Modded\nFabric and NeoForge ports of the hybrid mode plugin to allow for connections from Geyser to join online mode servers.\n\nHybrid mode mod to allow for connections from Geyser to join online mode servers.\nGeyser is an open collaboration project by CubeCraft Games.\n\nSee the Floodgate section in the GeyserMC Wiki for more info about what Floodgate is, how you setup Floodgate and known issues/caveats.\nAdditionally, it includes a more in-depth look into how Floodgate works and the Floodgate API.\n\nWiki: https://wiki.geysermc.org/floodgate/\nDownload: https://modrinth.com/mod/floodgate",
+      "version": "2.2.7-b69",
+      "category": "crossplay",
+      "game": "Server Plugins",
       "tags": [
-        "chaos",
-        "roles",
-        "mini-games",
-        "party"
+        "fabric",
+        "bedrock",
+        "java",
+        "bridge"
       ],
-      "thumbnail": "/img/thumbs/bean-havoc-mode.svg",
-      "banner": "/img/banners/bean-havoc-mode.svg",
+      "thumbnail": "/img/thumbs/floodgate.svg",
+      "banner": "/img/banners/floodgate.svg",
       "screenshots": [
-        "/img/screenshots/bean-havoc-mode-1.svg",
-        "/img/screenshots/bean-havoc-mode-2.svg",
-        "/img/screenshots/bean-havoc-mode-3.svg"
+        "/img/screenshots/floodgate-features.svg"
       ],
-      "install_instructions": "1. Extract the archive over your Among Us installation.\n2. Start the game and open the Mod settings panel.\n3. Enable the roles you want and set the lobby size.\n4. Host a lobby and share the code.",
-      "download_url": "/files/bean-havoc-mode.zip",
-      "file_name": "bean-havoc-mode-v1.4.9.zip",
-      "file_size": 1182,
-      "author": "modsmith",
+      "icon": "/img/icons/floodgate.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar",
+      "file_name": "Floodgate-Fabric-2.2.7-b69.jar",
+      "file_size": 2606580,
+      "license": "MIT",
+      "source_url": "https://github.com/GeyserMC/Floodgate-Modded",
+      "author": "geysermc",
+      "published_at": "2026-09-17",
+      "featured": false,
+      "downloads": 556574,
+      "rating": 4.9,
+      "rating_count": 38
+    },
+    {
+      "name": "Simple Voice Chat",
+      "slug": "simple-voice-chat",
+      "summary": "A working voice chat in Minecraft!",
+      "description": "Modrinth\n|\nCurseForge\n|\nDiscord\n|\nWiki\n|\nFAQ\n|\nCredits\n|\nAPI\n\n# Simple Voice Chat\n\nA proximity voice chat for Minecraft with a variety of addons that offer additional features and functionalities.\n\n⚠️ **NOTE** This mod requires special setup on the server in order to work.\nPlease read the wiki for more information.\n\n    Please join the Discord if you have questions!\n\n## Downloads\n\n- Fabric\n- NeoForge\n- Forge\n- Bukkit/Spigot/Paper\n- Quilt\n- Velocity\n- BungeeCord/Waterfall\n\n## Features\n\n- Push to talk\n- Voice activation\n- Proximity voice chat\n- Password protected groups\n- Automatic voice activity detection\n- Automatic microphone gain adjustment\n- Opus codec\n- RNNoise recurrent neural network noise suppression\n- OpenAL audio\n- Cross compatibility between Fabric, NeoForge, Forge, Quilt, Bukkit, Spigot and Paper\n- Support for Velocity, BungeeCord and Waterfall\n- Compatibility with ModMenu (Use ClothConfig for a better configuration UI)\n- Configurable push to talk key\n- Microphone and speaker test playback\n- Configurable voice distance\n- Whispering\n- Individual player volume adjustment\n- Microphone amplification\n- 3D sound\n- AES encryption\n- Audio recording with separate audio tracks\n- A powerful API\n- Many addons\n\n## Icons\n\n## The GUI\n\nYou can open the voice chat GUI by pressing the `V` key.\nThis allows you to open the settings, group chats, mute yourself, disable the voice chat, start/stop a recording and hide all icons.\n\n### Group Chats",
+      "version": "bukkit-2.6.27",
+      "category": "voice",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "proximity",
+        "microphone",
+        "teamspeak"
+      ],
+      "thumbnail": "/img/thumbs/simple-voice-chat.svg",
+      "banner": "/img/banners/simple-voice-chat.svg",
+      "screenshots": [
+        "/img/screenshots/simple-voice-chat-1.webp",
+        "/img/screenshots/simple-voice-chat-2.webp",
+        "/img/screenshots/simple-voice-chat-3.webp"
+      ],
+      "icon": "/img/icons/simple-voice-chat.png",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar",
+      "file_name": "voicechat-bukkit-2.6.27.jar",
+      "file_size": 940342,
+      "license": "LicenseRef-All-Rights-Reserved",
+      "source_url": "https://github.com/henkelmax/simple-voice-chat",
+      "author": "henkelmax",
+      "published_at": "2026-10-28",
+      "featured": true,
+      "downloads": 76708221,
+      "rating": 4.8,
+      "rating_count": 36
+    },
+    {
+      "name": "ViaVersion",
+      "slug": "viaversion",
+      "summary": "Allow newer Java Edition clients to connect to older servers.",
+      "description": "# ViaVersion\nAllows you to connect to servers that are older than your Java Edition client version. See our GitHub page for more information.\n\n**On Fabric, use either ViaFabric or ViaFabricPlus. To override the included version**\n- in **ViaFabric**, put ViaVersion into the `mods` folder\n- in **ViaFabricPlus**, put ViaVersion into the `config/viafabricplus/jars` folder\n\nBungee and Sponge also have their own platform implementations.\n\nRequires Java 17. See here how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from our ci.\n\n## Get access to Via* with new MC version support early\n**Starting with 1.20.5, ViaVersion and ViaBackwards will only be released a day or so *after* a Minecraft update** unless the protocol changes of the update were trivial. **If you want early-access, usually days or even weeks before the final release, you can subscribe to either**:\n- GitHub Sponsors (*preferred option*. Use the `/verify` command on this Discord after), or alternatively\n- Patreon (see the highest tier and make sure to link Patreon to your Discord account under Discord Settings->Connections)\n\n## Note on release channels\nIt is recommended to always use the latest beta release. Alpha builds are used for work on snapshot version compatibility or other cutting-edge changes.\n\n**Always use the same build channel across the ViaVersion, ViaBackwards, and ViaRewind projects.**\n\nReleases/Dev Builds\n--------\nYou can find official releases in the following places:",
+      "version": "5.12.3-SNAPSHOT+1119",
+      "category": "crossplay",
+      "game": "Server Plugins",
+      "tags": [
+        "folia",
+        "paper",
+        "velocity",
+        "bedrock",
+        "java",
+        "bridge"
+      ],
+      "thumbnail": "/img/thumbs/viaversion.svg",
+      "banner": "/img/banners/viaversion.svg",
+      "screenshots": [
+        "/img/screenshots/viaversion-features.svg"
+      ],
+      "icon": "/img/icons/viaversion.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/OKm4Zi14/ViaVersion-5.12.3-SNAPSHOT.jar",
+      "file_name": "ViaVersion-5.12.3-SNAPSHOT.jar",
+      "file_size": 6519553,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/ViaVersion/ViaVersion",
+      "author": "viaversion",
+      "published_at": "2026-11-07",
+      "featured": false,
+      "downloads": 3495348,
+      "rating": 4.8,
+      "rating_count": 52
+    },
+    {
+      "name": "ViaBackwards",
+      "slug": "viabackwards",
+      "summary": "Allow older Java Edition clients to connect to newer servers.",
+      "description": "# ViaBackwards\n\n**On Fabric, use either ViaFabric or ViaFabricPlus. To override the included version**\n- in **ViaFabric**, put ViaBackwards into the `mods` folder\n- in **ViaFabricPlus**, put ViaBackwards into the `ViaFabricPlus/jars` folder\n\n**Depending on the platform and version, this also requires ViaVersion.**\n\nRequires Java 17. See here how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from our ci.\n\n## Get access to Via* with new MC version support early\n**Starting with 1.20.5, ViaVersion and ViaBackwards will only be released a day or so *after* a Minecraft update** unless the protocol changes of the update were trivial. **If you want early-access, usually days or even weeks before the final release, you can subscribe to either**:\n- GitHub Sponsors (*preferred option, also comes with source code access*. Use the `/verify` command on this Discord after), or alternatively\n- Patreon (see the highest tier and make sure to link Patreon to your Discord account under Discord Settings->Connections)\n\n## Note on release channels\nIt is recommended to always use the latest beta release. Alpha builds are used for work on snapshot version compatibility or other cutting-edge changes.\n\n**Always use the same build channel across the ViaVersion, ViaBackwards, and ViaRewind projects.**\n\nReleases/Dev Builds\n-\nYou can find releases in the following places:",
+      "version": "5.12.3-SNAPSHOT+669",
+      "category": "crossplay",
+      "game": "Server Plugins",
+      "tags": [
+        "folia",
+        "paper",
+        "velocity",
+        "bedrock",
+        "java",
+        "bridge"
+      ],
+      "thumbnail": "/img/thumbs/viabackwards.svg",
+      "banner": "/img/banners/viabackwards.svg",
+      "screenshots": [
+        "/img/screenshots/viabackwards-features.svg"
+      ],
+      "icon": "/img/icons/viabackwards.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/DuSWMuYg/ViaBackwards-5.12.3-SNAPSHOT.jar",
+      "file_name": "ViaBackwards-5.12.3-SNAPSHOT.jar",
+      "file_size": 1441395,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/ViaVersion/ViaBackwards",
+      "author": "viaversion",
+      "published_at": "2026-11-10",
+      "featured": false,
+      "downloads": 2337160,
+      "rating": 4.4,
+      "rating_count": 36
+    },
+    {
+      "name": "ViaRewind",
+      "slug": "viarewind",
+      "summary": "ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions.",
+      "description": "# ViaRewind\n**ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions.**\nRuns on 1.9-latest servers or 1.8 clients and lower.\n\n**You can override the included version in ViaFabric or ViaProxy:**\n- in **ViaFabric**, put ViaRewind into the `mods` folder\n- in **ViaProxy**, put ViaRewind into the `jars` folder\n\nRequires Java 17. See here how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from our ci.\n\n**Requires ViaVersion and ViaBackwards to be installed..**\n\nReleases/Dev Builds\n-\nYou can find releases in the following places:\n\n- **Hangar (for our plugins)**: https://hangar.papermc.io/ViaVersion/ViaRewind\n- **Modrinth (for our mods)**: https://modrinth.com/mod/viarewind\n- **GitHub**: https://github.com/ViaVersion/ViaRewind/releases\n\nDev builds for **all** of our projects are on our Jenkins server:\n\n- **Jenkins**: https://ci.viaversion.com/view/ViaRewind/\n\nOther Links\n-\n**Maven:** https://repo.viaversion.com/\n\n**Issue tracker:** https://github.com/ViaVersion/ViaRewind/issues\n\n**List of contributors:** https://github.com/ViaVersion/ViaRewind/graphs/contributors",
+      "version": "4.2.0",
+      "category": "crossplay",
+      "game": "Server Plugins",
+      "tags": [
+        "fabric",
+        "folia",
+        "paper",
+        "bedrock",
+        "java",
+        "bridge"
+      ],
+      "thumbnail": "/img/thumbs/viarewind.svg",
+      "banner": "/img/banners/viarewind.svg",
+      "screenshots": [
+        "/img/screenshots/viarewind-features.svg"
+      ],
+      "icon": "/img/icons/viarewind.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar",
+      "file_name": "ViaRewind-4.2.0.jar",
+      "file_size": 408809,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/ViaVersion/ViaRewind",
+      "author": "viaversion",
+      "published_at": "2026-09-18",
+      "featured": false,
+      "downloads": 714760,
+      "rating": 4.9,
+      "rating_count": 43
+    },
+    {
+      "name": "LuckPerms",
+      "slug": "luckperms",
+      "summary": "A permissions plugin/mod for Minecraft servers.",
+      "description": "# LuckPerms\n\nLuckPerms is a permissions plugin/mod for Minecraft servers. It allows server admins to control what features players can use by creating groups and assigning permissions.\n\nIt is:\n\n* **fast** - written with performance and scalability in mind.\n* **reliable** - trusted by thousands of server admins, and the largest of server networks.\n* **easy to use** - setup permissions using commands, directly in config files, or using the web editor.\n* **flexible** - supports a variety of data storage options, and works on lots of different server types.\n* **extensive** - a plethora of customization options and settings which can be changed to suit your server.\n* **free** - available for download and usage at no cost, and permissively licensed so it can remain free forever.\n\nFor more information, see the wiki article on Why LuckPerms?\n\n### Useful Links\nThe latest downloads & other useful links can be found on the project homepage at luckperms.net.\n\nThe plugin has extensive documentation available on the wiki. Please use the resources there before coming to us directly for support.\n\nSupport for the plugin is provided on Discord. If you have a question which cannot be answered by reading the wiki, the best place to ask it is there.\n\nIf you would like to report a bug, please open a ticket on GitHub.\n\n___\n\nLuckPerms is proudly sponsored by BisectHosting.​",
+      "version": "5.5.71-bukkit",
+      "category": "permissions",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "ranks",
+        "groups",
+        "luckperms"
+      ],
+      "thumbnail": "/img/thumbs/luckperms.svg",
+      "banner": "/img/banners/luckperms.svg",
+      "screenshots": [
+        "/img/screenshots/luckperms-features.svg"
+      ],
+      "icon": "/img/icons/luckperms.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/b0mk8uS6/LuckPerms-Bukkit-5.5.71.jar",
+      "file_name": "LuckPerms-Bukkit-5.5.71.jar",
+      "file_size": 1501521,
+      "license": "MIT",
+      "source_url": "https://github.com/lucko/LuckPerms",
+      "author": "luckperms",
+      "published_at": "2026-08-06",
+      "featured": true,
+      "downloads": 3066839,
+      "rating": 4.4,
+      "rating_count": 21
+    },
+    {
+      "name": "TAB",
+      "slug": "tab-was-taken",
+      "summary": "An all-in-one solution that works",
+      "description": "TAB is an all-in-one plugin for displaying information in various places, which aims to outperform all similar plugins in terms of features, compatibility and performance.\nThe compact configuration allows you to get the plugin to work the way you want regardless of how simple or complex you want it to be or how experienced you are.\nThe default configuration already contains useful values and examples to give you a better understanding and get you started quickly with instant results.\nThe extensive wiki answers any of your questions.\n\n# Discord?\nOfficial support by me is no longer provided to free users due to limited time and extreme inefficiency (see provided services) for more info).\nHowever, you can join this fresh new community discord) made by a nice person who promises to help everyone with all plugins, including TAB.\n\nBefore you consider requiring assistance, check out the wiki first. It will answer any questions you may have and is also constantly getting improved.",
+      "version": "6.2.1",
+      "category": "management",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "bungeecord",
+        "fabric",
+        "tab",
+        "placeholders",
+        "essentials"
+      ],
+      "thumbnail": "/img/thumbs/tab-was-taken.svg",
+      "banner": "/img/banners/tab-was-taken.svg",
+      "screenshots": [
+        "/img/screenshots/tab-was-taken-1.png",
+        "/img/screenshots/tab-was-taken-2.png",
+        "/img/screenshots/tab-was-taken-3.png"
+      ],
+      "icon": "/img/icons/tab-was-taken.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/gG7VFbG0/versions/HlsRTW5F/TAB%20v6.2.1.jar",
+      "file_name": "TAB v6.2.1.jar",
+      "file_size": 8483627,
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/NEZNAMY/TAB",
+      "author": "neznamy",
+      "published_at": "2026-10-18",
+      "featured": false,
+      "downloads": 1357610,
+      "rating": 4.5,
+      "rating_count": 14
+    },
+    {
+      "name": "ajLeaderboards",
+      "slug": "ajleaderboards",
+      "summary": "Create leaderboards for almost anything!",
+      "description": "# ajLeaderboards\n\najLeaderboards is a plugin to allow you to create leaderboards for basically anything using PlaceholderAPI placeholders.\n\n- Supports server versions 1.8.x-1.21.x & 26.1.x and will (almost certainly) work fine on new MC versions without requiring an update.\n- Can be used to make leaderboards from basically any plugin, it just needs to have a PAPI placeholder that returns a number.\n- Can show player prefixes/suffixes (from Vault) on the leaderboard\n- Display leaderboards anywhere that PlaceholderAPI is supported (holograms / display entities, NPCs, etc.)\n- Display leaderboards on signs (built-in and fully customizable)\n- Display leaderboards with NPCs (using PAPI, see wiki)\n- Players' heads above signs\n- Players' heads on Armor Stands\n- MySQL supported (to make sure leaderboards are synced, the target placeholder must also be synced)\n- \"Extra\" placeholders (allows you to display any placeholders' text alongside the leaderboard)\n- Timed leaderboards that reset automatically without effecting all-time stats (hourly, daily, monthly, etc.)\n- Folia Support\n- More features to come! (request them)\n\nA leaderboard displayed using holograms\n\nA NPC leaderboard using Citizens\n\nA sign leaderboard (using the built-in signs) with heads.\n(also supports Armor Stands, and the heads are optional)\n\nInteractive hologram leaderboards using DecentHolograms' pages feature.\nBasically, each timed type is a separate page, and the pages are switched by clicking.\n\n**You must have PlaceholderAPI installed!**\n\nSetup is pretty straightforward.",
+      "version": "2.11.0-b339",
+      "category": "management",
+      "game": "Server Plugins",
+      "tags": [
+        "paper",
+        "spigot",
+        "tab",
+        "placeholders",
+        "essentials"
+      ],
+      "thumbnail": "/img/thumbs/ajleaderboards.svg",
+      "banner": "/img/banners/ajleaderboards.svg",
+      "screenshots": [
+        "/img/screenshots/ajleaderboards-1.webp",
+        "/img/screenshots/ajleaderboards-2.webp",
+        "/img/screenshots/ajleaderboards-3.webp"
+      ],
+      "icon": "/img/icons/ajleaderboards.png",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/C9BKEl8Y/versions/eJUdoZDl/ajLeaderboards-2.11.0-b339.jar",
+      "file_name": "ajLeaderboards-2.11.0-b339.jar",
+      "file_size": 2419622,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/ajgeiss0702/ajLeaderboards",
+      "author": "ajgeiss",
+      "published_at": "2026-10-15",
+      "featured": false,
+      "downloads": 149406,
+      "rating": 4.9,
+      "rating_count": 15
+    },
+    {
+      "name": "EssentialsX",
+      "slug": "essentialsx",
+      "summary": "The essential plugin suite for Paper and Spigot servers.",
+      "description": "# EssentialsX\n\nEssentialsX is the essential plugin suite for Spigot and Paper servers, including over 130 commands and countless features for servers of any scale!\n\nEssentialsX is a modern continuation of the original Essentials suite for Bukkit, with support for the latest Minecraft versions.\nEssentialsX also includes several performance enhancements and fixes on top of the original Essentials, as well as plenty of new useful features for servers.\nYou can view major differences and learn how to set EssentialsX up over at the EssentialsX website.\n\n## Requirements​\n\n- EssentialsX is designed to use modern permissions plugins - we strongly recommend **LuckPerms**. You also need **Vault** for prefix/suffix support.\n- EssentialsX currently supports CraftBukkit, Spigot and **Paper (recommended)**. Other server implementations may work, but we don’t recommend them as they may cause compatibility issues.\n- EssentialsX officially supports Minecraft 1.19.4 and 1.18.2, and also runs on older versions dating back to 1.8.8.\n\n## Support​\n\nLooking for help with EssentialsX? You can join the **MOSS server** on Discord for community-powered support. You can also start a discussion or report bugs on GitHub.\n\n## Donate​\n\nEssentialsX is provided completely free-of-charge. If you’d like to support the EssentialsX project, you can make a recurring donation on Patreon or GitHub Sponsors, or make a one-off donation on Ko-fi.\n\nIf you’re not able to donate, we’d really appreciate if you could give us a star on GitHub. You can also join MOSS to help out other EssentialsX users.",
+      "version": "2.22.0",
+      "category": "management",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "paper",
+        "spigot",
+        "tab",
+        "placeholders",
+        "essentials"
+      ],
+      "thumbnail": "/img/thumbs/essentialsx.svg",
+      "banner": "/img/banners/essentialsx.svg",
+      "screenshots": [
+        "/img/screenshots/essentialsx-1.png",
+        "/img/screenshots/essentialsx-2.png",
+        "/img/screenshots/essentialsx-3.gif"
+      ],
+      "icon": "/img/icons/essentialsx.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar",
+      "file_name": "EssentialsX-2.22.0.jar",
+      "file_size": 4861125,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/EssentialsX/Essentials/",
+      "author": "essentialsx",
+      "published_at": "2026-05-31",
+      "featured": true,
+      "downloads": 932391,
+      "rating": 4.7,
+      "rating_count": 8
+    },
+    {
+      "name": "WorldEdit",
+      "slug": "worldedit",
+      "summary": "A Minecraft Map Editor... that runs in-game! With selections, schematics, copy and paste, brushes, and scripting. Use it in creative, or use it temporarily…",
+      "description": "**A Minecraft Map Editor... that runs in-game!**\nWith selections, schematics, copy and paste, brushes, and scripting.\nUse it in creative, or use it temporarily in survival.\n\nJava Edition required.\nCompatible with NeoForge, Fabric, and Bukkit-based platforms (Spigot and Paper).\n\n  🛑 Make sure that you are using the Java version of Minecraft. **WorldEdit does not support Bedrock!**\n\nMod version:\n\n1. Install NeoForge or Fabric.\n2. Download WorldEdit from this page (make sure you grab the mod version, not the plugin).\n3. Put the WorldEdit mod file into your mods folder.\n\nPlugin version:\n\n1. Set up a Bukkit server such as Spigot or Paper (Paper is recommended over Spigot).\n2. Download WorldEdit from this page (make sure you grab the plugin version, not the mod).\n3. Put the WorldEdit plugin file into your plugins folder.\n\nCheck YouTube for tutorials, or read the official documentation\n\n**The most complete source of WorldEdit information is our documentation, check them out here!**\n\nIf you need further help than what the documentation can provide, you can join our Discord server.\n\n**Do I need cheats on?**\n\nIf you're playing on single player: Yes, cheats must be enabled for the world to use WorldEdit, but you can change this in the configuration. If you're running a server: Only opped users can use WorldEdit, though this can be changed too.\n\n**Can anyone use it?**\n\nOn servers, only opped users or users with permissions supplied with a permissions plugin can use WorldEdit. On LAN, anyone can use it if cheats are enabled.\n\n**How do you use WorldEdit?**",
+      "version": "7.4.6",
+      "category": "world",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "worldedit",
+        "rollback",
+        "claims"
+      ],
+      "thumbnail": "/img/thumbs/worldedit.svg",
+      "banner": "/img/banners/worldedit.svg",
+      "screenshots": [
+        "/img/screenshots/worldedit-features.svg"
+      ],
+      "icon": "/img/icons/worldedit.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar",
+      "file_name": "worldedit-bukkit-7.4.6.jar",
+      "file_size": 7870216,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/EngineHub/WorldEdit/",
+      "author": "enginehub",
+      "published_at": "2026-10-15",
+      "featured": false,
+      "downloads": 11894508,
+      "rating": 4.6,
+      "rating_count": 54
+    },
+    {
+      "name": "WorldGuard",
+      "slug": "worldguard",
+      "summary": "WorldGuard lets you and players guard areas of land against griefers and undesirables as well as tweak and disable various gameplay features of Minecraft.",
+      "description": "**Protect your server!**\n\nWorldGuard lets you and players guard areas of land against griefers and undesirables as well as tweak and disable various gameplay features of Minecraft.\n\n🛑 Make sure that you are using the Java version of Minecraft.\n\n1. Set up a Bukkit server such as Spigot or Paper (Paper is recommended over Spigot).\n2. Download WorldEdit from the WorldEdit page.\n3. Download WorldGuard from this page  (see the Files tab above for all versions).\n4. Put the WorldEdit and WorldGuard plugin files into your plugins folder.\n\nCheck YouTube for tutorials, or read the official documentation.\n\nJoin our Discord server if you need help with installing or using WorldGuard.\n\n**Make sure to check the docs first!**\n\n    Create zones in your world that only permit mods or certain players from building within\n    Set additional game rules on your server (deny wither block damage, falling damage, etc.)\n    Set game rules on specific areas (food regen, health regen, disable PvP, TNT, control mob damage) in your world\n    Blacklist certain items and blocks so they can't be used\n    Dump useful statistics and information about your server (/wg report -p)\n    CPU profile your server (/wg profile -p)\n    Add useful commands like an immediate \"STOP ALL FIRE SPREAD\" command.\n    Works, more or less, with mods (other Bukkit plugins and FTB mods)\n    Protects against many types of grief (fire spread, tree growth, TNT cannons, piston machines, crop trampling, paintings and item frames, etc.), and certain interactions can also be allowed (door open, lever usage, etc.)\n    Well documented, a",
+      "version": "7.0.21",
+      "category": "world",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "worldedit",
+        "rollback",
+        "claims"
+      ],
+      "thumbnail": "/img/thumbs/worldguard.svg",
+      "banner": "/img/banners/worldguard.svg",
+      "screenshots": [
+        "/img/screenshots/worldguard-features.svg"
+      ],
+      "icon": "/img/icons/worldguard.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
+      "file_name": "worldguard-bukkit-7.0.21.jar",
+      "file_size": 1200393,
+      "license": "LGPL-3.0-only",
+      "source_url": "https://github.com/EngineHub/WorldGuard",
+      "author": "enginehub",
+      "published_at": "2026-11-03",
+      "featured": false,
+      "downloads": 1009361,
+      "rating": 4.5,
+      "rating_count": 55
+    },
+    {
+      "name": "CoreProtect",
+      "slug": "coreprotect",
+      "summary": "CoreProtect is a fast, efficient, data logging and anti-griefing tool. Rollback and restore any amount of damage. Designed with large servers in mind,…",
+      "description": "# CoreProtect Community Edition\n\nCoreProtect is a fast, efficient data logging and anti-griefing tool. Inspect, lookup, rollback, and restore any amount of damage without impacting your server performance.\n\nCoreProtect is the #1 anti-griefing plugin, and has been actively developed since early 2012.\n\n## Donation Keys\n\nTo support the project and obtain a donation key, visit coreprotect.net/donate.\n\n## Other Plugins\n\n* DarkerNights: spigotmc.org/resources/darkernights.87814\n* TransitTubes: patreon.com/posts/75731668\n\n## Video Tutorial\n\n## Core Features\n\n* Fast, efficient data logging.\n* Rollbacks and restores with lag-free processing.\n* Multi-threaded to ensure server performance is never impacted.\n* No configuration required. Install the plugin, and you're good to go.\n* Embedded DuckDB columnar storage by default, with optional ClickHouse, SQLite, and MySQL support.\n* Supports Bukkit, Spigot, Paper, Folia, MultiPaper, and more.\n* Permission system support and advanced lookup permissions.\n* Easy-to-use commands and inspector.\n* Advanced lookup filters and operation limits by radius, world, or WorldEdit selection.\n* Paginated results with clickable pagination.\n* Preview rollbacks and restores, and undo rollbacks by restoring the same data.\n* Rollback or restore specific users, multiple users, or global activity.\n* Inventory rollback support.\n* Purge old data by time, world, and block type.\n* Multi-world support.\n* Configurable global and per-world logging settings.\n* Safe default parameters.\n* Include or exclude specific blocks, items, entities, or users, plus logging blacklis",
+      "version": "24.1",
+      "category": "world",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "worldedit",
+        "rollback",
+        "claims"
+      ],
+      "thumbnail": "/img/thumbs/coreprotect.svg",
+      "banner": "/img/banners/coreprotect.svg",
+      "screenshots": [
+        "/img/screenshots/coreprotect-1.webp",
+        "/img/screenshots/coreprotect-features.svg"
+      ],
+      "icon": "/img/icons/coreprotect.png",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/Lu3KuzdV/versions/3sehX6Sg/CoreProtect-CE-24.1.jar",
+      "file_name": "CoreProtect-CE-24.1.jar",
+      "file_size": 1113283,
+      "license": "Artistic-2.0",
+      "source_url": "https://github.com/PlayPro/CoreProtect",
+      "author": "playpro",
+      "published_at": "2026-09-24",
+      "featured": false,
+      "downloads": 595564,
+      "rating": 4.2,
+      "rating_count": 52
+    },
+    {
+      "name": "GriefPrevention",
+      "slug": "griefprevention",
+      "summary": "The self-service anti-griefing Bukkit plugin for Minecraft servers since 2011.",
+      "description": "[![Discord][discord-shield]][discord-url]\n[![Docs][docs-shield]][docs-url]\n[![GitHub][github-shield]][github-url]\n[![IRC][irc-shield]][irc-url]\n[![Patreon][patreon-shield]][patreon-url]\n[![Downloads][downloads-shield]][bukkit-url]\n![GriefPrevention Logo][gp-logo]\n# The self-service anti-griefing plugin for Minecraft servers since 2011\n\n## Platforms\n#### Any stable CraftBukkit derivative ([Spigot][spigot-url], [Paper][paper-url], [Pufferfish][pufferfish-url], [Purpur][purpur-url], etc.)\nGriefPrevention is targeted to support the latest available version of these platforms. Older versions can be found on our [BukkitDev][bukkit-url].\n\n** _Note: Older versions are no longer updated and may not receive any support_\n\n## Support\n#### [Docs][docs-url] - Configuration, Commmands, Permissions, API, and more!\n#### [Issue Tracker][issues-url] - Report any problems or bugs\n#### [GitHub Discussions][discussions-url] - New ideas, Feature requests, and Other Discussions\n#### [IRC Chat][irc-url] or [Discord][discord-url] - Talk and get help from community!\n\n## Addons\n#### Addons provide additional features to GriefPrevention. Some community made addons have been listed in our [GitHub Discussions][addons-url] addons section.\n\n[![GriefPrevention bStats info][bstats-svg]][bstats-url]",
+      "version": "16.18.8",
+      "category": "world",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "paper",
+        "purpur",
+        "worldedit",
+        "rollback",
+        "claims"
+      ],
+      "thumbnail": "/img/thumbs/griefprevention.svg",
+      "banner": "/img/banners/griefprevention.svg",
+      "screenshots": [
+        "/img/screenshots/griefprevention-features.svg"
+      ],
+      "icon": "/img/icons/griefprevention.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/O4o4mKaq/versions/MtwPHMAS/GriefPrevention.jar",
+      "file_name": "GriefPrevention.jar",
+      "file_size": 384582,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/GriefPrevention/GriefPrevention",
+      "author": "griefprevention",
+      "published_at": "2026-11-01",
+      "featured": false,
+      "downloads": 236223,
+      "rating": 4.3,
+      "rating_count": 38
+    },
+    {
+      "name": "PlaceholderAPI",
+      "slug": "placeholderapi",
+      "summary": "A resource that allows information from your favourite plugins be shown practically anywhere!",
+      "description": "**PlaceholderAPI** is a plugin for Spigot servers that allows server owners to display information from various plugins with a uniform format.\n\nSupport for specific plugins are provided either by the plugin itself or through expansions. The expansions may be downloaded in-game through the PAPI Expansion Cloud. There are currently over 230+ expansions that support a wide variety of plugins, such as Essentials, Factions, LuckPerms, and Vault. If you're a developer and you want to add support for PlaceholderAPI in your plugin please head to our API Usage page for more information.\n\n**PlaceholderAPI** has been downloaded over 2,000,000 times and is currently used concurrently on over 50,000 servers, which makes it a must-have for a server of any type or scale.\n\nThe `config.yml` contains the core plugin customization settings as well as a section specifically for expansions that wish to add configurable options too.\n\nAny settings an expansion may allow you to change will be added to the `config.yml` when that specific expansion is loaded.",
+      "version": "2.12.3",
+      "category": "management",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "tab",
+        "placeholders",
+        "essentials"
+      ],
+      "thumbnail": "/img/thumbs/placeholderapi.svg",
+      "banner": "/img/banners/placeholderapi.svg",
+      "screenshots": [],
+      "icon": "/img/icons/placeholderapi.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/lKEzGugV/versions/pIvQcXW8/PlaceholderAPI-2.12.3.jar",
+      "file_name": "PlaceholderAPI-2.12.3.jar",
+      "file_size": 1160690,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/PlaceholderAPI/PlaceholderAPI",
+      "author": "placeholderapi",
       "published_at": "2026-07-03",
       "featured": false,
-      "downloads": 55240,
-      "rating": 4.33,
-      "rating_count": 6
+      "downloads": 458125,
+      "rating": 4.3,
+      "rating_count": 21
     },
     {
-      "name": "BlockWave Texture Pack",
-      "slug": "blockwave-texture-pack",
-      "summary": "Crisp 16x textures with bold outlines and saturated ores for competitive play.",
-      "description": "Crisp 16x textures with bold outlines and saturated ores for competitive play.\n\nBlockWave keeps the vanilla silhouette of every block but reimagines it with punchier colour, cleaner edges and ores you can spot from across a cave.\n\nDesigned with PvP in mind: ores pop, potions are colour coded and the sky stays readable during fast fights.\n\n## Features\n- 16x resolution — runs on anything\n- Highlighted ore variants for fast mining\n- Custom items, icons and enchant glint\n- Animated water, lava and portal textures\n\n## Compatibility\nBuilt for Minecraft stable branch — textures, 16x, colorful. Always back up your files before installing any mod.",
-      "version": "1.6.4",
-      "category": "graphics",
-      "game": "Minecraft",
-      "tags": [
-        "textures",
-        "16x",
-        "colorful",
-        "pvp"
-      ],
-      "thumbnail": "/img/thumbs/blockwave-texture-pack.svg",
-      "banner": "/img/banners/blockwave-texture-pack.svg",
-      "screenshots": [
-        "/img/screenshots/blockwave-texture-pack-1.svg",
-        "/img/screenshots/blockwave-texture-pack-2.svg",
-        "/img/screenshots/blockwave-texture-pack-3.svg"
-      ],
-      "install_instructions": "1. Download BlockWave-1.6.4.zip.\n2. In Minecraft, open Options > Resource Packs > Open Pack Folder.\n3. Move the zip into that folder and enable it from the list.\n4. Restart the world and enjoy the new look.",
-      "download_url": "/files/blockwave-texture-pack.zip",
-      "file_name": "blockwave-texture-pack-v1.6.4.zip",
-      "file_size": 1230,
-      "author": "pixelqueen",
-      "published_at": "2026-07-02",
-      "featured": true,
-      "downloads": 143210,
-      "rating": 4.67,
-      "rating_count": 6
-    },
-    {
-      "name": "Raven Loadout Skins",
-      "slug": "raven-loadout-skins",
-      "summary": "Four legend skin bundles with matching weapon wraps and banner frames.",
-      "description": "Four legend skin bundles with matching weapon wraps and banner frames.\n\nRaven Loadout Skins ships four themed bundles — each one includes a legend skin, two weapon wraps and a banner frame that share the same material language.\n\nAll assets are original models and do not touch gameplay data.\n\n## Features\n- 4 complete themed bundles\n- Legend skins, weapon wraps and banners\n- Original models, no gameplay changes\n- Colour variants for each bundle\n\n## Compatibility\nBuilt for Apex Legends stable branch — skins, cosmetic, legend. Always back up your files before installing any mod.",
-      "version": "1.5.0",
-      "category": "skins",
-      "game": "Apex Legends",
-      "tags": [
-        "skins",
-        "cosmetic",
-        "legend",
-        "bundle"
-      ],
-      "thumbnail": "/img/thumbs/raven-loadout-skins.svg",
-      "banner": "/img/banners/raven-loadout-skins.svg",
-      "screenshots": [
-        "/img/screenshots/raven-loadout-skins-1.svg",
-        "/img/screenshots/raven-loadout-skins-2.svg",
-        "/img/screenshots/raven-loadout-skins-3.svg"
-      ],
-      "install_instructions": "1. Extract the archive into your Apex installation.\n2. Run RavenSync.exe and press Patch.\n3. Launch the game and open the Legend tab.\n4. Find the bundles under your unlocked cosmetics.",
-      "download_url": "/files/raven-loadout-skins.zip",
-      "file_name": "raven-loadout-skins-v1.5.0.zip",
-      "file_size": 1185,
-      "author": "luna_mods",
-      "published_at": "2026-06-29",
-      "featured": false,
-      "downloads": 39760,
-      "rating": 4.2,
-      "rating_count": 5
-    },
-    {
-      "name": "Phantom Weapon Bundle",
-      "slug": "phantom-weapon-bundle",
-      "summary": "Eight silencer-themed weapon models with custom inspect animations and sounds.",
-      "description": "Eight silencer-themed weapon models with custom inspect animations and sounds.\n\nPhantom Bundle reworks eight core weapon models with a matte-black finish, subtle edge wear and re-recorded suppressor audio.\n\nEvery model keeps the original hitboxes and reload timing, so nothing about competitive play changes — only the aesthetics.\n\n## Features\n- 8 reworked weapon models\n- Custom inspect animations\n- Re-recorded suppressed audio\n- Server-side optional (works offline too)\n\n## Compatibility\nBuilt for Counter-Strike 2 stable branch — skins, models, pvp. Always back up your files before installing any mod.",
-      "version": "1.9.2",
-      "category": "weapons",
-      "game": "Counter-Strike 2",
-      "tags": [
-        "skins",
-        "models",
-        "pvp",
-        "sound"
-      ],
-      "thumbnail": "/img/thumbs/phantom-weapon-bundle.svg",
-      "banner": "/img/banners/phantom-weapon-bundle.svg",
-      "screenshots": [
-        "/img/screenshots/phantom-weapon-bundle-1.svg",
-        "/img/screenshots/phantom-weapon-bundle-2.svg",
-        "/img/screenshots/phantom-weapon-bundle-3.svg"
-      ],
-      "install_instructions": "1. Extract the archive into your CS2 game directory.\n2. Launch CS2 once so the workshop cache refreshes.\n3. Enable the pack in Settings > Game > Custom Content.\n4. Restart the match to see the new models.",
-      "download_url": "/files/phantom-weapon-bundle.zip",
-      "file_name": "phantom-weapon-bundle-v1.9.2.zip",
-      "file_size": 1223,
-      "author": "modsmith",
-      "published_at": "2026-06-25",
-      "featured": false,
-      "downloads": 64230,
-      "rating": 4.33,
-      "rating_count": 6
-    },
-    {
-      "name": "Starfall Armoury",
-      "slug": "starfall-armoury",
-      "summary": "28 new weapons, three bosses and a meteor biome for post-Moon Lord worlds.",
-      "description": "28 new weapons, three bosses and a meteor biome for post-Moon Lord worlds.\n\nStarfall Armoury extends the end game with a meteor biome that crashes into your world after Moon Lord, opening a tech tree of 28 weapons and accessories.\n\nThree new bosses guard the tiers, each with attack patterns built around movement rather than raw stats.\n\n## Features\n- 28 craftable weapons and 9 accessories\n- 3 new bosses with multi-phase fights\n- Meteor biome with unique ore and enemies\n- Full recipe integration with vanilla benches\n\n## Compatibility\nBuilt for Terraria stable branch — weapons, bosses, content. Always back up your files before installing any mod.",
-      "version": "2.0.5",
-      "category": "weapons",
-      "game": "Terraria",
-      "tags": [
-        "weapons",
-        "bosses",
-        "content",
-        "magic"
-      ],
-      "thumbnail": "/img/thumbs/starfall-armoury.svg",
-      "banner": "/img/banners/starfall-armoury.svg",
-      "screenshots": [
-        "/img/screenshots/starfall-armoury-1.svg",
-        "/img/screenshots/starfall-armoury-2.svg",
-        "/img/screenshots/starfall-armoury-3.svg"
-      ],
-      "install_instructions": "1. Install tModLoader and create a 1.4.4 character.\n2. Drop StarfallArmoury.tmod into your Mods folder.\n3. Enable the mod in the mod browser and reload.\n4. Enter a world to trigger the meteor event.",
-      "download_url": "/files/starfall-armoury.zip",
-      "file_name": "starfall-armoury-v2.0.5.zip",
-      "file_size": 1188,
-      "author": "luna_mods",
-      "published_at": "2026-06-25",
-      "featured": false,
-      "downloads": 34980,
-      "rating": 4.67,
-      "rating_count": 6
-    },
-    {
-      "name": "Zero Gravity Arena",
-      "slug": "zero-gravity-arena",
-      "summary": "A low-gravity creative island built for chaotic build fights and trick shots.",
-      "description": "A low-gravity creative island built for chaotic build fights and trick shots.\n\nZero Gravity Arena drops gravity to 25% and fills the map with bouncing launchers, floating platforms and a ring of low-orbit loot.\n\nBring a squad: the island supports 16 players and tracks trick-shot multipliers on a live leaderboard.\n\n## Features\n- 25% gravity with adjustable slider\n- 16-player lobbies with private codes\n- Trick-shot multiplier leaderboard\n- Weekly rotating obstacle layout\n\n## Compatibility\nBuilt for Fortnite stable branch — gravity, arena, creative. Always back up your files before installing any mod.",
-      "version": "1.2.0",
-      "category": "fun",
-      "game": "Fortnite",
-      "tags": [
-        "gravity",
-        "arena",
-        "creative",
-        "chaos"
-      ],
-      "thumbnail": "/img/thumbs/zero-gravity-arena.svg",
-      "banner": "/img/banners/zero-gravity-arena.svg",
-      "screenshots": [
-        "/img/screenshots/zero-gravity-arena-1.svg",
-        "/img/screenshots/zero-gravity-arena-2.svg",
-        "/img/screenshots/zero-gravity-arena-3.svg"
-      ],
-      "install_instructions": "1. Open Fortnite and head to the Creative tab.\n2. Choose Island Code and enter the code included in the archive.\n3. Press Load and wait for the island to publish.\n4. Share the code with friends and drop in.",
-      "download_url": "/files/zero-gravity-arena.zip",
-      "file_name": "zero-gravity-arena-v1.2.0.zip",
-      "file_size": 1209,
-      "author": "modsmith",
-      "published_at": "2026-06-25",
-      "featured": false,
-      "downloads": 38120,
-      "rating": 4.17,
-      "rating_count": 6
-    },
-    {
-      "name": "Bedrock Shader Lite",
-      "slug": "bedrock-shader-lite",
-      "summary": "Soft shadows, waving foliage and glass-clear water that runs on budget devices.",
-      "description": "Soft shadows, waving foliage and glass-clear water that runs on budget devices.\r\n\r\nBedrock Shader Lite adds soft dynamic shadows, waving crops and reflective water without the GPU cost of a full ray-traced pack.\r\n\r\nIt is tuned for phones and tablets first, so the effect set scales down automatically on weaker hardware.\r\n\r\n## Features\r\n- Soft cascaded shadows\r\n- Waving leaves, grass and crops\r\n- Reflective water with gentle waves\r\n- Auto quality scaling on mobile\r\n\r\n## Compatibility\r\nBuilt for Minecraft Bedrock stable branch — shader, mobile, lighting. Always back up your files before installing any mod.",
-      "version": "1.3.6",
-      "category": "graphics",
-      "game": "Minecraft Bedrock",
-      "tags": [
-        "shader",
-        "mobile",
-        "lighting",
-        "water"
-      ],
-      "thumbnail": "/img/thumbs/bedrock-shader-lite.svg",
-      "banner": "/img/banners/bedrock-shader-lite.svg",
-      "screenshots": [
-        "/img/screenshots/bedrock-shader-lite-1.svg",
-        "/img/screenshots/bedrock-shader-lite-2.svg",
-        "/img/screenshots/bedrock-shader-lite-3.svg"
-      ],
-      "install_instructions": "1. Download BedrockShaderLite.mcpack.\r\n2. Tap the file to import it into Minecraft.\r\n3. In Settings > Global Resources, activate the pack.\r\n4. Create or load a world to see the new lighting.",
-      "download_url": "/files/bedrock-shader-lite.zip",
-      "file_name": "bedrock-shader-lite-v1.3.6.zip",
-      "file_size": 1197,
-      "author": "modsmith",
-      "published_at": "2026-06-20",
-      "featured": false,
-      "downloads": 71932,
-      "rating": 4.57,
-      "rating_count": 7
-    },
-    {
-      "name": "SkyRealms Overhaul",
-      "slug": "skyrealms-overhaul",
-      "summary": "A complete visual rebuild of Skyrim with 4K landscapes and dynamic weather.",
-      "description": "A complete visual rebuild of Skyrim with 4K landscapes and dynamic weather.\n\nSkyRealms rebuilds the province from the ground up: new mountain meshes, parallax landscapes, re-lit interiors and a weather system that shifts with the hours.\n\nThe overhaul is modular — install the core for a lighter footprint, then layer on the interior or weather packs as your hardware allows.\n\n## Features\n- 4K parallax landscapes and cliffs\n- Dynamic weather with 24 distinct states\n- Re-lit dungeons, caves and cities\n- Modular installs for low-end machines\n\n## Compatibility\nBuilt for Skyrim stable branch — landscape, weather, lighting. Always back up your files before installing any mod.",
-      "version": "5.0.0",
-      "category": "graphics",
-      "game": "Skyrim",
-      "tags": [
-        "landscape",
-        "weather",
-        "lighting",
-        "4k"
-      ],
-      "thumbnail": "/img/thumbs/skyrealms-overhaul.svg",
-      "banner": "/img/banners/skyrealms-overhaul.svg",
-      "screenshots": [
-        "/img/screenshots/skyrealms-overhaul-1.svg",
-        "/img/screenshots/skyrealms-overhaul-2.svg",
-        "/img/screenshots/skyrealms-overhaul-3.svg"
-      ],
-      "install_instructions": "1. Install the core archive with your preferred mod manager.\n2. Add the Interior and Weather modules on top (optional).\n3. Run LOOT so the load order stays stable.\n4. Start a new save to let all cells rebuild cleanly.",
-      "download_url": "/files/skyrealms-overhaul.zip",
-      "file_name": "skyrealms-overhaul-v5.0.0.zip",
-      "file_size": 1218,
-      "author": "shadow_byte",
-      "published_at": "2026-06-17",
-      "featured": true,
-      "downloads": 52980,
-      "rating": 4.67,
-      "rating_count": 6
-    },
-    {
-      "name": "Redstone Studio Toolkit",
-      "slug": "redstone-studio-toolkit",
-      "summary": "Circuit visualiser, tick profiler and a blueprint exporter for redstone engineers.",
-      "description": "Circuit visualiser, tick profiler and a blueprint exporter for redstone engineers.\n\nRedstone Studio Toolkit draws power levels, signal paths and update order directly over your build, so debugging a 400-component contraption stops being guesswork.\n\nThe blueprint exporter turns any marked region into a shareable schematic with a one-command loader.\n\n## Features\n- Live signal-path overlay\n- Tick-by-tick update profiler\n- Schematic export and import\n- Zero impact on vanilla worlds\n\n## Compatibility\nBuilt for Minecraft latest branch — redstone, tools, circuit. Always back up your files before installing any mod.",
-      "version": "0.9.8",
-      "category": "utility",
-      "game": "Minecraft",
-      "tags": [
-        "redstone",
-        "tools",
-        "circuit",
-        "editor"
-      ],
-      "thumbnail": "/img/thumbs/redstone-studio-toolkit.svg",
-      "banner": "/img/banners/redstone-studio-toolkit.svg",
-      "screenshots": [
-        "/img/screenshots/redstone-studio-toolkit-1.svg",
-        "/img/screenshots/redstone-studio-toolkit-2.svg",
-        "/img/screenshots/redstone-studio-toolkit-3.svg"
-      ],
-      "install_instructions": "1. Install the mod jar into your mods folder (Fabric or Forge).\n2. Launch the world and press K to open the overlay.\n3. Mark a region with /rs select and export with /rs export.\n4. Share the generated .schematic file with your team.",
-      "download_url": "/files/redstone-studio-toolkit.zip",
-      "file_name": "redstone-studio-toolkit-v0.9.8.zip",
-      "file_size": 1265,
-      "author": "shadow_byte",
-      "published_at": "2026-05-07",
-      "featured": false,
-      "downloads": 29650,
-      "rating": 4.6,
-      "rating_count": 5
-    },
-    {
-      "name": "Night Ops Camo Vault",
-      "slug": "night-ops-camo-vault",
-      "summary": "Thirty-two matte tactical camos with matching watch, charm and finishing move.",
-      "description": "Thirty-two matte tactical camos with matching watch, charm and finishing move.\n\nNight Ops Camo Vault brings a full tactical cosmetic set: 32 matte camos across every weapon class, plus a matching watch, weapon charm and finishing move.\n\nTextures are authored at 4K with proper roughness maps so they read correctly in every lighting condition.\n\n## Features\n- 32 camos covering all weapon classes\n- Matching watch, charm and finishing move\n- 4K textures with correct material response\n- Works in Warzone and multiplayer\n\n## Compatibility\nBuilt for Warzone stable branch — camo, cosmetic, military. Always back up your files before installing any mod.",
-      "version": "2.6.1",
-      "category": "skins",
-      "game": "Warzone",
-      "tags": [
-        "camo",
-        "cosmetic",
-        "military",
-        "bundle"
-      ],
-      "thumbnail": "/img/thumbs/night-ops-camo-vault.svg",
-      "banner": "/img/banners/night-ops-camo-vault.svg",
-      "screenshots": [
-        "/img/screenshots/night-ops-camo-vault-1.svg",
-        "/img/screenshots/night-ops-camo-vault-2.svg",
-        "/img/screenshots/night-ops-camo-vault-3.svg"
-      ],
-      "install_instructions": "1. Extract the archive into your Call of Duty install folder.\n2. Run the included validator to confirm file integrity.\n3. Launch the game and open the Camo tab.\n4. Apply any Night Ops camo to unlock the full set.",
-      "download_url": "/files/night-ops-camo-vault.zip",
-      "file_name": "night-ops-camo-vault-v2.6.1.zip",
-      "file_size": 1226,
-      "author": "shadow_byte",
-      "published_at": "2026-05-01",
-      "featured": false,
-      "downloads": 58430,
-      "rating": 4.5,
-      "rating_count": 6
-    },
-    {
-      "name": "Lag Slayer Network Fix",
-      "slug": "lag-slayer-network-fix",
-      "summary": "Smarter asset streaming and packet handling for smoother crowded experiences.",
-      "description": "Smarter asset streaming and packet handling for smoother crowded experiences.\n\nLag Slayer reworks how the client prioritises asset streaming and packet handling, which keeps frame times stable in experiences with hundreds of players.\n\nIt also exposes a ping graph and a region picker so you can always land on the closest server.\n\n## Features\n- Prioritised asset streaming\n- Real-time ping graph overlay\n- Manual region picker\n- Up to 40% fewer frame spikes\n\n## Compatibility\nBuilt for Roblox stable branch — ping, network, fps. Always back up your files before installing any mod.",
-      "version": "2.9.0",
+      "name": "spark",
+      "slug": "spark",
+      "summary": "spark is a performance profiler for Minecraft clients, servers and proxies.",
+      "description": "#### spark is a performance profiler for Minecraft clients, servers and proxies.\n\n#### Useful Links\n* **Website** - browse the project homepage\n* **Documentation** - read documentation and usage guides\n* **Downloads** - latest plugin/mod downloads\n\n___\n\nspark is proudly sponsored by BisectHosting.​\n\nBisectHosting are Minecraft server hosting experts, ready to help you create and host your very own server! They are a trusted and well-established hosting provider in the community, and provide an outstanding level of service that we are happy to recommend. There is a special 25% off discount available for spark users - click the link above to create your server today.\n\n## What does spark do?\n\nspark is made up of three separate components:\n\n* **CPU Profiler**: Diagnose performance issues.\n* **Memory Inspection**: Diagnose memory issues.\n* **Server Health Reporting**: Keep track of overall server health.\n\n### ⚡ CPU Profiler\n\nspark's profiler can be used to diagnose performance issues: \"lag\", low tick rate, high CPU usage, etc.\n\nIt is:\n\n* **Lightweight** - can be ran in production with minimal impact.\n* **Easy to use** - no configuration or setup necessary, just install the plugin.\n* **Quick to produce results** - running for just ~30 seconds is enough to produce useful insights into problematic areas for performance.\n* **Customisable** - can be tuned to target specific threads, sample at a specific interval, record only \"laggy\" periods, etc\n* **Highly readable** - simple tree structure lends itself to easy analysis and interpretation",
+      "version": "1.10.187-fabric",
       "category": "performance",
-      "game": "Roblox",
+      "game": "Server Plugins",
       "tags": [
-        "ping",
-        "network",
+        "fabric",
+        "tps",
         "fps",
-        "fix"
+        "optimisation"
       ],
-      "thumbnail": "/img/thumbs/lag-slayer-network-fix.svg",
-      "banner": "/img/banners/lag-slayer-network-fix.svg",
+      "thumbnail": "/img/thumbs/spark.svg",
+      "banner": "/img/banners/spark.svg",
       "screenshots": [
-        "/img/screenshots/lag-slayer-network-fix-1.svg",
-        "/img/screenshots/lag-slayer-network-fix-2.svg",
-        "/img/screenshots/lag-slayer-network-fix-3.svg"
+        "/img/screenshots/spark-features.svg"
       ],
-      "install_instructions": "1. Download and extract the archive.\n2. Run the installer and choose your Roblox channel.\n3. Reboot the client when prompted.\n4. Open the overlay with Ctrl+L to verify your ping.",
-      "download_url": "/files/lag-slayer-network-fix.zip",
-      "file_name": "lag-slayer-network-fix-v2.9.0.zip",
-      "file_size": 1201,
-      "author": "modsmith",
+      "icon": "/img/icons/spark.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/l6YH9Als/versions/e3hsPc1o/spark-1.10.187-fabric.jar",
+      "file_name": "spark-1.10.187-fabric.jar",
+      "file_size": 3838499,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/lucko/spark",
+      "author": "lucko",
+      "published_at": "2026-09-19",
+      "featured": false,
+      "downloads": 24312592,
+      "rating": 4.7,
+      "rating_count": 51
+    },
+    {
+      "name": "Chunky",
+      "slug": "chunky",
+      "summary": "Pre-generates chunks, quickly and efficiently",
+      "description": "Chunky\n\nPre-generates chunks, quickly, efficiently, and safely\n\nFeatures\n\n- Start one or several chunk generation tasks at the same time (if you want to leverage your CPU more)\n- Pause chunk generation tasks, saving them for later\n- Shows detailed information such as chunks processed, percent to completion, ETA, chunk processing rate, etc\n- Custom world shapes, and optional world border support with ChunkyBorder installed\n\nPermissions\n\nIn order to use chunky you will need to either:\n- Be an operator on a dedicated server. To become an operator, someone with access to the server must run the command *op * from the server console.\n- Be in a singleplayer world. In older versions of chunky you may also need to enable cheats for the world. This can be done during world creation, or by using the \"Open to LAN\" button.\n\nCommands\n\nTask Management\n\n**chunky start** *Starts a new chunk generation task from the current selection*\n\n**chunky pause** *Pauses the current chunk generation tasks, and saves progress*\n\n**chunky continue** *Continues running current or saved chunk generation tasks*\n\n**chunky cancel** *Stops the current chunk generation tasks, and cancels progress*\n\nSelection\n\n**chunky world [world]** *Sets the currently selected world*\n\n**chunky shape ** *Set the shape to generate*\n\n**chunky center [ ]** *Sets the current center block location*\n\n**chunky radius ** *Sets the current radius*\n\n**chunky worldborder** *Set the center and radius to match the world border in the selected world*\n\n**chunky spawn** *Set the center to the spawn point*",
+      "version": "1.5.66",
+      "category": "performance",
+      "game": "Server Plugins",
+      "tags": [
+        "folia",
+        "paper",
+        "tps",
+        "fps",
+        "optimisation"
+      ],
+      "thumbnail": "/img/thumbs/chunky.svg",
+      "banner": "/img/banners/chunky.svg",
+      "screenshots": [
+        "/img/screenshots/chunky-features.svg"
+      ],
+      "icon": "/img/icons/chunky.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar",
+      "file_name": "Chunky-Paper-1.5.66.jar",
+      "file_size": 396960,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/pop4959/Chunky",
+      "author": "pop4959",
+      "published_at": "2026-11-04",
+      "featured": false,
+      "downloads": 20266725,
+      "rating": 4.6,
+      "rating_count": 24
+    },
+    {
+      "name": "DiscordSRV",
+      "slug": "discordsrv",
+      "summary": "The most powerful, configurable, open-source Discord to Minecraft bridging plugin available.",
+      "description": "**The most powerful, configurable, open-source Discord bridge plugin out there.**\n\n**Supports All Minecraft Versions from 1.7.9 to 26.3**\n\n_**We only give support for the latest release/dev builds; please update before asking for help**_\n\n## Features\n- Bridge between Minecraft and Discord chats\n- Forward your Minecraft Console to a Discord text channel and execute commands from Discord\n- Broadcast alerts based on certain events (`alerts.yml`)\n- Voice Proximity through the Discord Voice Chat (`voice.yml`)\n- Require linking accounts (or certain role/s) to play (`linking.yml`)\n- Link your Minecraft account to your discord account (`config.yml` & `synchronization.yml`)\n  - Minecraft group &lt;-> Discord role sync\n  - Minecraft (display) name -> Discord (nick) name sync\n  - Minecraft &lt;-> Discord ban sync\n  - Rewarding players (for being in the Discord server / boosting etc)\n  - Knowing who's who (with /discord linked, verification)\n  - Administrative purposes\n- Supports many languages\n- Chinese, Danish, Dutch, English, Estonian, French, German, Japanese, Korean, Polish, Russian, Spanish, and Ukrainian\n- Support for popular chat plugins (listed below)\n- Highly customizable\n\n### Plugins we hook into:\n* #### Chat\n  * [Herochat], [LegendChat], [LunaChat], [TownyChat], [VentureChat]\n* #### Vanish\n  * [Essentials], [PhantomAdmin], [SuperVanish], [VanishNoPacket]\n* #### World\n  * [Multiverse]\n* [Vault]\n* [LuckPerms]\n* [PlaceholderAPI] - DiscordSRV Expansion Placeholders",
+      "version": "1.30.5",
+      "category": "management",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "tab",
+        "placeholders",
+        "essentials"
+      ],
+      "thumbnail": "/img/thumbs/discordsrv.svg",
+      "banner": "/img/banners/discordsrv.svg",
+      "screenshots": [
+        "/img/screenshots/discordsrv-features.svg"
+      ],
+      "icon": "/img/icons/discordsrv.png",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/UmLGoGij/versions/ATlquwiT/DiscordSRV-Build-1.30.5.jar",
+      "file_name": "DiscordSRV-Build-1.30.5.jar",
+      "file_size": 10653915,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/DiscordSRV/DiscordSRV",
+      "author": "discordsrv",
       "published_at": "2026-04-24",
       "featured": false,
-      "downloads": 84520,
-      "rating": 4.67,
-      "rating_count": 6
+      "downloads": 548067,
+      "rating": 4.5,
+      "rating_count": 43
     },
     {
-      "name": "Quantum FPS Booster",
-      "slug": "quantum-fps-booster",
-      "summary": "Rebuilds the render pipeline for up to 3x higher FPS with zero visual loss.",
-      "description": "Rebuilds the render pipeline for up to 3x higher FPS with zero visual loss.\n\nQuantum FPS Booster rewires Minecraft's rendering hot path, batching chunk uploads and culling entities before they ever reach the GPU. The result is a smooth, stutter-free world even on integrated graphics.\n\nThe pack ships with three performance profiles — Potato, Balanced and Cinematic — so you can pick the trade-off that fits your rig. Everything is applied client side and works on every major launcher.\n\n## Features\n- Up to 3x FPS in busy villages and mob farms\n- Smart entity culling with distance-aware LODs\n- Automatic profile detection on first launch\n- Compatible with Sodium, OptiFine and Iris\n\n## Compatibility\nBuilt for Minecraft stable branch — fps, optimization, lag-free. Always back up your files before installing any mod.",
-      "version": "4.2.1",
-      "category": "performance",
-      "game": "Minecraft",
+      "name": "Grim Anticheat",
+      "slug": "grimac",
+      "summary": "Fully async, multithreaded, predictive, open source, 3.01 reach, 1.005 timer, 0.01% speed, 99.99% antikb, \"bypassable\" 1.8-1.21 anticheat",
+      "description": "# GrimAC\n\nGrimAC is an free open source Minecraft anticheat designed to support the latest versions of Minecraft. It currently supports minecraft versions 1.8-1.21. Geyser players are fully exempt.\n\nThis project is considered feature-complete for the 2.0 (open-source) branch. If you would like a bug fix or enhancement and cannot sponsor the work, pull requests are welcome. A premium version is planned, which will offer additional subscription-based paid checks, such as heuristics.\n\n## Installation notes\n- **Java 17 is now required.** More information here.\n- Paper, Spigot, and Folia are currently supported.\n- If you use Geyser, place Floodgate on the backend server so grim can exempt bedrock players. Grim cannot access the Floodgate API if it is on the proxy.\n- If you use ViaVersion, it should be on the backend server as movement is highly dependent on client version.\n\n## Support & wiki information\n- Support & discussion: Discord\n- Report issues: Issues\n- Wiki & examples: Wiki\n\n## Developer API\nGrim's API allows you to integrate Grim into your own plugins.\n- API repository: GrimAPI\n- Wiki info: Wiki\n\n## How to compile\n\n1. `git clone https://github.com/GrimAnticheat/Grim.git`\n2. `cd Grim`\n3. `./gradlew build`\n4. The final jar will compile into the build/libs folder\n\n## Grim supremacy\n\nWhat makes Grim stand out against other anticheats?\n\n### Movement Simulation Engine",
+      "version": "2.3.75-dc8a48e",
+      "category": "pvp",
+      "game": "Server Plugins",
       "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/grimac.svg",
+      "banner": "/img/banners/grimac.svg",
+      "screenshots": [
+        "/img/screenshots/grimac-features.svg"
+      ],
+      "icon": "/img/icons/grimac.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/LJNGWSvH/versions/YTNqClET/grimac-bukkit-2.3.75-dc8a48e.jar",
+      "file_name": "grimac-bukkit-2.3.75-dc8a48e.jar",
+      "file_size": 13064339,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/GrimAnticheat/Grim",
+      "author": "grim",
+      "published_at": "2026-11-14",
+      "featured": false,
+      "downloads": 812370,
+      "rating": 4.9,
+      "rating_count": 45
+    },
+    {
+      "name": "BedWars1058",
+      "slug": "bedwars1058",
+      "summary": "Custom teams, Custom scoreboards, Custom shop, individual language, custom team upgrades.",
+      "description": "BedWars is a minigame where you have to defend your bed and destroy the others.\nOnce your bed is destroyed, you cannot respawn.\n\n__New Experimental Scoreboard Look (1.20.3)__\n\nNow vs Before\n\nFor a better world restore system install SlimeWorldManager.\nFind out how to install it here.\nNo manual conversion is required. BedWars1058 will handle it.\n\n**KNOWN ISSUES**\n\nThis plugin uses NMS code; spigot forks without NMS are not supported.\n\n**Flexible | Ways you can ran the plugin:**\n\n- SHARED: can run among other mini-games on the same spigot instance. Games will only be accessible via commands.\n- MULTIARENA: will require an entire server instance for hosting the mini-game. It will protect the lobby world and games can be joined via commands, NPCs, signs and GUIs.\n- BUNGEE-LEGACY: the old classic bungee mode where a game means an entire server instance. You'll be added to the game when joining the server. Arena status will be displayed as MOTD.\n- BUNGEE: a brand new scalable bungee mode. It can host multiple arenas on the same server instance and clone and start new arenas when needed so other players can join. The server can be automatically restarted after a certain amount of games played. This will require to install BedWarsProxy on your lobby/ hub servers so players can join. And of course, you can run as many servers as you want in bungee mode.\n\n**Language | Per player language system:**\n\n- each player can receive messages, holograms, GUIs etc. in their desired language",
+      "version": "25.5-SNAPSHOT",
+      "category": "pvp",
+      "game": "Server Plugins",
+      "tags": [
+        "paper",
+        "spigot",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/bedwars1058.svg",
+      "banner": "/img/banners/bedwars1058.svg",
+      "screenshots": [
+        "/img/screenshots/bedwars1058-1.webp",
+        "/img/screenshots/bedwars1058-2.webp",
+        "/img/screenshots/bedwars1058-3.webp"
+      ],
+      "icon": "/img/icons/bedwars1058.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/VBj24lEa/versions/uZ3VS43M/bedwars-plugin-25.5-SNAPSHOT.jar",
+      "file_name": "bedwars-plugin-25.5-SNAPSHOT.jar",
+      "file_size": 2659474,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/andrei1058/BedWars1058",
+      "author": "andrei1058",
+      "published_at": "2025-05-25",
+      "featured": true,
+      "downloads": 44477,
+      "rating": 4.8,
+      "rating_count": 50
+    },
+    {
+      "name": "SkyWars+",
+      "slug": "skywars-plus",
+      "summary": "A highly customizable skywars plugin for newer minecraft versions",
+      "description": "Report an issue\n\n##\n\n-   Map System – Just drop world folders into /plugins/SkyWarsPlus/maps and configure them easily\n\n-   Custom Game Configs – Set up different modes (Solos, Duos, etc.)\n\n-   Loot Editor – Add and customize loot in-game\n\n-   Auto Chest Detection – No need to manually add island chests (need to manually add op chest locations)\n\n-   Chest Refills - Add custom chest refill time for each game config\n\n-   Map IDs - Choose which maps you need, just provide the map id for the config\n\n##\n### Step 1: Adding Maps\n>\n> Place your world folders inside:\n> plugins/SkyWarsPlus/maps/\n>\n> The folder name of each world will be treated as the map name.\n>\n> Next, define the map data in map_data.yml like this:\n>\n>\n> ```\n> Map Name:\n>   spectator-teleport-location: [564.5, 55.5, 70.5]\n>   team-spawn-locations:\n>     - [525.5, 58.0, 67.5]\n>     - [559.5, 58.0, 108.5]\n>     - [559.5, 58.0, 108.5]\n>     - [559.5, 58.0, 108.5]\n>   op-chest-locations:\n>     - [561, 58, 65]\n>     - [567, 58, 75]\n>   id: mapid\n> ```\n>\n> Explanation:\n>\n> waiting-area-location: Location where players wait before the game starts.\n>\n> team-spawn-locations: Locations where each team will spawn at the start of the match.\n>\n> chest-locations: Middle island chests only. These chests contain better loot.\n> Must be integers (no decimal points).\n>\n> Normal chest locations are detected automatically — you don't need to add them.",
+      "version": "0.4.0",
+      "category": "pvp",
+      "game": "Server Plugins",
+      "tags": [
+        "paper",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/skywars-plus.svg",
+      "banner": "/img/banners/skywars-plus.svg",
+      "screenshots": [
+        "/img/screenshots/skywars-plus-1.png",
+        "/img/screenshots/skywars-plus-2.webp",
+        "/img/screenshots/skywars-plus-3.png"
+      ],
+      "icon": "/img/icons/skywars-plus.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/5TqIRsyA/versions/fxrMYoGH/skywarsplus-0.4.0.jar",
+      "file_name": "skywarsplus-0.4.0.jar",
+      "file_size": 160844,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/DinukChehara/SkyWarsPlus/",
+      "author": "skywarsplus",
+      "published_at": "2025-09-11",
+      "featured": false,
+      "downloads": 1720,
+      "rating": 4.7,
+      "rating_count": 22
+    },
+    {
+      "name": "Simple Combat Log",
+      "slug": "simple-combatlog",
+      "summary": "The Simple-Combat-Log plugin prevents players from logging out during combat by setting a combat timer, disabling actions like Elytra use, and broadcasting…",
+      "description": "# ⚔ CombatLog\nA effective and highly configurable Paper plugin that prevents combat logging and related PvP abuse.\nBuilt for competitive servers that need strict and predictable combat behavior.\n\n## Core Features\n\n### ⏱ Combat Timer\n* Starts when a player deals or receives damage\n* Supports **ActionBar** or **BossBar** display\n* Fully configurable duration\n\n### 🚫 Combat Restrictions\nWhile in combat, you can disable:\n* Elytra usage (including boost)\n* Teleporting\n* Mending\n* Riptide\n* Explosion-based combat abuse (End Crystals / Respawn Anchors)\n\nAll restrictions are optional and configurable.\n\n> ⚠️ **Testing? Use a non-OP account!**\n> OPs get `combatlog.bypass` by default and are **never tagged**, so the plugin looks like it does nothing.\n> Test with a normal player, or remove the permission from OPs\n\n## Smart Combat Triggers\n* Player vs Player damage\n* Projectile damage (Arrow, Trident, Wither Skull)\n* Explosion-based tagging\n* Ender Pearl land detection\n* Optional combat zone with radius detection\n\n## Anti Kill Abuse System\nPrevents farming the same victim repeatedly.\n* Configurable kill limit\n* Configurable time window\n* Custom punish commands\n* Fully automated\n\n## WorldGuard Integration\nIf WorldGuard is installed:\n* Registers custom flag: `allow-combat-entry`\n* Blocks region entry while in combat\n* Fully optional integration\n\nNo hard dependency required.\n\n## 💡 Feature Requests\nHave an idea for a feature that you think would be **useful for many servers and players**, not just your own setup?",
+      "version": "1.20+26.3",
+      "category": "pvp",
+      "game": "Server Plugins",
+      "tags": [
+        "paper",
+        "purpur",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/simple-combatlog.svg",
+      "banner": "/img/banners/simple-combatlog.svg",
+      "screenshots": [
+        "/img/screenshots/simple-combatlog-1.png",
+        "/img/screenshots/simple-combatlog-features.svg"
+      ],
+      "icon": "/img/icons/simple-combatlog.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/LI8sodAD/versions/U28bvXy4/CombatLog.jar",
+      "file_name": "CombatLog.jar",
+      "file_size": 96067,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/NikeyV1/CombatLog.git",
+      "author": "nikeyv1",
+      "published_at": "2026-10-17",
+      "featured": false,
+      "downloads": 96660,
+      "rating": 4.7,
+      "rating_count": 22
+    },
+    {
+      "name": "KnockbackSync",
+      "slug": "knockbacksync",
+      "summary": "Say goodbye to lag-induced knockback woes, delivering fair and consistent PvP battles for all players, no matter their ping!",
+      "description": "# The fabric version currently does not fully represent what Knockback Sync should look like.\n# It is an improvement upon Vanilla KB but it is currentlly inferior to the bukkit version\n# Players who want the proper experience should test using a Bukkit/Spigot/Paper/Purpur/Pufferfish server instead until further notice.\n# Join the Discord for support\n\nTired of inconsistent knockback ruining your PvP experience? Our plugin recalculates knockback as if it were done clientside, leveling the playing field and ensuring every player enjoys a fair fight, no matter their connection quality.\n\nMinecraft doesn’t factor in network latency when determining a player's actions on the server. This causes the server to receive outdated information that doesn’t reflect the player's clientside position, leading to varying knockback effects based on connection quality.\n\nThis plugin intercepts and adjusts knockback calculations to match what would occur clientside, effectively mitigating the disadvantages caused by high latency. By synchronizing knockback handling, we ensure that players experience consistent and fair knockback, providing a balanced and competitive environment for all.\"\n## Frequently Asked Questions (FAQ)\n\n### Does this change put high ping players at a disadvantage?\n**It depends on the player.** Some may notice a difference if they're used to relying on high ping to reduce knockback. For others, it could actually be an advantage.\n\n### How do I change the ping offset?\nOpen up `config.yml` and edit the line that says `ping_offset: 25`. Replace 25 with your desired ping offset.",
+      "version": "1.3.6-dev-b143",
+      "category": "pvp",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/knockbacksync.svg",
+      "banner": "/img/banners/knockbacksync.svg",
+      "screenshots": [],
+      "icon": "",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/wGTbjSTq/versions/ydVLBRzX/knockbacksync-bukkit-1.3.6-dev-b143.jar",
+      "file_name": "knockbacksync-bukkit-1.3.6-dev-b143.jar",
+      "file_size": 11832714,
+      "license": "GPL-3.0-only",
+      "source_url": "https://github.com/Axionize/knockback-sync",
+      "author": "axionize",
+      "published_at": "2026-10-18",
+      "featured": false,
+      "downloads": 78903,
+      "rating": 4.8,
+      "rating_count": 55
+    },
+    {
+      "name": "Duels Optimised",
+      "slug": "duels-optimised",
+      "summary": "Duels Optimized | Fork of Duels plugin but optimized and added feature",
+      "description": "# Extensions:\n- DuelsArenaRegen Extension . (Official Extension)\n- Duels Leaderboard Extension . (Official Extension)\n- Party Extension (Unofficial 3rd party extension which is not maintained by original author)\n\nAny of the old addon will not work with this version of duels.\n\n# What's New?\n- Added replay system where you can watch replays.\n- Added per player kit editor.\n- Added custom kit creator for players\n- Added 2v2, 3v3, 4v4.....NvN Queues.\n- Added folia support.\n- Added mini messages support.\n- Duels Now Support Rounds!!! ADDED best of two rounds.\n- Added AxGraves Support\n- Added Party Duels, Now you can 2v2, 3v3, 4v4, as much players as you want in party.\n- Auto Update feature which updates plugin with latest available version so you dont need to worry about updating.\n- Added Loka kit option.\n- DeluxeCombat now supports duels optimised.\n- Added NotBounties plugin support\n- Fixed party request accept and send where all the players in party were able to accept or send duels request. Now only leader is allowed to accept or send duel request\n- Added option to customise fireworks.\n- Added option to run delayed commands.\n- Added more placeholders to get players in queue and players playing in queue\n- New Better ArenaRegen Extension that clears entities also.\n- Updated leaderboard extension which dont need any dependency to show holograms.\n- Added boxing (1.8 pvp).\n\n# Which plugin is this?\nDuels provides a simple 1v1 system optimized for factions & kitpvp servers",
+      "version": "8.3",
+      "category": "pvp",
+      "game": "Server Plugins",
+      "tags": [
+        "bukkit",
+        "folia",
+        "paper",
+        "combat",
+        "practice",
+        "anticheat"
+      ],
+      "thumbnail": "/img/thumbs/duels-optimised.svg",
+      "banner": "/img/banners/duels-optimised.svg",
+      "screenshots": [
+        "/img/screenshots/duels-optimised-features.svg"
+      ],
+      "icon": "/img/icons/duels-optimised.webp",
+      "install_instructions": "1. Download the .jar from this page — the link goes straight to the official file, no redirect pages.\n2. Drop it into your server's plugins/ folder.\n3. Restart the server (or run reload) and check the console for the plugin name.\n4. Configure it in plugins/<PluginName>/config.yml.",
+      "download_url": "https://cdn.modrinth.com/data/pQyMZOan/versions/z0du7vgc/Duels-Optimised-8.3.jar",
+      "file_name": "Duels-Optimised-8.3.jar",
+      "file_size": 4845214,
+      "license": "GPL-3.0-or-later",
+      "source_url": "https://github.com/dumbo-the-developer/Duels",
+      "author": "dumbo",
+      "published_at": "2026-10-17",
+      "featured": false,
+      "downloads": 99717,
+      "rating": 4.4,
+      "rating_count": 14
+    },
+    {
+      "name": "Sodium",
+      "slug": "sodium",
+      "summary": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter.",
+      "description": "**This mod is the result of thousands of hours of development, and is made possible thanks to players like you.** If you would like to show a token of your appreciation for my work, and help support the development of Sodium in the process, then consider buying me a coffee.\n\nSodium is a powerful optimization mod for the Minecraft client, which greatly improves frame rates and micro-stutter, while fixing many graphical issues in Minecraft.\n\nUnlike other rendering-focused mods, it boasts wide compatibility with the wider modding ecosystem. And it does so without compromising on how the game looks, giving you that authentic block game feel.\n\n📥 Installation Guide\n\nSodium is available for multiple mod loaders, but we recommend using Fabric Loader for the most simple and lightweight experience. If you are using a third-party launcher, it probably has built-in functionality to automatically install mod loaders. Once you have installed your mod loader, you can simply place Sodium into your _mods folder_ like anything else.\n\n**Not sure if you installed the mod correctly?** Check your _Video Settings_ screen in Minecraft, which should show our new and improved user interface for changing settings.\n\n**Not sure how to configure the mod?** Don't worry, you probably don't need to. By default, Sodium will enable all optimizations which are supported on your system, giving you the best experience possible. You should generally only change video settings related to performance and other advanced features if you are experiencing issues.",
+      "version": "mc26.3-0.9.3-beta.5-fabr",
+      "category": "performance",
+      "game": "Client Mods",
+      "tags": [
+        "fabric",
+        "tps",
         "fps",
-        "optimization",
-        "lag-free",
-        "shader-ready"
+        "optimisation"
       ],
-      "thumbnail": "/img/thumbs/quantum-fps-booster.svg",
-      "banner": "/img/banners/quantum-fps-booster.svg",
+      "thumbnail": "/img/thumbs/sodium.svg",
+      "banner": "/img/banners/sodium.svg",
       "screenshots": [
-        "/img/screenshots/quantum-fps-booster-1.svg",
-        "/img/screenshots/quantum-fps-booster-2.svg",
-        "/img/screenshots/quantum-fps-booster-3.svg"
+        "/img/screenshots/sodium-1.webp",
+        "/img/screenshots/sodium-2.webp",
+        "/img/screenshots/sodium-3.webp"
       ],
-      "install_instructions": "1. Download QuantumFPS-4.2.1.zip and keep it zipped.\n2. Open your Minecraft instance folder and locate the mods/ directory (Fabric/Quilt) or the coremods folder (Forge).\n3. Drop the archive in, launch the game and open Video Settings > Quantum.\n4. Pick a profile, hit Apply and enjoy the frames.",
-      "download_url": "/files/quantum-fps-booster.zip",
-      "file_name": "quantum-fps-booster-v4.2.1.zip",
-      "file_size": 1301,
-      "author": "modsmith",
-      "published_at": "2026-04-18",
+      "icon": "/img/icons/sodium.webp",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/AANobbMI/versions/v7Lw0h1m/sodium-fabric-0.9.3-beta.5%2Bmc26.3.jar",
+      "file_name": "sodium-fabric-0.9.3-beta.5+mc26.3.jar",
+      "file_size": 1914521,
+      "license": "LicenseRef-Polyform-Shield-1.0.0",
+      "source_url": "https://github.com/CaffeineMC/sodium",
+      "author": "caffeine",
+      "published_at": "2026-11-12",
       "featured": true,
-      "downloads": 184320,
-      "rating": 4.67,
-      "rating_count": 6
+      "downloads": 252270254,
+      "rating": 4.9,
+      "rating_count": 10
     },
     {
-      "name": "Apex Recoil Trainer",
-      "slug": "apex-recoil-trainer",
-      "summary": "Practice real recoil patterns with markers, timers and a damage breakdown.",
-      "description": "Practice real recoil patterns with markers, timers and a damage breakdown.\n\nApex Recoil Trainer overlays actual spray patterns in the firing range so you learn the shape of each weapon before you ever land in a match.\n\nSession timers, hit-distribution heat maps and streak counters turn practice into measurable progress.\n\n## Features\n- Accurate pattern overlays for 24 weapons\n- Heat maps for hit distribution\n- Session timers and streak tracking\n- Custom drills you can save\n\n## Compatibility\nBuilt for Apex Legends stable branch — aim, training, recoil. Always back up your files before installing any mod.",
-      "version": "1.7.3",
-      "category": "gameplay",
-      "game": "Apex Legends",
-      "tags": [
-        "aim",
-        "training",
-        "recoil",
-        "firing-range"
-      ],
-      "thumbnail": "/img/thumbs/apex-recoil-trainer.svg",
-      "banner": "/img/banners/apex-recoil-trainer.svg",
-      "screenshots": [
-        "/img/screenshots/apex-recoil-trainer-1.svg",
-        "/img/screenshots/apex-recoil-trainer-2.svg",
-        "/img/screenshots/apex-recoil-trainer-3.svg"
-      ],
-      "install_instructions": "1. Extract the trainer folder next to your game shortcut.\n2. Run RecoilTrainer.exe and pick your sensitivity.\n3. Launch Apex and enter the Firing Range.\n4. Toggle the overlay with the default hotkey F8.",
-      "download_url": "/files/apex-recoil-trainer.zip",
-      "file_name": "apex-recoil-trainer-v1.7.3.zip",
-      "file_size": 1207,
-      "author": "pixelqueen",
-      "published_at": "2026-04-10",
-      "featured": false,
-      "downloads": 26740,
-      "rating": 4.6,
-      "rating_count": 5
-    },
-    {
-      "name": "Turbo Mobile Boost",
-      "slug": "turbo-mobile-boost",
-      "summary": "Unlocks 90 FPS, cuts input latency and stabilises frame pacing on mid-range phones.",
-      "description": "Unlocks 90 FPS, cuts input latency and stabilises frame pacing on mid-range phones.\n\nTurbo Mobile Boost tunes the client's rendering budget to keep frame times flat, unlocking 90 FPS mode on devices the game normally locks at 60.\n\nIt also reworks touch sampling so taps register a few milliseconds faster — noticeable in close-range fights.\n\n## Features\n- 90 FPS unlock for supported chipsets\n- Reduced touch-to-fire latency\n- Thermal-friendly dynamic resolution\n- Battery profile for long sessions\n\n## Compatibility\nBuilt for PUBG Mobile stable branch — 90fps, android, ios. Always back up your files before installing any mod.",
-      "version": "6.0.3",
+      "name": "Lithium",
+      "slug": "lithium",
+      "summary": "No-compromises game logic optimization mod, useful for both single-player games and multi-player servers.",
+      "description": "Lithium is a modern, general-purpose optimization mod for Minecraft which works to improve a number of systems (game physics, mob AI, block ticking, etc) with the goal of **not changing any vanilla mechanics**.\n\nThe mod works **on both the client and server**, and can be installed on servers **without requiring clients to also have the mod** (and vice versa.)\n\nFor multiplayer servers, administrators can expect a sizeable improvement to tick times, allowing their hardware to support more loaded entities, chunks, and players. Even in single-player, Lithium helps to improve performance by optimizing the internal game server, which is used for \"ticking\" the world. This can free up your computer's processor to focus on other tasks, resulting in **improved frame rates and increased responsiveness**.\n\nThe strict goal of maintaining exact behavior with vanilla makes Lithium suitable for almost any Minecraft server running Fabric, even for highly complex gameplay scenarios and creations. In fact, our continued insistence towards not changing vanilla gameplay has even led to the mod being officially allowed in Minecraft speedrunning.\n\n## Installation\n\nMake sure you have the latest version of Fabric Loader present and then simply drop the mod into your mods folder. No other mods or additional setup (not even Fabric API!) is required. You do not need to create new worlds in order to take advantage of the mod.\n\nWhile you're at it, you may want to check out Sodium, which improves rendering performance.\n\n## Configuration",
+      "version": "mc26.3-0.26.3-fabric",
       "category": "performance",
-      "game": "PUBG Mobile",
+      "game": "Client Mods",
       "tags": [
-        "90fps",
-        "android",
-        "ios",
-        "latency"
+        "fabric",
+        "quilt",
+        "tps",
+        "fps",
+        "optimisation"
       ],
-      "thumbnail": "/img/thumbs/turbo-mobile-boost.svg",
-      "banner": "/img/banners/turbo-mobile-boost.svg",
-      "screenshots": [
-        "/img/screenshots/turbo-mobile-boost-1.svg",
-        "/img/screenshots/turbo-mobile-boost-2.svg",
-        "/img/screenshots/turbo-mobile-boost-3.svg"
-      ],
-      "install_instructions": "1. Download and extract the config archive on your device.\n2. Copy the folder into Android/data/com.tencent.ig/files.\n3. Force-stop the game and reopen it.\n4. Select the new graphics preset in Settings > Graphics.",
-      "download_url": "/files/turbo-mobile-boost.zip",
-      "file_name": "turbo-mobile-boost-v6.0.3.zip",
-      "file_size": 1222,
-      "author": "luna_mods",
-      "published_at": "2026-04-01",
-      "featured": true,
-      "downloads": 132410,
-      "rating": 4.67,
-      "rating_count": 6
-    },
-    {
-      "name": "Warzone Loadout Lab",
-      "slug": "warzone-loadout-lab",
-      "summary": "Save unlimited loadouts and compare recoil, TTK and range stats side by side.",
-      "description": "Save unlimited loadouts and compare recoil, TTK and range stats side by side.\n\nLoadout Lab stores unlimited presets and shows real recoil patterns, TTK curves and damage ranges for every attachment combination before you commit.\n\nShare a build with a link and your squad gets the exact same class in one click.\n\n## Features\n- Unlimited saved loadouts\n- Recoil and TTK comparison charts\n- Attachment impact highlights\n- One-click share links\n\n## Compatibility\nBuilt for Warzone stable branch — loadout, meta, stats. Always back up your files before installing any mod.",
-      "version": "2.2.0",
-      "category": "utility",
-      "game": "Warzone",
-      "tags": [
-        "loadout",
-        "meta",
-        "stats",
-        "tracker"
-      ],
-      "thumbnail": "/img/thumbs/warzone-loadout-lab.svg",
-      "banner": "/img/banners/warzone-loadout-lab.svg",
-      "screenshots": [
-        "/img/screenshots/warzone-loadout-lab-1.svg",
-        "/img/screenshots/warzone-loadout-lab-2.svg",
-        "/img/screenshots/warzone-loadout-lab-3.svg"
-      ],
-      "install_instructions": "1. Download and run the Loadout Lab installer.\n2. Link your platform account when prompted.\n3. Import your current classes from the Sync tab.\n4. Build and share new presets instantly.",
-      "download_url": "/files/warzone-loadout-lab.zip",
-      "file_name": "warzone-loadout-lab-v2.2.0.zip",
-      "file_size": 1191,
-      "author": "shadow_byte",
-      "published_at": "2026-02-23",
+      "thumbnail": "/img/thumbs/lithium.svg",
+      "banner": "/img/banners/lithium.svg",
+      "screenshots": [],
+      "icon": "/img/icons/lithium.webp",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/fWv5bnZk/lithium-fabric-0.26.3%2Bmc26.3.jar",
+      "file_name": "lithium-fabric-0.26.3+mc26.3.jar",
+      "file_size": 919892,
+      "license": "LGPL-3.0-only",
+      "source_url": "https://github.com/caffeinemc/lithium-fabric",
+      "author": "caffeine",
+      "published_at": "2026-10-28",
       "featured": false,
-      "downloads": 61120,
-      "rating": 4.5,
-      "rating_count": 6
+      "downloads": 143451124,
+      "rating": 4.2,
+      "rating_count": 22
     },
     {
-      "name": "Neon Nights HD",
-      "slug": "neon-nights-hd",
-      "summary": "A cyberpunk night-time overhaul with volumetric neon, wet roads and dense fog.",
-      "description": "A cyberpunk night-time overhaul with volumetric neon, wet roads and dense fog.\n\nNeon Nights HD turns Los Santos after dark into a living synthwave postcard. Street lights bloom, rain collects on asphalt and every window throws colour onto the street below.\n\nThe pack includes a tuned time-cycle set, a LUT for colour grading and a Reshade preset that keeps your HUD crisp while the world glows around it.\n\n## Features\n- Volumetric neon bloom and god rays\n- Physically inspired wet-road reflections\n- Performance preset for mid-range GPUs\n- Includes 4K road and signage textures\n\n## Compatibility\nBuilt for GTA V stable branch — reshade, lighting, neon. Always back up your files before installing any mod.",
-      "version": "2.8.0",
-      "category": "graphics",
-      "game": "GTA V",
+      "name": "Iris Shaders",
+      "slug": "iris",
+      "summary": "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs",
+      "description": "## Links\n\n* **Visit our website for downloads and pretty screenshots!**\n* **Visit the shaders section to find shader packs!**\n* Visit our Discord server to chat about the mod and get support! It's also a great place to get development updates right as they're happening.\n* Visit the developer documentation for information on developing, building, and contributing to Iris!\n\n## Installation\n\nYou can find a guide to installation here.\n\n## FAQ\n\n- Find answers to frequently asked questions on our FAQ page.\n- Iris supports almost all shaderpacks, but a list of unsupported shaderpacks is available here.\n- A list of unfixable limitations in Iris is available here.\n\n## More Info\n\nMore info can be found on our README.",
+      "version": "1.11.7+26.3-fabric",
+      "category": "shaders",
+      "game": "Client Mods",
       "tags": [
-        "reshade",
-        "lighting",
-        "neon",
-        "night"
+        "fabric",
+        "shaders",
+        "iris",
+        "optifine-free"
       ],
-      "thumbnail": "/img/thumbs/neon-nights-hd.svg",
-      "banner": "/img/banners/neon-nights-hd.svg",
+      "thumbnail": "/img/thumbs/iris.svg",
+      "banner": "/img/banners/iris.svg",
       "screenshots": [
-        "/img/screenshots/neon-nights-hd-1.svg",
-        "/img/screenshots/neon-nights-hd-2.svg",
-        "/img/screenshots/neon-nights-hd-3.svg"
+        "/img/screenshots/iris-1.webp",
+        "/img/screenshots/iris-2.webp",
+        "/img/screenshots/iris-3.webp"
       ],
-      "install_instructions": "1. Extract the archive into your GTA V root folder.\n2. Open OpenIV and enable the provided .oiv package, or copy the timecycle files manually.\n3. Launch the game, go to Graphics and set Post FX to Very High.\n4. Optional: drop NeonNights.ini into your Reshade folder for the graded look.",
-      "download_url": "/files/neon-nights-hd.zip",
-      "file_name": "neon-nights-hd-v2.8.0.zip",
-      "file_size": 1270,
-      "author": "shadow_byte",
-      "published_at": "2026-02-05",
+      "icon": "/img/icons/iris.webp",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/YL57xq9U/versions/vTN4NRGW/iris-fabric-1.11.7%2Bmc26.3.jar",
+      "file_name": "iris-fabric-1.11.7+mc26.3.jar",
+      "file_size": 2850938,
+      "license": "LGPL-3.0-only",
+      "source_url": "https://github.com/IrisShaders/Iris",
+      "author": "iris",
+      "published_at": "2026-09-30",
       "featured": true,
-      "downloads": 96140,
-      "rating": 4.67,
-      "rating_count": 6
+      "downloads": 194829563,
+      "rating": 4.5,
+      "rating_count": 55
     },
     {
-      "name": "Builder Wand Plus",
-      "slug": "builder-wand-plus",
-      "summary": "Fill, mirror and pattern tools that make big builds ten times faster.",
-      "description": "Fill, mirror and pattern tools that make big builds ten times faster.\n\nBuilder Wand Plus adds fill, copy, mirror, circle and pattern tools with a preview ghost so you can see exactly what a placement will cost before you commit materials.\n\nUndo history runs 50 steps deep, so ambitious experiments are safe.\n\n## Features\n- Fill, mirror, circle and pattern tools\n- Live placement preview ghost\n- 50-step undo history\n- Material cost calculator\n\n## Compatibility\nBuilt for Terraria stable branch — building, qol, sandbox. Always back up your files before installing any mod.",
-      "version": "3.0.2",
+      "name": "Fabric API",
+      "slug": "fabric-api",
+      "summary": "Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain.",
+      "description": "# Fabric API\n\nEssential hooks for modding with Fabric.\n\nFabric API is the library for essential hooks and interoperability mechanisms for Fabric mods. Examples include:\n\n- Exposing functionality that is useful but difficult to access for many mods such as particles, biomes and dimensions\n- Adding events, hooks and APIs to improve interoperability between mods.\n- Essential features such as registry synchronization and adding information to crash reports.\n- An advanced rendering API designed for compatibility with optimization mods and graphics overhaul mods.\n\nAlso check out Fabric Loader, the (mostly) version-independent mod loader that powers Fabric. Fabric API is a mod like any other Fabric mod which requires Fabric Loader to be installed.\n\nFor support and discussion for both developers and users, visit the Fabric Discord server.\n\n## Using Fabric API to play with mods\n\nMake sure you have installed fabric loader first. More information about installing Fabric Loader can be found here.\n\nThe downloaded jar file should be placed in your `mods` folder.",
+      "version": "0.166.2+26.4",
       "category": "utility",
-      "game": "Terraria",
+      "game": "Client Mods",
       "tags": [
-        "building",
+        "fabric",
         "qol",
-        "sandbox",
-        "tools"
+        "hud",
+        "information"
       ],
-      "thumbnail": "/img/thumbs/builder-wand-plus.svg",
-      "banner": "/img/banners/builder-wand-plus.svg",
+      "thumbnail": "/img/thumbs/fabric-api.svg",
+      "banner": "/img/banners/fabric-api.svg",
       "screenshots": [
-        "/img/screenshots/builder-wand-plus-1.svg",
-        "/img/screenshots/builder-wand-plus-2.svg",
-        "/img/screenshots/builder-wand-plus-3.svg"
+        "/img/screenshots/fabric-api-features.svg"
       ],
-      "install_instructions": "1. Install tModLoader if you have not already.\n2. Drop BuilderWandPlus.tmod into your Mods folder.\n3. Enable the mod and reload your world.\n4. Equip the wand and press F to open the tool wheel.",
-      "download_url": "/files/builder-wand-plus.zip",
-      "file_name": "builder-wand-plus-v3.0.2.zip",
-      "file_size": 1183,
-      "author": "pixelqueen",
-      "published_at": "2026-01-29",
+      "icon": "/img/icons/fabric-api.png",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/wW9iRH4q/fabric-api-0.166.2%2B26.4.jar",
+      "file_name": "fabric-api-0.166.2+26.4.jar",
+      "file_size": 1584250,
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/FabricMC/fabric-api",
+      "author": "fabricmc",
+      "published_at": "2026-11-11",
       "featured": false,
-      "downloads": 25480,
-      "rating": 4.6,
-      "rating_count": 5
+      "downloads": 287251548,
+      "rating": 4.8,
+      "rating_count": 24
     },
     {
-      "name": "CraftEconomy Plus",
-      "slug": "crafteconomy-plus",
-      "summary": "Player shops, tax brackets, salary jobs and a live auction house for servers.",
-      "description": "Player shops, tax brackets, salary jobs and a live auction house for servers.\n\nCraftEconomy Plus gives your server a full economy loop: physical shops, a rotating auction house, salary jobs and configurable tax brackets that keep inflation in check.\n\nEverything is configurable per-world and the dashboard integrates with the major permission plugins.\n\n## Features\n- Physical and GUI player shops\n- Auction house with bids and buyouts\n- Salary jobs and daily rewards\n- Inflation controls with tax brackets\n\n## Compatibility\nBuilt for Minecraft stable branch — shop, coins, trading. Always back up your files before installing any mod.",
-      "version": "2.4.7",
-      "category": "economy",
-      "game": "Minecraft",
+      "name": "AppleSkin",
+      "slug": "appleskin",
+      "summary": "Food/hunger-related HUD improvements",
+      "description": "Adds various food-related HUD improvements. This is a mostly client-side mod, but it needs to be on the server in order to display accurate saturation/exhaustion values on the client.\n\n*Note: AppleSkin provides information about some mechanics that are invisible by default (it does not add or change any mechanics). To read about Minecraft's exhaustion and saturation mechanics, see the Minecraft wiki article on Hunger*\n\n### Features\n\n* Adds food value information to tooltips:\n\n* Adds a visualization of saturation and exhaustion to the HUD:\n\n* Adds a visualization of potential hunger/saturation restored while holding food:\n\n* Adds a visualization of potential health restored while holding food:\n\n* Adds hunger/saturation/exhaustion info to the debug overlay (F3)\n* Syncs the value of saturation and exhaustion to the client.\n\n### Misc\nYou are welcome to add this mod to any modpack you'd like.\n\n### Use on vanilla servers\n\nOne of the following plugins can be used to get the saturation/exhaustion to work when connecting to vanilla Minecraft servers:\n\n- https://github.com/Siebrenvde/AppleSkinSpigot\n- https://github.com/jmattingley23/AppleSkinSpigot\n- https://www.curseforge.com/minecraft/bukkit-plugins/paperapple",
+      "version": "3.0.10+mc26.3",
+      "category": "utility",
+      "game": "Client Mods",
       "tags": [
-        "shop",
-        "coins",
-        "trading",
-        "server"
+        "fabric",
+        "qol",
+        "hud",
+        "information"
       ],
-      "thumbnail": "/img/thumbs/crafteconomy-plus.svg",
-      "banner": "/img/banners/crafteconomy-plus.svg",
+      "thumbnail": "/img/thumbs/appleskin.svg",
+      "banner": "/img/banners/appleskin.svg",
       "screenshots": [
-        "/img/screenshots/crafteconomy-plus-1.svg",
-        "/img/screenshots/crafteconomy-plus-2.svg",
-        "/img/screenshots/crafteconomy-plus-3.svg"
+        "/img/screenshots/appleskin-features.svg"
       ],
-      "install_instructions": "1. Drop CraftEconomyPlus.jar into your server plugins/ folder.\n2. Restart the server and edit plugins/CraftEconomy/config.yml.\n3. Grant permissions with your permission plugin and run /eco setup.\n4. Create your first shop with /shop create.",
-      "download_url": "/files/crafteconomy-plus.zip",
-      "file_name": "crafteconomy-plus-v2.4.7.zip",
-      "file_size": 1238,
-      "author": "pixelqueen",
-      "published_at": "2025-12-14",
+      "icon": "/img/icons/appleskin.png",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
+      "file_name": "appleskin-fabric-mc26.3-3.0.10.jar",
+      "file_size": 180194,
+      "license": "Unlicense",
+      "source_url": "https://github.com/squeek502/AppleSkin",
+      "author": "squeek502",
+      "published_at": "2026-09-17",
       "featured": false,
-      "downloads": 41870,
-      "rating": 4.5,
+      "downloads": 99046341,
+      "rating": 4.3,
+      "rating_count": 33
+    },
+    {
+      "name": "Jade 🔍",
+      "slug": "jade",
+      "summary": "Shows information about what you are looking at. (Hwyla/Waila fork for Minecraft 1.16+)",
+      "description": "# Jade 🔍\n\nJade is the information HUD mod - Hwyla/Waila for modern Minecraft versions. Designed for better user experience and API.\n\nJade can be installed only on the client side. But many features require Jade on the server side. (item storage, brewing stand fuel amount, bees in beehive...)\n\n**For mod integration, try Jade Addons: NeoForge  Fabric**\n\n### Keys (default):\n\n - Keypad 0: Open configuration screen\n - Keypad 1: Toggle overlay\n - Keypad 2: Toggle liquid display\n - Keypad 3: Show recipes (Requires JEI)\n - Keypad 4: Show uses (Requires JEI)\n - Keypad 5: Narrate target\n\n### Notable changes compared to Hwyla:\n\n - API re-design\n - More vanilla addons\n - Higher configurability\n - Better accessibility\n\nAs required by the original project Hwyla, Jade utilizes the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license.",
+      "version": "26.3.5+fabric",
+      "category": "utility",
+      "game": "Client Mods",
+      "tags": [
+        "fabric",
+        "quilt",
+        "qol",
+        "hud",
+        "information"
+      ],
+      "thumbnail": "/img/thumbs/jade.svg",
+      "banner": "/img/banners/jade.svg",
+      "screenshots": [
+        "/img/screenshots/jade-1.png",
+        "/img/screenshots/jade-2.png",
+        "/img/screenshots/jade-3.png"
+      ],
+      "icon": "/img/icons/jade.webp",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
+      "file_name": "Jade-mc26.3-Fabric-26.3.5.jar",
+      "file_size": 1092685,
+      "license": "CC-BY-NC-SA-4.0",
+      "source_url": "https://github.com/Snownee/Jade",
+      "author": "snownee",
+      "published_at": "2026-10-02",
+      "featured": false,
+      "downloads": 74060528,
+      "rating": 4.2,
+      "rating_count": 30
+    },
+    {
+      "name": "Mod Menu",
+      "slug": "modmenu",
+      "summary": "Adds a mod menu to view the list of mods you have installed.",
+      "description": "# Mod Menu\n\nMod Menu lets you view the mods you have installed and, if supported by the mod, enables quick and easy access to the mod's config screens.\n\nMod Menu also supports some more advanced features, such as translatable mod names and descriptions, support for QuickText formatting in mod descriptions thanks to Patbox's Text Placeholder API, filters library mods out from regular mods, a mod update checker for mods hosted on Modrinth or that provide their own update sources, and deep configuration for all the features we provide.\n\n### Supported Platforms\nMod Menu is currently available for Fabric or Quilt on Minecraft: Java Edition 1.14 or newer.\n\n## Developers\nMod Menu includes a number of APIs for developers to improve how their mod appears in Mod Menu. These come in the form of language keys, JSON metadata, and even a Java API.\n\n### Translation API\nYou can translate your mod's name, summary, and description all without touching any Java code. Simply add translation keys in the supported format to any language you'd like.\n\nTranslation API Documentation\n\nHere's an example of Mod Menu's translations into Pirate Speak. To create your own, simply replace `modmenu` at the end (***NOT*** the one in the beginning) of the translation key with your own mod ID, for example `modmenu.descriptionTranslation.traverse`.\n\n`en_pt.json`\n\n\"modmenu.nameTranslation.modmenu\": \"Menu o' mods!\",\n\"modmenu.descriptionTranslation.modmenu\": \"Menu o' mods ye installed matey!\",\n\"modmenu.summaryTranslation.modmenu\": \"Menu o' mods ye installed matey!\"",
+      "version": "21.0.1",
+      "category": "utility",
+      "game": "Client Mods",
+      "tags": [
+        "fabric",
+        "quilt",
+        "qol",
+        "hud",
+        "information"
+      ],
+      "thumbnail": "/img/thumbs/modmenu.svg",
+      "banner": "/img/banners/modmenu.svg",
+      "screenshots": [
+        "/img/screenshots/modmenu-1.webp",
+        "/img/screenshots/modmenu-2.webp",
+        "/img/screenshots/modmenu-3.png"
+      ],
+      "icon": "/img/icons/modmenu.png",
+      "install_instructions": "1. Download the .jar from this page.\n2. Install Fabric Loader (and Fabric API where the mod needs it).\n3. Drop the .jar into your mods/ folder.\n4. Launch the game with the Fabric profile.",
+      "download_url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/xckkBHD5/modmenu-21.0.1.jar",
+      "file_name": "modmenu-21.0.1.jar",
+      "file_size": 862761,
+      "license": "MIT",
+      "source_url": "https://github.com/TerraformersMC/ModMenu",
+      "author": "terraformers",
+      "published_at": "2026-11-12",
+      "featured": false,
+      "downloads": 161076737,
+      "rating": 4.3,
+      "rating_count": 55
+    },
+    {
+      "name": "Faithful 32x",
+      "slug": "faithful-32x",
+      "summary": "The original Minecraft texture feel, with double the resolution and double the fun!",
+      "description": "The go-to 32x resource pack for Minecraft.\n\n    The one and only, Faithful 32x boasts a modern, detailed art style that focuses on reimagining textures instead of simply redrawing them,\n    taking full advantage of the higher resolution. Its notable features include a limited palette and a strive for consistency.\n\n    The pack has evolved tremendously over the years. Ever since it was originally started by Vattic all the way back in 2010,\n     it has become a cultural icon and has been enjoyed by millions of Minecraft players. Ready to become one of them?\n\nAdditional Information:\n\n\tIf you have any feedback, want to report a bug, or generally need help,\n\tjoin our Discord server above, make a\n\tGitHub issue,\n\tor comment below. For any commercial or distribution-related questions, refer to our\n\tlicense.\n\n\tAll textures and add-ons are provided by contributors volunteering in their free time.\n\tAnyone can submit textures through our Discord server linked above, or make an\n\tadd-on\n\tto officially list on our website. Before you begin, make sure to read our\n\ttexturing guidelines\n\twhich precisely outline the art style of the pack.\n\n\tEach pack has listings on our website,\n\tCurseForge,\n\tPlanet Minecraft,\n\tand Modrinth,\n\tand some packs are additionally listed on MCPEDL\n\tand the Minecraft Forums.\n\tDownloads from any other sites are unofficial, unsupported and could be dangerous!\n\tRemember to stay safe on the internet.\n\nOur Other Projects:",
+      "version": "26.3-september-2026",
+      "category": "textures",
+      "game": "Resource Packs",
+      "tags": [
+        "textures",
+        "pvp",
+        "16x"
+      ],
+      "thumbnail": "/img/thumbs/faithful-32x.svg",
+      "banner": "/img/banners/faithful-32x.svg",
+      "screenshots": [
+        "/img/screenshots/faithful-32x-1.webp",
+        "/img/screenshots/faithful-32x-2.webp",
+        "/img/screenshots/faithful-32x-3.webp"
+      ],
+      "icon": "/img/icons/faithful-32x.png",
+      "install_instructions": "1. Download the .zip from this page.\n2. Open Minecraft → Options → Resource Packs → Open Pack Folder.\n3. Drop the zip into that folder.\n4. Move the pack into the Selected column and hit Done.",
+      "download_url": "https://cdn.modrinth.com/data/w0TnApzs/versions/lDYpMiqk/Faithful%2032x%20-%2026.3.zip",
+      "file_name": "Faithful 32x - 26.3.zip",
+      "file_size": 13116019,
+      "license": "LicenseRef-Faithful-License",
+      "source_url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x",
+      "author": "faithful",
+      "published_at": "2026-09-15",
+      "featured": true,
+      "downloads": 5322242,
+      "rating": 4.3,
+      "rating_count": 14
+    },
+    {
+      "name": "Short Swords",
+      "slug": "short-swords",
+      "summary": "The best Short Sword Pack! Wood, Stone, Iron, Diamond and Netherite!!",
+      "description": "⚔️ **Short Swords** - The best Short Sword Texturepack!\n\n- Wood, Stone, Iron, Diamond and **Netherite**\n- Also the **empty_slot_sword.png** was re-done!\n\n💡**Compatible with:**\n\n**QQT´s Optimine:** https://modrinth.com/modpack/qqts-optimine\nand any other Version from 1.8.9-1.21.4",
+      "version": "1.1.0",
+      "category": "textures",
+      "game": "Resource Packs",
+      "tags": [
+        "textures",
+        "pvp",
+        "16x"
+      ],
+      "thumbnail": "/img/thumbs/short-swords.svg",
+      "banner": "/img/banners/short-swords.svg",
+      "screenshots": [
+        "/img/screenshots/short-swords-1.webp",
+        "/img/screenshots/short-swords-features.svg"
+      ],
+      "icon": "/img/icons/short-swords.webp",
+      "install_instructions": "1. Download the .zip from this page.\n2. Open Minecraft → Options → Resource Packs → Open Pack Folder.\n3. Drop the zip into that folder.\n4. Move the pack into the Selected column and hit Done.",
+      "download_url": "https://cdn.modrinth.com/data/ijH6CoS8/versions/QOCZxWQ1/Short-Swords.zip",
+      "file_name": "Short-Swords.zip",
+      "file_size": 4758055,
+      "license": "LicenseRef-All-Rights-Reserved",
+      "source_url": "",
+      "author": "ogbaazigar",
+      "published_at": "2023-12-30",
+      "featured": false,
+      "downloads": 10964,
+      "rating": 4.9,
+      "rating_count": 28
+    },
+    {
+      "name": "ArshuSmpOverlay(Spear&Mace)",
+      "slug": "pvp-texture-pack",
+      "summary": "Best Smp & Pvps Overlay Pack.",
+      "description": "****ArshuSmpOverlay is a PvP-themed Minecraft resource pack, specifically created to ensure that users have the experience of clean visuals along with improved combat and gameplay. The pack comes with better weapons and textures, making it suitable for users looking for a competitive playstyle.****\n\n## ✨ Features\n\n- ⚔️ **Enhanced Spear & Mace Models**\n- 💎 **Smooth 3D End Crystal**\n- 🖥️ **Transparent GUI**\n- 🌿 **Fast Greener Grass**\n- 🔥 **Low Fire**\n- 🛡️ **Side Shield with small blocking**\n- 💥 **No Explosion Particles**\n- 🧱 **No Block Breaking Particles**\n- 🍗 **No Food Particles**\n- 🕸️ **Cyan Outlined Cobwebs**\n- 🎯 **Ore Outlines**\n- ❄️ **Visible Powder Snow**\n- 🎃 **No Pumpkin Blur**\n- 🎣 **No Fishing Rod Bobbing**\n- 🌊 **Smooth Water**\n- 🏹 **Custom Bow & Crossbow Indicators**\n- ✨ **Classic Enchantment Glint**\n- 🧪 **Custom XP Bottle**\n- 🧵 **Tripwire Indicator**\n- ⚡ **Lightweight & PvP Optimized**\n\n## 🧩 Requirements\n\n- 🔧 **Variants-CIT is required for this pack to work correctly.**\n\n## 🚀 Made For\n\n• **Competitive PvP**\n\n• **SMP Combat**\n\n• **Mace PvP**\n\n• **Crystal PvP**\n\n• **Survival Players who want cleaner visuals**\n\n## 🎨 Customization\n\n**Make ArshuSmpOverlay your own! Players are welcome to edit, mix, and customize the pack for personal use.**\n\n***• ✅ Personal modifications are allowed.***\n\n**• ❌ Redistribution, reuploading, or claiming the pack as your own is not allowed.**\n\n**• ❤️ Credit is appreciated when showcasing your edits or using the pack in content.**\n\n**• 💬 Want to share feedback or suggestions? DM me on Discord: vengeance04298.**",
+      "version": "1.5.2",
+      "category": "textures",
+      "game": "Resource Packs",
+      "tags": [
+        "textures",
+        "pvp",
+        "16x"
+      ],
+      "thumbnail": "/img/thumbs/pvp-texture-pack.svg",
+      "banner": "/img/banners/pvp-texture-pack.svg",
+      "screenshots": [
+        "/img/screenshots/pvp-texture-pack-1.webp",
+        "/img/screenshots/pvp-texture-pack-2.webp",
+        "/img/screenshots/pvp-texture-pack-3.webp"
+      ],
+      "icon": "/img/icons/pvp-texture-pack.webp",
+      "install_instructions": "1. Download the .zip from this page.\n2. Open Minecraft → Options → Resource Packs → Open Pack Folder.\n3. Drop the zip into that folder.\n4. Move the pack into the Selected column and hit Done.",
+      "download_url": "https://cdn.modrinth.com/data/gXXWYaSI/versions/B9pj9x1d/%C2%A7d%C2%A7lArshuSmpOverlay.zip",
+      "file_name": "dlArshuSmpOverlay.zip",
+      "file_size": 897289,
+      "license": "MIT",
+      "source_url": "",
+      "author": "ogbaazigar",
+      "published_at": "2026-08-10",
+      "featured": false,
+      "downloads": 165923,
+      "rating": 4.8,
       "rating_count": 6
+    },
+    {
+      "name": "Low Fire",
+      "slug": "low-fire-pack",
+      "summary": "Lower your first-person fire to enhance visibility!",
+      "description": "> #### Low Fire reduces the height of the fire in first-person, making sure it doesn't distract your view during gameplay while keeping the original block fire texture on the floor.\n\n- **Fire is 6 pixels lower than vanilla! That's 37.5% lower!**\n- **Fire is only lower in first-person and keeps the default block texture.**\n\n### How it works 🧠\n-   The model file separates the entity fire and block fire, so you can change the entity fire without messing with the block fire.\n\n##### This resource pack is always up to date and regularly tested to check for version compatibility, new file updates, and bugs.\n\n### License **(ARR)** 📜\n\nLicense\n\n- Feel free to use, modify, or share this project in any of your modpacks or resource packs as long as proper credit is given to me.\n- You may not sell or use this resource pack in any way that requires payment to access it.\n\n##### For any other concerns, feel free to message me on discord **(@Oculie)**.",
+      "version": "1.3.0",
+      "category": "textures",
+      "game": "Resource Packs",
+      "tags": [
+        "textures",
+        "pvp",
+        "16x"
+      ],
+      "thumbnail": "/img/thumbs/low-fire-pack.svg",
+      "banner": "/img/banners/low-fire-pack.svg",
+      "screenshots": [
+        "/img/screenshots/low-fire-pack-1.webp",
+        "/img/screenshots/low-fire-pack-2.webp",
+        "/img/screenshots/low-fire-pack-3.webp"
+      ],
+      "icon": "/img/icons/low-fire-pack.webp",
+      "install_instructions": "1. Download the .zip from this page.\n2. Open Minecraft → Options → Resource Packs → Open Pack Folder.\n3. Drop the zip into that folder.\n4. Move the pack into the Selected column and hit Done.",
+      "download_url": "https://cdn.modrinth.com/data/1jZGHJ05/versions/RP4ozzMC/Low%20Fire.zip",
+      "file_name": "Low Fire.zip",
+      "file_size": 42116,
+      "license": "LicenseRef-All-Rights-Reserved",
+      "source_url": "",
+      "author": "ogbaazigar",
+      "published_at": "2026-06-17",
+      "featured": false,
+      "downloads": 8186970,
+      "rating": 4.9,
+      "rating_count": 24
     }
   ]
 }

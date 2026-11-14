@@ -99,6 +99,10 @@ export default function HeroScene({ items = [] }) {
                 <div className="scene__card">
                   <img src={m.thumbnail} alt="" decoding="async" />
                   <span className="scene__card-veil" />
+                  <span className="scene__card-label">
+                    {m.game && <i>{m.game.short || m.game.name}</i>}
+                    <b>{m.name}</b>
+                  </span>
                 </div>
               </div>
             );

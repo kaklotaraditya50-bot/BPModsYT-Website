@@ -124,7 +124,7 @@ async function capture(browser, cfg) {
 
   // inner pages: reveals + tilt on the grids, at both sizes
   results.push(await capture(browser, { name: '3d-browse', w: 1440, h: 900, dpr: 2, route: '/mods' }));
-  results.push(await capture(browser, { name: '3d-mod', w: 1440, h: 900, dpr: 2, route: '/mod/infinite-garage-pack' }));
+  results.push(await capture(browser, { name: '3d-mod', w: 1440, h: 900, dpr: 2, route: '/mod/geyser' }));
   results.push(await capture(browser, { name: '3d-support', w: 1440, h: 900, dpr: 2, route: '/support' }));
   results.push(await capture(browser, { name: '3d-browse-phone', w: 390, h: 844, dpr: 3, mobile: true, route: '/mods' }));
 

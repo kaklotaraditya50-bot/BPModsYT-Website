@@ -1,4 +1,4 @@
-# How to add a mod to OG BAAZIGAR
+# How to add a project to OG BAAZIGAR
 
 There is **no database and no admin panel**. The whole store is one file:
 
@@ -9,42 +9,46 @@ content/mods.json
 You edit that file, press **Commit changes** on GitHub, and Vercel rebuilds the
 site automatically in about 40 seconds. That's the entire workflow.
 
+The store sells three **types** of project — `Server Plugins`, `Client Mods`
+and `Resource Packs` — across ten **categories** such as `crossplay`,
+`permissions`, `voice`, `pvp` and `textures`.
+
 ---
 
-## Add a mod — step by step
+## Add a project — step by step
 
 1. Open your repository on **github.com**.
 2. Go to `content/mods.json`.
 3. Click the **pencil icon** (✏️) to edit it.
-4. Scroll to the `"mods"` section and find a mod you like.
+4. Scroll to the `"mods"` section and find a project you like.
 5. Select its whole `{ ... }` block, copy it, and paste a copy right underneath.
-6. Change the values to match your new mod.
-7. Scroll to the bottom, type a short message like `Add My Cool Mod`.
+6. Change the values to match your new project.
+7. Scroll to the bottom, type a short message like `Add My Cool Plugin`.
 8. Click **Commit changes**.
 
-Vercel starts a new build. When it finishes, your mod is live at
-`https://your-site.vercel.app/mod/my-cool-mod`.
+Vercel starts a new build. When it finishes, your project is live at
+`https://your-site.vercel.app/mod/my-cool-plugin`.
 
-### The mod block
+### The project block
 
 ```json
 {
-  "name": "My Cool Mod",
-  "slug": "my-cool-mod",
+  "name": "My Cool Plugin",
+  "slug": "my-cool-plugin",
   "version": "1.0.0",
   "summary": "One line about what it does.",
   "description": "## Features\n- Feature one\n- Feature two",
-  "category": "graphics",
-  "game": "Minecraft",
-  "tags": ["fps", "shaders"],
-  "thumbnail": "/img/thumbs/my-cool-mod.svg",
-  "banner": "/img/banners/my-cool-mod.svg",
-  "screenshots": ["/img/screenshots/my-cool-mod-1.svg"],
-  "install_instructions": "1. Open the game folder\n2. Drop the file in\n3. Restart",
-  "download_url": "https://github.com/YOUR-NAME/YOUR-REPO/releases/download/v1.0.0/my-cool-mod.zip",
-  "file_name": "my-cool-mod.zip",
+  "category": "management",
+  "game": "Server Plugins",
+  "tags": ["paper", "essentials"],
+  "thumbnail": "/img/thumbs/my-cool-plugin.svg",
+  "banner": "/img/banners/my-cool-plugin.svg",
+  "screenshots": ["/img/screenshots/my-cool-plugin-1.svg"],
+  "install_instructions": "1. Drop the jar in plugins/\n2. Restart\n3. Edit config.yml",
+  "download_url": "https://cdn.modrinth.com/data/PROJECT/versions/VERSION/MyCoolPlugin-1.0.0.jar",
+  "file_name": "MyCoolPlugin-1.0.0.jar",
   "file_size": 102400,
-  "author": "luna_mods",
+  "author": "ogbaazigar",
   "published_at": "2026-10-11",
   "featured": false,
   "downloads": 0,
@@ -61,59 +65,65 @@ Vercel starts a new build. When it finishes, your mod is live at
 
 | Field | What it is |
 |---|---|
-| `name` | The mod's display name. |
+| `name` | The project's display name. |
 | `slug` | Its web address: `/mod/<slug>`. **Must be unique.** Lowercase letters, numbers and single dashes only — `dark-matter-shaders`, not `Dark_Matter`. |
 | `category` | The `slug` of one entry in the `"categories"` list. |
-| `download_url` | Where the file comes from — see **Hosting the file** below. |
+| `download_url` | The direct link to the file — see **The download link** below. |
 
 ### Optional but recommended
 
 | Field | What it is |
 |---|---|
 | `version` | Shown as a badge, e.g. `"1.0.0"`. |
-| `summary` | The one-liner on the mod card. Keep it under 160 characters. |
+| `summary` | The one-liner on the card. Keep it under 160 characters. |
 | `description` | The **About** panel. Supports `## headings`, `- bullets` and `1. numbered` lines. If you leave it empty the panel is hidden. |
-| `game` | The `name` of one entry in the `"games"` list. |
-| `tags` | An array of keywords used by search, e.g. `["fps", "shaders"]`. |
+| `game` | The `name` of one entry in the `"games"` list — `Server Plugins`, `Client Mods` or `Resource Packs`. |
+| `tags` | An array of keywords used by search, e.g. `["paper", "essentials"]`. Loader names (`paper`, `fabric`, …) also appear as chips on the card. |
 | `thumbnail` | The image on the card (around 640×360). |
-| `banner` | The wide image at the top of the mod page. Falls back to `thumbnail`. |
+| `banner` | The wide image at the top of the project page. Falls back to `thumbnail`. |
 | `screenshots` | An array of image paths shown in a gallery. |
-| `install_instructions` | One step per line, e.g. `"1. Open the game folder"`. |
+| `install_instructions` | One step per line, e.g. `"1. Drop the jar in plugins/"`. |
 | `file_name` | The name the browser saves the download as. |
 | `file_size` | Size in **bytes** — used for the `Download · 4.2 MB` label. |
 | `author` | A `username` from the `"authors"` list. |
 | `published_at` | `YYYY-MM-DD`. Controls "Newest first" sorting. |
-| `featured` | `true` puts it in **Featured mods** on the home page. |
+| `featured` | `true` puts it in **Featured** on the home page. |
 | `downloads` | A plain number you type yourself. This site has no live counter. |
 | `rating` | A number from `0` to `5`. |
 | `rating_count` | How many reviews that rating represents. |
 
 ---
 
-## Hosting the file
+## The download link
 
-JSON cannot store a ZIP, so `download_url` points somewhere else. You have two options.
+JSON cannot store a JAR or ZIP, so `download_url` must be a **direct link to
+the real file** — the site links out to it instead of hosting binaries, which
+keeps the repository small (GitHub caps files at 100 MB and big repos are
+slow to clone and push).
 
-### Option A — put it in this repo (easiest)
+### Getting the official direct link
 
-1. Open the `public/files/` folder on GitHub.
-2. Click **Add file → Upload files** and upload your ZIP.
-3. Commit. **GitHub files are limited to 100 MB** — for anything bigger use Option B.
-4. Set `"download_url": "/files/my-cool-mod.zip"`.
+1. Open the project's page on **modrinth.com**.
+2. Click **Download** on the version you want and copy the link address
+   (right-click → *Copy link*). It looks like:
+   `https://cdn.modrinth.com/data/abc123/versions/xyz789/MyCoolPlugin-1.0.0.jar`
+3. Paste it into `download_url`.
 
-Anything starting with `/` is looked for inside `public/`, and the build
-**fails with a clear message if the file is not there**.
+Any link that points straight at a file works — Modrinth CDN, a GitHub
+Release asset (`https://github.com/USER/REPO/releases/download/v1.0.0/file.jar`),
+or the author's own file host. It must start with `https://` and end with the
+file itself (`.jar`, `.zip`, …), not a web page about the file.
 
-### Option B — GitHub Releases (recommended for real mods)
+The button downloads it directly in one click (a new tab that closes itself)
+— no landing page, no ad wall.
 
-1. Push your mod files to a GitHub repository.
-2. Open **Releases → Create a new release**.
-3. Attach the ZIP as an asset.
-4. Copy the asset's direct link — it looks like
-   `https://github.com/USER/REPO/releases/download/v1.0.0/my-cool-mod.zip`
-5. Paste it into `download_url`.
+> **Do not commit binaries.** `public/files/` is git-ignored on purpose.
+> A link that starts with `/` is looked up inside `public/` and the build
+> fails if the file is not there.
 
-That link must start with `https://` and it should point straight at a file.
+> **First-download gate:** before a visitor's first download the site asks them
+> to confirm they've subscribed to **@TRG_MEGAMII**. The confirmation is stored
+> on that device only (`localStorage`), and every download after it is one click.
 
 ---
 
@@ -134,23 +144,24 @@ and the card will render it instead of a colour block.
 
 ---
 
-## Adding a category, game or author
+## Adding a category, type or author
 
 These live at the top of the same file:
 
 ```json
 "categories": [
-  { "name": "Graphics", "slug": "graphics", "color": "#7b5cff", "icon": "🎨" }
+  { "name": "Shaders", "slug": "shaders", "color": "#b18cff", "icon": "🌈", "description": "Shader packs and render pipelines" }
 ],
 "games": [
-  { "name": "Minecraft", "slug": "minecraft", "icon": "⛏️", "description": "..." }
+  { "name": "Server Plugins", "slug": "server-plugins", "icon": "🧩", "short": "Plugin" }
 ],
 "authors": [
-  { "username": "luna_mods", "display_name": "Luna", "role": "Graphics modder", "bio": "...", "avatar_url": "/img/avatars/luna_mods.svg" }
+  { "username": "ogbaazigar", "display_name": "OG BAAZIGAR", "bio": "..." }
 ]
 ```
 
-Then use `"category": "graphics"` or `"author": "luna_mods"` in your mod.
+Then use `"category": "shaders"` or `"author": "ogbaazigar"` in your project.
+`games` are the three **types** shown in the type filter and on each card.
 
 ---
 
@@ -209,7 +220,7 @@ The most common mistakes:
 | `not valid JSON` | You left out a comma, added one too many, or used `“smart quotes”` instead of `"`. |
 | `slug ... is already used` | Every slug must be unique. |
 | `category "foo" is not in the "categories" list` | Add it to `categories`, or fix the spelling. |
-| `points to "/files/x.zip" but that file is missing` | Upload the file to `public/files/`. |
+| `points to "/files/x.zip" but that file is missing` | Binaries are not stored in the repo — paste the official direct `https://` link instead. |
 | `published_at must look like 2026-10-11` | Use `YYYY-MM-DD`. |
 
 **Warnings do not stop the build** — they just point out things that will look

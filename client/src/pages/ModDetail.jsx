@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from '../router';
 import { getMod, relatedTo } from '../data';
 import { formatBytes, formatCount, formatDate } from '../lib';
 import { toast } from '../store';
 import { Icon, Stars, Button, RatingLine, Avatar, Empty } from '../components/ui';
+import { SubscribeGate } from '../components/SubscribeGate';
+import { useSubscribed } from '../useSubscribed';
 import { ModCard } from '../components/ModCard';
 import { Reveal } from '../fx';
 
@@ -64,9 +67,14 @@ function renderProse(text) {
 
 /** Same-origin files can be saved directly; anything else opens in a new tab. */
 const isExternal = (url) => /^https?:\/\//i.test(url || '');
+/* a link that points straight at an archive (Modrinth CDN, release assets) —
+   the browser downloads it as-is, so it can be labelled like a local file */
+const isFileLink = (url) => /\.(jar|zip|tar\.gz|tgz|7z|rar|mcpack|mcaddon)([?#]|$)/i.test(url || '');
 
 function DownloadButton({ mod, size = 'lg', block = false, variant = 'primary' }) {
   const href = mod.download_url || null;
+  const subscribed = useSubscribed();
+  const [gate, setGate] = useState(false);
 
   if (!href) {
     return (
@@ -77,16 +85,51 @@ function DownloadButton({ mod, size = 'lg', block = false, variant = 'primary' }
   }
 
   const external = isExternal(href);
+
+  /** Re-drive the real anchor so the browser handles the save natively. */
+  const fire = () => {
+    const a = document.createElement('a');
+    a.href = href;
+    if (external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    } else {
+      a.download = mod.file_name || '';
+    }
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast(`Downloading ${mod.file_name || mod.name}`, 'success');
+  };
+
+  const onClick = (e) => {
+    /* already confirmed on this device -> let the anchor do its job */
+    if (subscribed) {
+      toast(`Downloading ${mod.file_name || mod.name}`, 'success');
+      return;
+    }
+    e.preventDefault();
+    setGate(true);
+  };
+
   return (
-    <a
-      className={`btn btn--${variant} btn--${size} ${block ? 'btn--block' : ''}`}
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : { download: mod.file_name || undefined })}
-      onClick={() => toast(`Downloading ${mod.file_name || mod.name}`, 'success')}
-    >
-      <Icon name={external ? 'external' : 'download'} size={size === 'lg' ? 18 : 16} />
-      {external ? 'Download · open link' : `Download · ${formatBytes(mod.file_size)}`}
-    </a>
+    <>
+      <a
+        className={`btn btn--${variant} btn--${size} ${block ? 'btn--block' : ''}`}
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : { download: mod.file_name || undefined })}
+        onClick={onClick}
+      >
+        <Icon name={external && !isFileLink(href) ? 'external' : 'download'} size={size === 'lg' ? 18 : 16} />
+        {external && !isFileLink(href) ? 'Download · open link' : `Download · ${formatBytes(mod.file_size)}`}
+      </a>
+      <SubscribeGate
+        open={gate}
+        onClose={() => setGate(false)}
+        onContinue={fire}
+        fileLabel={mod.file_name || mod.name}
+      />
+    </>
   );
 }
 
@@ -101,11 +144,11 @@ export default function ModDetail({ slug }) {
       <div className="page container" style={{ paddingTop: 50 }}>
         <Empty
           icon="search"
-          title="Mod not found"
-          text="That mod is not in the library. It may have been renamed or unpublished."
+          title="Project not found"
+          text="That project is not in the store. It may have been renamed or unpublished."
           action={
             <Button variant="primary" onClick={() => navigate('/mods')}>
-              Back to mods
+              Back to the store
             </Button>
           }
         />
@@ -178,7 +221,7 @@ export default function ModDetail({ slug }) {
           {mod.description && (
             <Reveal as="section" className="panel">
               <h2 className="section__title" style={{ fontSize: 20, marginBottom: 16 }}>
-                <i /> About this mod
+                <i /> About this project
               </h2>
               <div className="prose">{renderProse(mod.description)}</div>
               {mod.tags && mod.tags.length > 0 && (
@@ -226,7 +269,7 @@ export default function ModDetail({ slug }) {
               >
                 <Icon name="alert" size={17} />
                 <span className="small" style={{ color: '#ffe3a1' }}>
-                  Always back up your saves and original files before installing a mod.
+                  Always back up your server folder, worlds and mods/ before installing anything.
                 </span>
               </div>
             </Reveal>
@@ -248,8 +291,8 @@ export default function ModDetail({ slug }) {
               </div>
               <div className="grow" style={{ minWidth: 220 }}>
                 <p className="small muted" style={{ margin: 0 }}>
-                  Ratings are curated by the OG BAAZIGAR team from the YouTube showcase of this mod.
-                  Want to share your own? Leave a comment on the video.
+                  Ratings are curated by the OG BAAZIGAR team from the YouTube showcase of this
+                  project. Want to share your own? Leave a comment on the video.
                 </p>
                 <a
                   className="btn btn--sm mt-2"
@@ -283,8 +326,8 @@ export default function ModDetail({ slug }) {
               <DownloadButton mod={mod} block />
               <p className="tiny dim" style={{ textAlign: 'center', margin: '12px 0 0' }}>
                 {mod.download_url
-                  ? 'One-click download · no ads, no redirect walls'
-                  : 'This mod has no downloadable file yet'}
+                  ? 'One-click download · straight from the official source, no ads, no redirect walls'
+                  : 'This project has no downloadable file yet'}
               </p>
             </div>
             <div style={{ padding: '0 20px 14px' }}>
@@ -313,7 +356,7 @@ export default function ModDetail({ slug }) {
                 <b>{mod.category ? mod.category.name : '—'}</b>
               </div>
               <div className="info-row">
-                <span>Game</span>
+                <span>Type</span>
                 <b>{mod.game ? mod.game.name : '—'}</b>
               </div>
               <div className="info-row">
@@ -328,7 +371,7 @@ export default function ModDetail({ slug }) {
               <div className="row" style={{ gap: 13 }}>
                 <Avatar user={mod.author} size={46} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="tiny dim">Uploaded by</div>
+                  <div className="tiny dim">Provided by</div>
                   <b className="truncate">{mod.author.display_name || mod.author.username}</b>
                   {mod.author.role && <div className="tiny dim">{mod.author.role}</div>}
                 </div>
@@ -339,7 +382,7 @@ export default function ModDetail({ slug }) {
                 </p>
               )}
               <Link className="link small" to={`/u/${mod.author.username}`} style={{ display: 'inline-block', marginTop: 10 }}>
-                See all mods by {mod.author.username} →
+                See all projects by {mod.author.username} →
               </Link>
             </div>
           )}
@@ -354,7 +397,7 @@ export default function ModDetail({ slug }) {
               )}
               {mod.game && (
                 <Link className="link small" to={`/mods?game=${mod.game.slug}`}>
-                  More {mod.game.name} mods
+                  More {mod.game.name}
                 </Link>
               )}
               <Link className="link small" to="/support">
@@ -365,14 +408,18 @@ export default function ModDetail({ slug }) {
         </aside>
       </div>
 
-      {lightbox !== null && mod.screenshots[lightbox] && (
-        <div className="lightbox" onClick={() => setLightbox(null)}>
-          <Button className="lightbox__close" variant="ghost" size="icon" aria-label="Close">
-            <Icon name="x" size={20} />
-          </Button>
-          <img src={mod.screenshots[lightbox]} alt="" onClick={(e) => e.stopPropagation()} />
-        </div>
-      )}
+      {lightbox !== null && mod.screenshots[lightbox] &&
+        createPortal(
+          /* portalled: `.page` carries a transform, which would otherwise make
+             it the containing block for this fixed overlay */
+          <div className="lightbox" onClick={() => setLightbox(null)}>
+            <Button className="lightbox__close" variant="ghost" size="icon" aria-label="Close">
+              <Icon name="x" size={20} />
+            </Button>
+            <img src={mod.screenshots[lightbox]} alt="" onClick={(e) => e.stopPropagation()} />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

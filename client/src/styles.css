@@ -1585,6 +1585,69 @@ select {
   color: var(--ink);
 }
 
+/* ---------------------------------------------------- card head + chips */
+
+.mod-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.mod-card__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.95);
+}
+.mod-card__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mod-card__head .mod-card__title {
+  font-size: 15.5px;
+}
+.mod-card__by {
+  color: var(--dim);
+  transition: color var(--t-fast);
+}
+.mod-card__by:hover {
+  color: var(--cyan);
+}
+.mod-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 7px;
+  color: #cdd4ff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.badge--type {
+  margin-left: auto;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
 .stars {
   display: inline-flex;
   align-items: center;
@@ -2145,6 +2208,92 @@ select {
   margin-top: 22px;
 }
 
+/* ------------------------------------------------------- subscribe gate */
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gate__avatar {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex: none;
+}
+.gate__avatar img {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.95);
+}
+.gate__live {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid #0a0c17;
+  box-shadow: 0 0 12px var(--red);
+}
+.gate__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gate__lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.gate__lead strong {
+  color: #fff;
+}
+.gate__steps {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--stroke);
+}
+.gate__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #dfe4ff;
+}
+.gate__steps li svg {
+  flex: none;
+  color: var(--red);
+}
+.gate__steps li strong {
+  color: #fff;
+  font-weight: 700;
+}
+.gate__note {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+@media (max-width: 520px) {
+  .modal__foot {
+    flex-direction: column-reverse;
+  }
+  .modal__foot .btn {
+    width: 100%;
+  }
+}
+
 /* ---------------------------------------------------------------- avatar */
 
 .avatar {
@@ -2183,7 +2332,7 @@ select {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.94));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.96));
 }
 .detail-hero__panel {
   position: relative;
@@ -3581,6 +3730,37 @@ select {
   background: linear-gradient(180deg, rgba(0, 255, 65, 0.2), transparent 46%, rgba(0, 0, 0, 0.42));
   box-shadow: inset 0 0 34px -6px rgba(0, 255, 65, 0.6);
 }
+/* project name pinned to the foot of the card (art itself has no title) */
+.scene__card-label {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.scene__card-label i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dff9b;
+}
+.scene__card-label b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 @keyframes fanFloat {
   from {
     transform: translate3d(0, -8px, 0) rotateZ(-0.7deg);
@@ -3803,6 +3983,17 @@ html[data-perf='low'] .matrix {
   }
   .scene__slot {
     opacity: calc(var(--vis, 1) * 0.74 + var(--sp) * 0.7);
+  }
+  .scene__card-label {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .scene__card-label i {
+    font-size: 8px;
+  }
+  .scene__card-label b {
+    font-size: 11px;
   }
   /* the search terminal is the one surface that must never show what is
      travelling behind it */

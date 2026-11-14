@@ -1,48 +1,22 @@
 import React, { useState } from 'react';
 import { channel, site } from '../data';
 import { Icon, Button, Skeleton } from './ui';
+import { markSubscribed, useSubscribed } from '../useSubscribed';
 
 const FALLBACK_AVATAR = 'https://www.google.com/s2/favicons?domain=youtube.com&sz=256';
 
-const SUB_KEY = 'ogbaazigar_subscribed';
-/* flag written before the brand rename — kept only so it can be carried over */
-const LEGACY_SUB_KEY = 'bpmodsyt_subscribed';
-
-/** True once the visitor has clicked Subscribe (remembered on this device only). */
-function useSubscribed() {
-  const [subscribed, setSubscribed] = useState(() => {
-    try {
-      if (localStorage.getItem(SUB_KEY) === '1') return true;
-      if (localStorage.getItem(LEGACY_SUB_KEY) === '1') {
-        localStorage.setItem(SUB_KEY, '1');
-        localStorage.removeItem(LEGACY_SUB_KEY);
-        return true;
-      }
-      return false;
-    } catch (_) {
-      return false;
-    }
-  });
-  const subscribe = () => {
-    try {
-      localStorage.setItem(SUB_KEY, '1');
-      localStorage.removeItem(LEGACY_SUB_KEY);
-    } catch (_) {}
-    setSubscribed(true);
-    window.open(site.youtube || channel.url, '_blank', 'noopener,noreferrer');
-  };
-  return { subscribed, subscribe };
-}
-
 export function SubscribeCard({ compact = false }) {
-  const { subscribed, subscribe } = useSubscribed();
+  const subscribed = useSubscribed();
   const [broken, setBroken] = useState(false);
 
   const url = channel.url || site.youtube;
   const avatar = broken ? FALLBACK_AVATAR : channel.avatar || FALLBACK_AVATAR;
   const name = channel.name || 'TRG MEGAMII';
 
-  const go = () => subscribe();
+  const go = () => {
+    markSubscribed();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className={`sub-card ${compact ? 'sub-card--compact' : ''}`}>

@@ -7,7 +7,7 @@ import BootLog from './BootLog';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', icon: 'home' },
-  { to: '/mods', label: 'Mods', icon: 'grid' },
+  { to: '/mods', label: 'Store', icon: 'grid' },
   { to: '/search', label: 'Search', icon: 'search' },
   { to: '/support', label: 'Support', icon: 'heart' },
 ];
@@ -143,11 +143,11 @@ export function Footer() {
           <div>
             <Brand style={{ marginBottom: 14 }} />
             <p className="muted" style={{ maxWidth: 360, fontSize: 14 }}>
-              {site.tagline} — a curated vault of performance boosters, graphic overhauls and
-              gameplay mods, ready to install in one click.
+              {site.tagline} — official builds of the plugins, mods and resource packs servers
+              actually run, linked straight to the official source so every download is one click away.
             </p>
             <div className="row" style={{ gap: 9, marginTop: 16 }}>
-              <span className="badge badge--purple">{stats.mods} mods</span>
+              <span className="badge badge--purple">{stats.mods} projects</span>
               <span className="badge badge--cyan">One-click install</span>
               <span className="badge badge--pink">Free forever</span>
             </div>
@@ -155,7 +155,7 @@ export function Footer() {
 
           <div>
             <h5>Browse</h5>
-            <Link to="/mods">All mods</Link>
+            <Link to="/mods">All projects</Link>
             <Link to="/mods?sort=downloads">Most downloaded</Link>
             <Link to="/mods?sort=rating">Top rated</Link>
             <Link to="/mods?sort=latest">Latest releases</Link>
@@ -163,7 +163,7 @@ export function Footer() {
 
           <div>
             <h5>Explore</h5>
-            <Link to="/mods">All mods</Link>
+            <Link to="/mods">All projects</Link>
             <Link to="/mods?sort=downloads">Most downloaded</Link>
             <Link to="/search">Search the store</Link>
             <Link to="/support">Credits</Link>
@@ -194,7 +194,7 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name} — {site.footer_text}
           </span>
           <span className="row" style={{ gap: 16 }}>
-            <span>Discover. Download. Mod. Play.</span>
+            <span>Plugins. Mods. Resource packs. One click.</span>
           </span>
         </div>
       </div>

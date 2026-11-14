@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 const LINES = [
-  '> mount /vault ................ ok',
+  '> mount /store ................ ok',
   '> verify content/mods.json .... ok',
   '> handshake TLS 1.3 ........... ok',
   '> decrypt payload ............. ok',

@@ -44,7 +44,7 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    document.title = site.name ? `${site.name} — ${site.tagline || 'Discover. Download. Mod. Play.'}` : 'OG BAAZIGAR';
+    document.title = site.name ? `${site.name} — ${site.tagline || 'Plugins. Mods. Resource packs. One click.'}` : 'OG BAAZIGAR';
   }, []);
 
   return (

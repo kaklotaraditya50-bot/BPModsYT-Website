@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 /* ------------------------------------------------------------------ icons */
 
@@ -227,7 +228,10 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
   }, [open, onClose]);
 
   if (!open) return null;
-  return (
+  /* Portalled to <body>: an ancestor with `filter`/`backdrop-filter` (the
+     glass panels) becomes the containing block for position:fixed, which
+     would trap the backdrop and let an `overflow:hidden` hero clip it. */
+  return createPortal(
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className={`modal ${wide ? 'modal--lg' : ''}`} role="dialog" aria-modal="true">
         {title && (
@@ -241,7 +245,8 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
         <div className="modal__body">{children}</div>
         {footer && <div className="modal__foot">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

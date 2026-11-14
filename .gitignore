@@ -3,10 +3,13 @@ node_modules/
 dist/
 .ui/
 
+# Downloads link straight to the official source — binaries never live here
+public/files/
+
 # Local-only working files
 data/
 *.log
 .DS_Store
 
-# Stray project zip (do not confuse with the mod files in public/files/)
+# Stray project zip
 /BPModsYT.zip

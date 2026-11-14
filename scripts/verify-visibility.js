@@ -11,7 +11,7 @@ const PAGES = [
   { name: 'home-phone', route: '/', w: 390, h: 844, mobile: true },
   { name: 'browse-phone', route: '/mods', w: 390, h: 844, mobile: true },
   { name: 'browse-desktop', route: '/mods', w: 1440, h: 900 },
-  { name: 'mod-phone', route: '/mod/infinite-garage-pack', w: 390, h: 844, mobile: true },
+  { name: 'mod-phone', route: '/mod/geyser', w: 390, h: 844, mobile: true },
   { name: 'support-phone', route: '/support', w: 390, h: 844, mobile: true },
 ];
 
@@ -19,11 +19,15 @@ const PAGES = [
 async function inspect(page) {
   return page.evaluate(async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    // scroll through the whole document like a thumb, then return to the top
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    for (let y = 0; y <= max; y += Math.round(window.innerHeight * 0.6)) {
-      window.scrollTo(0, y);
-      await sleep(260);
+    // scroll through the whole document like a thumb, then return to the top.
+    // the bottom is recomputed every step: home grows ~40% while sections and
+    // images stream in, so a max captured up-front stops thousands of px short.
+    for (let guard = 0; guard < 400; guard++) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      if (y >= max - 4) break;
+      window.scrollTo(0, Math.min(y + Math.round(window.innerHeight * 0.6), max));
+      await sleep(240);
     }
     window.scrollTo(0, 0);
     await sleep(400);

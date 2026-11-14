@@ -50,6 +50,12 @@ function checkUrl(value, label, mod, { allowRelative = true, allowEmpty = false 
   }
   if (/^https?:\/\//i.test(v)) return true;
   if (allowRelative && v.startsWith('/')) {
+    // Binaries are not stored in the repo (git-ignored, GitHub's 100 MB cap):
+    // a /files/ link would 404 on the live site because the build skips it.
+    if (v.startsWith('/files/')) {
+      fail(`${mod}: ${label} points to "${v}" but binaries are not stored in this repo. Paste the official direct link instead, e.g. https://cdn.modrinth.com/data/…/versions/…/file.jar.`);
+      return false;
+    }
     // A local path must exist in public/ or it will 404 on the live site.
     const onDisk = path.join(ROOT, 'public', v.replace(/^\/+/, '').split(/[?#]/)[0]);
     if (!fs.existsSync(onDisk)) {

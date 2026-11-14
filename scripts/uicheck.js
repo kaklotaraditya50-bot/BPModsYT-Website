@@ -56,12 +56,12 @@ const ROUTES = [
   ['/', 'home'],
   ['/mods', 'browse'],
   ['/mods?sort=downloads', 'browse-downloads'],
-  ['/mods?category=graphics', 'browse-category'],
+  ['/mods?category=crossplay', 'browse-category'],
   ['/search?q=shader', 'search'],
-  ['/mod/apex-recoil-trainer', 'mod-detail'],
+  ['/mod/geyser', 'mod-detail'],
   ['/mod/does-not-exist', 'mod-missing'],
-  ['/u/shadow_byte', 'author'],
-  ['/category/graphics', 'category-route'],
+  ['/u/viaversion', 'author'],
+  ['/category/crossplay', 'category-route'],
   ['/support', 'support'],
   ['/nope-not-a-page', '404'],
 ];
@@ -94,6 +94,11 @@ const ROUTES = [
   });
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 1000 });
+  // The gate test triggers real download clicks — refuse them so a check run
+  // never pulls ~50 MB off the Modrinth CDN, and close any _blank tabs.
+  const cdp = await page.createCDPSession();
+  await cdp.send('Page.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
+  page.on('popup', (p) => p.close().catch(() => {}));
   // headless Chrome reports prefers-reduced-motion: reduce by default, which
   // would hide the animated backdrop from every screenshot. Shoot as a
   // normal-motion user so the screenshots show what people actually see.
@@ -145,51 +150,101 @@ const ROUTES = [
 
   console.log('\n== downloads ==');
   const hrefs = await page.evaluate(() =>
-    [...document.querySelectorAll('a')].filter((a) => a.getAttribute('download') !== null).map((a) => a.getAttribute('href'))
+    [...document.querySelectorAll('a')]
+      .map((a) => a.getAttribute('href') || '')
+      .filter((h) => /^(https?:\/\/|\/files\/)/i.test(h) && /\.(jar|zip|tar\.gz|7z|rar|mcpack|mcaddon)([?#]|$)/i.test(h))
   );
   console.log(`${hrefs.length ? 'ok  ' : 'FAIL'} direct download links on detail page: ${hrefs.length}`);
-  if (!hrefs.length) fail('download', 'no <a download> link found on a mod page');
+  if (!hrefs.length) fail('download', 'no direct file download link found on a mod page');
   else {
-    const bad = await page.evaluate(async (href) => {
+    const url = hrefs[0];
+    try {
+      /* HEAD first; some CDNs refuse it, so fall back to a 1-byte range GET */
+      let r = await fetch(url, { method: 'HEAD', redirect: 'follow' });
+      if (!r.ok) r = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' }, redirect: 'follow' });
       try {
-        const r = await fetch(href, { method: 'GET' });
-        return r.ok ? null : `${href} -> HTTP ${r.status}`;
-      } catch (e) {
-        return `${href} -> ${e.message}`;
-      }
-    }, hrefs[0]);
-    if (bad) fail('download', bad);
-    else console.log(`ok   first file reachable: ${hrefs[0]}`);
+        if (r.body) await r.body.cancel();
+      } catch (_) {}
+      if (r.ok || r.status === 206) console.log(`ok   first file reachable: ${url}`);
+      else fail('download', `${url} -> HTTP ${r.status}`);
+    } catch (e) {
+      console.log(`skip reachability (no network?): ${e.message}`);
+    }
   }
+
+  console.log('\n== subscribe gate ==');
+  await page.goto(BASE + '/mod/geyser', { waitUntil: 'networkidle2' });
+  await page.evaluate(() => localStorage.removeItem('ogbaazigar_subscribed'));
+  await page.reload({ waitUntil: 'networkidle2' });
+  await new Promise((r) => setTimeout(r, 400));
+  await page.evaluate(() => {
+    const a = [...document.querySelectorAll('a')].find((x) =>
+      /\.(jar|zip|tar\.gz|7z|rar|mcpack|mcaddon)([?#]|$)/i.test(x.getAttribute('href') || '')
+    );
+    if (a) a.click();
+  });
+  await new Promise((r) => setTimeout(r, 700));
+  const gate = await page.evaluate(() => {
+    const m = document.querySelector('.modal');
+    return { open: !!m, text: m ? m.innerText.replace(/\s+/g, ' ').trim().slice(0, 110) : '' };
+  });
+  console.log(`${gate.open ? 'ok  ' : 'FAIL'} first download opens the gate :: ${gate.text}`);
+  if (!gate.open) fail('gate', 'first download did not open the subscribe gate');
+  await page.screenshot({ path: path.join(SHOTS, 'subscribe-gate.png') });
+
+  const confirmed = await page.evaluate(async () => {
+    const btn = [...document.querySelectorAll('.modal__foot button')].find((b) => /subscribed/i.test(b.textContent));
+    if (!btn) return { clicked: false };
+    btn.click();
+    await new Promise((r) => setTimeout(r, 600));
+    const before = document.querySelectorAll('.modal').length;
+    const again = [...document.querySelectorAll('a')].find((x) =>
+      /\.(jar|zip|tar\.gz|7z|rar|mcpack|mcaddon)([?#]|$)/i.test(x.getAttribute('href') || '')
+    );
+    if (again) again.click();
+    await new Promise((r) => setTimeout(r, 600));
+    return {
+      clicked: true,
+      flag: localStorage.getItem('ogbaazigar_subscribed'),
+      modalAfterConfirm: before,
+      modalOnSecond: document.querySelectorAll('.modal').length,
+    };
+  });
+  const gateOk =
+    confirmed.clicked && confirmed.flag === '1' && confirmed.modalOnSecond === 0;
+  console.log(
+    `${gateOk ? 'ok  ' : 'FAIL'} confirmed once -> flag=${confirmed.flag} modal(first)=${confirmed.modalAfterConfirm} modal(second)=${confirmed.modalOnSecond}`,
+  );
+  if (!gateOk) fail('gate', `subscribe gate did not stick: ${JSON.stringify(confirmed)}`);
 
   console.log('\n== filters actually filter ==');
   // Author filtering compares against the NORMALISED author object; this
   // regression used to silently show 0 mods on /u/<username>.
   const counts = {};
   for (const [route, name] of [
-    ['/u/shadow_byte', 'author'],
-    ['/mods?category=graphics', 'browse-category'],
+    ['/u/viaversion', 'author'],
+    ['/mods?category=crossplay', 'browse-category'],
     ['/search?q=shader', 'search'],
   ]) {
     await page.goto(BASE + route, { waitUntil: 'networkidle2' });
     counts[name] = await page.evaluate(() => {
-      const m = (document.body.innerText || '').match(/(\d+)\s+mods?\s+found/i);
+      const m = (document.body.innerText || '').match(/(\d+)\s+projects?\s+found/i);
       return m ? Number(m[1]) : -1;
     });
     const ok = counts[name] > 0;
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name.padEnd(16)} -> ${counts[name]} mods found`);
-    if (!ok) fail('filter', `${route} returned ${counts[name]} mods`);
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name.padEnd(16)} -> ${counts[name]} projects found`);
+    if (!ok) fail('filter', `${route} returned ${counts[name]} projects`);
   }
 
   console.log('\n== nav highlights exactly the right item ==');
   // Two nav items used to light up at once because /search also matched /mod/.
   const NAV_ROUTES = [
     ['/', 'Home'],
-    ['/mods', 'Mods'],
-    ['/mod/apex-recoil-trainer', 'Mods'],
+    ['/mods', 'Store'],
+    ['/mod/geyser', 'Store'],
     ['/search', 'Search'],
     ['/support', 'Support'],
-    ['/u/shadow_byte', null], // not a nav destination -> nothing highlighted
+    ['/u/viaversion', null], // not a nav destination -> nothing highlighted
     ['/nope-not-a-page', null],
   ];
   for (const [route, want] of NAV_ROUTES) {

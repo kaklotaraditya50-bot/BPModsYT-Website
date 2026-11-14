@@ -55,11 +55,11 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
   ].filter(Boolean);
 
   const titles = {
-    search: ['Search', 'Search mods'],
-    author: [authorInfo ? authorInfo.username : 'Author', authorInfo ? `${authorInfo.username}'s mods` : 'Mods by author'],
-    category: [categoryName || 'Category', categoryName || 'All mods'],
+    search: ['Search', 'Search the store'],
+    author: [authorInfo ? authorInfo.username : 'Creator', authorInfo ? `Projects by ${authorInfo.username}` : 'Projects by creator'],
+    category: [categoryName || 'Category', categoryName || 'All projects'],
   };
-  const [badge, title] = titles[mode] || ['Library', 'All mods'];
+  const [badge, title] = titles[mode] || ['Store', 'All projects'];
 
   return (
     <div className="page container">
@@ -78,12 +78,12 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
         >
           {authorInfo ? (
             <p>
-              {authorInfo.bio || `Mods published by ${authorInfo.username}.`} {authorInfo.role}
+              {authorInfo.bio || `Projects published by ${authorInfo.username}.`} {authorInfo.role}
             </p>
           ) : q ? (
             <p>Showing results for “{q}”</p>
           ) : (
-            <p>Filter by category, game and popularity — everything is downloadable in one click.</p>
+            <p>Filter by category, type and popularity — every file downloads in one click, straight from the official source.</p>
           )}
         </PageHead>
       </Reveal>
@@ -93,7 +93,7 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
           <Icon name="search" size={18} />
           <input
             className="input"
-            placeholder="Search by name, tag, game…"
+            placeholder="Search by name, tag, loader…"
             value={text}
             onChange={(e) => setText(e.target.value)}
             autoFocus={mode === 'search' && !q}
@@ -114,8 +114,8 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
             ))}
           </select>
         )}
-        <select className="select" value={game} onChange={(e) => setFilter({ game: e.target.value })} aria-label="Game">
-          <option value="">All games</option>
+        <select className="select" value={game} onChange={(e) => setFilter({ game: e.target.value })} aria-label="Type">
+          <option value="">All types</option>
           {games.map((g) => (
             <option key={g.slug} value={g.slug}>
               {g.icon} {g.name}
@@ -149,7 +149,7 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
           ))}
           {mode !== 'author' && (
             <Link className="chip" to="/mods">
-              See all mods
+              See all projects
             </Link>
           )}
         </div>
@@ -158,8 +158,8 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
       {result.items.length === 0 ? (
         <Empty
           icon="search"
-          title="No mods found"
-          text="Try a different keyword, or clear the filters to browse the whole library."
+          title="No projects found"
+          text="Try a different keyword, or clear the filters to browse the whole store."
           action={
             <Button variant="primary" onClick={reset}>
               Reset filters
@@ -170,7 +170,7 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
         <>
           <div className="result-line">
             <span>
-              <b style={{ color: 'var(--ink)' }}>{result.total}</b> mod{result.total === 1 ? '' : 's'} found
+              <b style={{ color: 'var(--ink)' }}>{result.total}</b> project{result.total === 1 ? '' : 's'} found
               {q && <> for “{q}”</>}
             </span>
             <span className="dim">

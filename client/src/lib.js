@@ -2,6 +2,7 @@
 
 export function formatCount(n) {
   const v = Number(n) || 0;
+  if (v >= 1000000000) return (v / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
   if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
   if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K';
   return String(v);

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480">
+  <defs>
+    <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc94d" stop-opacity=".4"/>
+      <stop offset=".6" stop-color="#ffc94d" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#07080f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".2" r=".75">
+      <stop offset="0" stop-color="#ffc94d" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffc94d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="480" fill="#07080f"/>
+  <rect width="1600" height="480" fill="url(#bg)"/>
+  <rect width="1600" height="480" fill="url(#glow)"/>
+  <rect width="1600" height="480" fill="url(#g)"/>
+  <path d="M0 400 L1600 320 L1600 480 L0 480 Z" fill="rgba(0,0,0,.5)"/>
+  
+  <rect x="1298" y="100" width="208" height="208" rx="49" fill="rgba(0,0,0,.55)" stroke="#ffc94d" stroke-opacity=".65" stroke-width="2"/>
+  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIABAMAAAAGVsnJAAAAAXNSR0IArs4c6QAAAB5QTFRFIiAs/////8YAdslFAKL/i1Q4HIouElfKazcxAFwdQtE9EQAAA/ZJREFUeNrt3dFt4kAUhlFa2Ba2BbdAC2mBFmiBFuh2R6uJxrqyLV8m4zjkfC8gePF/nkYWMhdJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkqRXm0IAAAAAAAAAgN83/FqbagAAAAAAAACAXzA8FCEAAAAAAAAAAO83PAsBAAAAAAAAAHi34XkIAAAAAAAAAMD7DH/WbrW9EAAAAAAAAACAnz88AmQhAAAAAAAAAADnG/63tDY89ih9lG6l+pqGAAAAAAAAAAAc39LozPAGUAsAWQgAAAAAAAAAwHHDYxFiaXR7X6sAEaHnYAQAAAAAAAAAGNOtFAfvOvjU5u8voTlAe5+HuJcAAAAAAAAAACMAWtkbH2vD1yCyN0ruNQAAAAAAAADAmJYOJonhqZYQlg5H9xoAAAAAAAAAYCzA0sUsjd8zfAqlIGoAAAAAAAAAgGMB4sXEw092+CsQAAAAAAAAAIAEwECEvuH9EEvjAQAAAAAAAADHQOwYHn5U+bUQ8+EAAAAAAAAAgHOUGJ2GiAEAAAAAAAAAUgDf9pyBWOaBTJsANQAAAAAAAADAdwO0ptXyD2TacxACAAAAAAAAAJwAIJQYHYbvBKgBAAAAAAAAAL639oCDPMRzpUcJAAAAAAAAAPBzALYgMsMBAAAAAAAAAOcCmGqLALU9EJujQ5eNAAAAAAAAAADHDY+tAaxgbAPUAAAAAAAAAADnArjV4o2MHoB4+MkC3EsAAAAAAAAAgLFNpbVDzK0UAfZAxNE5gBYAAAAAAAAA4LgHI3xe/ByjAezvKwDuJQAAAAAAAADAaIBWQ6i9CPAoAQAAAAAAAADODxAR4vgjAWIAAAAAAAAAgOOKN0EAAAAAAAAAAO8NEEe2i3odITMeAAAAAAAAAHAugKm2DZEHuHYEAAAAAAAAABjTVIsAr0IkxqcCAAAAAAAAAAz8Q+XQqxBLNz6utT8LbX0HAAAAAAAAABgIUPtKiDa8FUfGtr4DAAAAAAAAAIwD+Cj1Q2x3XWk+MgYAAAAAAAAAGAvwURsJMZXisHlr3wEAAAAAAAAARgO0AkA3xDRrx8jVzwEAAAAAAAAAAwCSf6o8dbTnhsjSaAAAAAAAAABAB0DnoaiB9EH0/EACAAAAAAAAANAARjcH2Dog9QDEgQAAAAAAAACAcwBEiFj2RsmzdO0IAAAAAAAAANAAjm4JYA/Ec9a9dO3oXgIAAAAAAAAAXE4P8Qw9SvfOAAAAAAAAAAC1k0FEjPnw/6+13vEAAAAAAAAAgPNDxOGfXToCAAAAAAAAAPwMiLXhAAAAAAAAAID3h4jDAQAAAAAAAACSJEmSJEmSJEmSJEmSJEmSJEmSJEnp/gHp5mU6KgtdywAAAABJRU5ErkJggg==" x="1304" y="106" width="196" height="196" clip-path="inset(0 round 43px)"/>
+  <g>
+    <rect x="96" y="72" width="66" height="34" rx="9" fill="rgba(0,0,0,.6)" stroke="#ffc94d" stroke-opacity=".85" stroke-width="1.5"/>
+    <text x="129" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.6" fill="#ffc94d">PACK</text>
+    <rect x="176" y="72" width="239.20000000000002" height="34" rx="9" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.26)"/>
+    <text x="193" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="650" fill="#dfe4ff">🖼️ Resource Packs</text>
+  </g>
+  <text x="96" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="850" fill="#fff" letter-spacing="-1.5">Faithful 32x</text>
+  <text x="1504" y="452" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" fill="rgba(255,255,255,.5)">OG BAAZIGAR</text>
+</svg>

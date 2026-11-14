@@ -1,0 +1,2201 @@
+[
+  {
+    "slug": "geyser",
+    "title": "Geyser",
+    "description": "A bridge/proxy allowing you to connect to Minecraft: Java Edition servers with Minecraft: Bedrock Edition.",
+    "body": "<img src=\"https://geysermc.org/img/geyser-1760-860.png\" alt=\"Geyser\" width=\"600\"/>\n\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\n[![Discord](https://img.shields.io/discord/613163671870242838.svg?color=%237289da&label=discord)](https://discord.gg/geysermc)\n[![Crowdin](https://badges.crowdin.net/e/51361b7f8a01644a238d0fe8f3bddc62/localized.svg)](https://translate.geysermc.org/)\n\nGeyser is a bridge between Minecraft: Bedrock Edition and Minecraft: Java Edition, closing the gap from those wanting to play true cross-platform.\n\nGeyser is an [Open Collaboration](https://opencollaboration.dev/) project.\n\n## What is Geyser?\nGeyser is a proxy, bridging the gap between Minecraft: Bedrock Edition and Minecraft: Java Edition servers.\nThe ultimate goal of this project is to allow Minecraft: Bedrock Edition users to join Minecraft: Java Edition servers as seamlessly as possible. However, due to the nature of Geyser translating packets over the network of two different games, *do not expect everything to work perfectly!*\n\nSpecial thanks to the DragonProxy project for being a trailblazer in protocol translation and for all the team members who have joined us here!\n\n",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "bungeecord",
+      "fabric",
+      "neoforge",
+      "paper",
+      "spigot",
+      "velocity"
+    ],
+    "game_versions": [
+      "1.16.5",
+      "1.17",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2"
+    ],
+    "downloads": 1534343,
+    "followers": 1441,
+    "icon_url": "https://cdn.modrinth.com/data/wKkoqHrH/6e8e781d5669ecef9e19a73b5c2eed060d6f73e7_96.webp",
+    "license": "MIT",
+    "team": "rttnZkSH",
+    "source_url": "https://github.com/GeyserMC/Geyser/",
+    "issues_url": "https://github.com/GeyserMC/Geyser/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Geyser-Spigot-2.12.1-b1302",
+      "version_number": "2.12.1-b1302",
+      "game_versions": [
+        "26.3",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.21.10",
+        "1.21.11",
+        "26.1",
+        "26.1.1",
+        "26.1.2"
+      ],
+      "loaders": [
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-11-12T13:15:00.813093Z"
+    },
+    "file": {
+      "filename": "Geyser-Spigot.jar",
+      "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/jD1ymn6s/Geyser-Spigot.jar",
+      "size": 52216329,
+      "primary": true
+    }
+  },
+  {
+    "slug": "floodgate",
+    "title": "Floodgate",
+    "description": "Hybrid mode mod to allow for connections from Geyser to join online mode servers.",
+    "body": "# Floodgate-Modded\nFabric and NeoForge ports of the hybrid mode plugin to allow for connections from Geyser to join online mode servers. \n\nHybrid mode mod to allow for connections from Geyser to join online mode servers.\nGeyser is an open collaboration project by CubeCraft Games.\n\nSee the Floodgate section in the GeyserMC Wiki for more info about what Floodgate is, how you setup Floodgate and known issues/caveats. \nAdditionally, it includes a more in-depth look into how Floodgate works and the Floodgate API.\n\nWiki: https://wiki.geysermc.org/floodgate/\nDownload: https://modrinth.com/mod/floodgate\n",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.19.4",
+      "1.20",
+      "1.20.2",
+      "1.20.4",
+      "1.20.5",
+      "1.20.6"
+    ],
+    "downloads": 556558,
+    "followers": 371,
+    "icon_url": "https://cdn.modrinth.com/data/bWrNNfkb/851eeb9b5daf37baaebe7e8f25e8437735897c9c_96.webp",
+    "license": "MIT",
+    "team": "zbCF3LSD",
+    "source_url": "https://github.com/GeyserMC/Floodgate-Modded",
+    "issues_url": "https://github.com/GeyserMC/Floodgate-Fabric/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Floodgate-Neoforge-2.2.7-b69",
+      "version_number": "2.2.7-b69",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-09-17T14:53:26.863373Z"
+    },
+    "file": {
+      "filename": "Floodgate-Neoforge-2.2.7-b69.jar",
+      "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/9mryDssz/Floodgate-Neoforge-2.2.7-b69.jar",
+      "size": 2602490,
+      "primary": true
+    }
+  },
+  {
+    "slug": "simple-voice-chat",
+    "title": "Simple Voice Chat",
+    "description": "A working voice chat in Minecraft!",
+    "body": "[Modrinth](https://modrinth.com/mod/simple-voice-chat)\n|\n[CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/simple-voice-chat)\n|\n[Discord](https://discord.gg/4dH2zwTmyX)\n|\n[Wiki](https://modrepo.de/minecraft/voicechat/wiki)\n|\n[FAQ](https://modrepo.de/minecraft/voicechat/faq)\n|\n[Credits](https://modrepo.de/minecraft/voicechat/credits)\n|\n[API](https://modrepo.de/minecraft/voicechat/api)\n\n# Simple Voice Chat\n\nA proximity voice chat for Minecraft with a variety of [addons](https://modrepo.de/minecraft/voicechat/addons) that offer additional features and functionalities.\n\n⚠️ **NOTE** This mod requires special setup on the server in order to work.\nPlease read the [wiki](https://modrepo.de/minecraft/voicechat/wiki/setup) for more information.\n\n<p align=\"center\">\n    <a href=\"https://discord.gg/4dH2zwTmyX\">\n        <img src=\"https://cdn.modrinth.com/data/cached_images/5ac8884b3c4916cbac2b514220b9bb678db039b7.png\" width=\"300\">\n    </a>\n    <br/>\n    <i>Please join the Discord if you have questions!</i>\n</p>\n\n## Downloads\n\n- [Fabric](https://modrinth.com/mod/simple-voice-chat/versions?l=fabric)\n- [NeoForge](https://modrinth.com/mod/simple-voice-chat/versions?l=neoforge)\n- [Forge](h",
+    "project_type": "mod",
+    "categories": [
+      "adventure",
+      "social",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "bungeecord",
+      "fabric",
+      "folia",
+      "forge",
+      "neoforge",
+      "paper",
+      "purpur",
+      "quilt",
+      "spigot",
+      "velocity",
+      "waterfall"
+    ],
+    "game_versions": [
+      "1.12",
+      "1.12.1",
+      "1.12.2",
+      "1.16",
+      "1.16.1",
+      "1.16.2"
+    ],
+    "downloads": 76705410,
+    "followers": 14805,
+    "icon_url": "https://cdn.modrinth.com/data/9eGKb6K1/icon.png",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "team": "O9wOHL2n",
+    "source_url": "https://github.com/henkelmax/simple-voice-chat",
+    "issues_url": "https://github.com/henkelmax/simple-voice-chat/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Simple Voice Chat 2.6.27+26.4-snapshot-8",
+      "version_number": "fabric-2.6.27+26.4-snapshot-8",
+      "game_versions": [
+        "26.4-snapshot-8"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "date_published": "2026-11-10T18:54:41.725284Z"
+    },
+    "file": {
+      "filename": "voicechat-fabric-2.6.27+26.4-snapshot-8.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/GQFkFHnx/voicechat-fabric-2.6.27%2B26.4-snapshot-8.jar",
+      "size": 5577691,
+      "primary": true
+    }
+  },
+  {
+    "slug": "viaversion",
+    "title": "ViaVersion",
+    "description": "Allow newer Java Edition clients to connect to older servers.",
+    "body": "# ViaVersion\nAllows you to connect to servers that are older than your Java Edition client version. See our [GitHub page](https://github.com/ViaVersion) for more information.\n\n**On Fabric, use either [ViaFabric](https://modrinth.com/mod/viafabric) or [ViaFabricPlus](https://modrinth.com/mod/viafabricplus). To override the included version**\n- in **ViaFabric**, put ViaVersion into the `mods` folder\n- in **ViaFabricPlus**, put ViaVersion into the `config/viafabricplus/jars` folder\n\n[Bungee](https://hangar.papermc.io/ViaVersion/ViaBungee) and [Sponge](https://modrinth.com/project/viasponge) also have their own platform implementations.\n\nRequires Java 17. See [here](https://docs.papermc.io/misc/java-install) how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from [our ci](https://ci.viaversion.com/job/ViaVersion-Java8/).\n\n## Get access to Via* with new MC version support early\n**Starting with 1.20.5, ViaVersion and ViaBackwards will only be released a day or so *after* a Minecraft update** unless the protocol changes of the update were trivial. **If you want early-access, usually days or even weeks before the final release, you can su",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "bungeecord",
+      "fabric",
+      "folia",
+      "paper",
+      "sponge",
+      "velocity"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 3495176,
+    "followers": 1312,
+    "icon_url": "https://cdn.modrinth.com/data/P1OZGk5p/ad14260a7308dc9e4c3385f3f6b5bdabfe17f295_96.webp",
+    "license": "GPL-3.0-or-later",
+    "team": "U7ClvpJK",
+    "source_url": "https://github.com/ViaVersion/ViaVersion",
+    "issues_url": "https://github.com/ViaVersion/ViaVersion/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "5.12.3-SNAPSHOT+1119",
+      "version_number": "5.12.3-SNAPSHOT+1119",
+      "game_versions": [
+        "1.8",
+        "1.8.1",
+        "1.8.2",
+        "1.8.3",
+        "1.8.4",
+        "1.8.5",
+        "1.8.6",
+        "1.8.7",
+        "1.8.8",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4",
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.21.10",
+        "1.21.11",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "folia",
+        "paper",
+        "velocity"
+      ],
+      "date_published": "2026-11-07T09:38:34.608529Z"
+    },
+    "file": {
+      "filename": "ViaVersion-5.12.3-SNAPSHOT.jar",
+      "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/OKm4Zi14/ViaVersion-5.12.3-SNAPSHOT.jar",
+      "size": 6519553,
+      "primary": true
+    }
+  },
+  {
+    "slug": "viabackwards",
+    "title": "ViaBackwards",
+    "description": "Allow older Java Edition clients to connect to newer servers.",
+    "body": "# ViaBackwards\n\n**On Fabric, use either [ViaFabric](https://modrinth.com/mod/viafabric) or [ViaFabricPlus](https://modrinth.com/mod/viafabricplus). To override the included version**\n- in **ViaFabric**, put ViaBackwards into the `mods` folder\n- in **ViaFabricPlus**, put ViaBackwards into the `ViaFabricPlus/jars` folder\n\n**Depending on the platform and version, this also requires [ViaVersion](https://modrinth.com/mod/viaversion).**\n\nRequires Java 17. See [here](https://docs.papermc.io/misc/java-install) how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from [our ci](https://ci.viaversion.com/view/ViaBackwards/job/ViaBackwards-Java8/).\n\n## Get access to Via* with new MC version support early\n**Starting with 1.20.5, ViaVersion and ViaBackwards will only be released a day or so *after* a Minecraft update** unless the protocol changes of the update were trivial. **If you want early-access, usually days or even weeks before the final release, you can subscribe to either**:\n- [GitHub Sponsors](https://github.com/sponsors/kennytv/sponsorships?sponsor=kennytv&tier_id=385613&preview=false) (*preferred option, also comes with source code ac",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "bungeecord",
+      "fabric",
+      "folia",
+      "paper",
+      "sponge",
+      "velocity"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 2337045,
+    "followers": 873,
+    "icon_url": "https://cdn.modrinth.com/data/NpvuJQoq/c9fd86f343657c62206d5b82fee1d2b24f0b278d_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "ZnAFwlvJ",
+    "source_url": "https://github.com/ViaVersion/ViaBackwards",
+    "issues_url": "https://github.com/ViaVersion/ViaBackwards/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "5.12.3-SNAPSHOT+669",
+      "version_number": "5.12.3-SNAPSHOT+669",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.21.10",
+        "1.21.11",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "folia",
+        "paper",
+        "velocity"
+      ],
+      "date_published": "2026-11-10T16:19:42.370627Z"
+    },
+    "file": {
+      "filename": "ViaBackwards-5.12.3-SNAPSHOT.jar",
+      "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/DuSWMuYg/ViaBackwards-5.12.3-SNAPSHOT.jar",
+      "size": 1441395,
+      "primary": true
+    }
+  },
+  {
+    "slug": "luckperms",
+    "title": "LuckPerms",
+    "description": "A permissions plugin/mod for Minecraft servers.",
+    "body": "[![LuckPerms](https://raw.githubusercontent.com/LuckPerms/branding/master/banner/banner.png)](https://luckperms.net/)\n# LuckPerms\n\nLuckPerms is a permissions plugin/mod for Minecraft servers. It allows server admins to control what features players can use by creating groups and assigning permissions.\n\nIt is:\n\n* **fast** - written with performance and scalability in mind.\n* **reliable** - trusted by thousands of server admins, and the largest of server networks.\n* **easy to use** - setup permissions using commands, directly in config files, or using the web editor.\n* **flexible** - supports a variety of data storage options, and works on lots of different server types.\n* **extensive** - a plethora of customization options and settings which can be changed to suit your server.\n* **free** - available for download and usage at no cost, and permissively licensed so it can remain free forever.\n\nFor more information, see the wiki article on [Why LuckPerms?](https://luckperms.net/wiki/Why-LuckPerms)\n\n### Useful Links\nThe latest downloads & other useful links can be found on the project homepage at [luckperms.net](https://luckperms.net/).\n\nThe plugin has extensive [documentation available ",
+    "project_type": "mod",
+    "categories": [
+      "management",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "bungeecord",
+      "fabric",
+      "folia",
+      "forge",
+      "neoforge",
+      "paper",
+      "spigot",
+      "velocity",
+      "waterfall"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 3066693,
+    "followers": 1762,
+    "icon_url": "https://cdn.modrinth.com/data/Vebnzrzj/90943902cc650e95b167265b8f2d7c893f82c8f4_96.webp",
+    "license": "MIT",
+    "team": "R4rvuFPx",
+    "source_url": "https://github.com/lucko/LuckPerms",
+    "issues_url": "https://github.com/lucko/LuckPerms/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "v5.5.87 (NeoForge 26.3)",
+      "version_number": "v5.5.87-neoforge",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-10-06T07:14:55.653185Z"
+    },
+    "file": {
+      "filename": "LuckPerms-NeoForge-5.5.87.jar",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/MuQ07Tao/LuckPerms-NeoForge-5.5.87.jar",
+      "size": 1475767,
+      "primary": true
+    }
+  },
+  {
+    "slug": "ajleaderboards",
+    "title": "ajLeaderboards",
+    "description": " Create leaderboards for almost anything! ",
+    "body": "# [ajLeaderboards](https://about.ajg0702.us/project/ajLeaderboards)\n\najLeaderboards is a plugin to allow you to create leaderboards for basically anything using PlaceholderAPI placeholders.\n\n![Features](https://ajg0702.us/img/plugins/header.php?r=1&text=Features)\n\n- Supports server versions 1.8.x-1.21.x & 26.1.x and will (almost certainly) work fine on new MC versions without requiring an update.\n- Can be used to make leaderboards from basically any plugin, it just needs to have a PAPI placeholder that returns a number.\n- Can show player prefixes/suffixes (from Vault) on the leaderboard\n- Display leaderboards anywhere that PlaceholderAPI is supported (holograms / display entities, NPCs, etc.)\n- Display leaderboards on signs (built-in and fully customizable)\n- Display leaderboards with NPCs (using PAPI, [see wiki](https://wiki.ajg0702.us/ajleaderboards/setup/setup#7-optional-display-the-leaderboard-using-npcs))\n- Players' heads above signs\n- Players' heads on Armor Stands\n- MySQL supported (to make sure leaderboards are synced, the target placeholder must also be synced)\n- [\"Extra\" placeholders](https://wiki.ajg0702.us/ajLeaderboards/setup/extras) (allows you to display any placehol",
+    "project_type": "mod",
+    "categories": [
+      "management",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "folia",
+      "paper",
+      "purpur",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 149406,
+    "followers": 216,
+    "icon_url": "https://cdn.modrinth.com/data/C9BKEl8Y/2c6bcfdd96632ed50cb9de0c3e2b00ae5c143bb1.png",
+    "license": "GPL-3.0-only",
+    "team": "fCDVQZr3",
+    "source_url": "https://github.com/ajgeiss0702/ajLeaderboards",
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "Pre-release v2.11.0-b339",
+      "version_number": "2.11.0-b339",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.8.8",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-10-15T20:16:51.763088Z"
+    },
+    "file": {
+      "filename": "ajLeaderboards-2.11.0-b339.jar",
+      "url": "https://cdn.modrinth.com/data/C9BKEl8Y/versions/eJUdoZDl/ajLeaderboards-2.11.0-b339.jar",
+      "size": 2419622,
+      "primary": true
+    }
+  },
+  {
+    "slug": "tab-was-taken",
+    "title": "TAB",
+    "description": "An all-in-one solution that works",
+    "body": "![](https://raw.githubusercontent.com/NEZNAMY/TAB/master/.github/description/images/Section_About.png)\nTAB is an all-in-one plugin for displaying information in various places, which aims to outperform all similar plugins in terms of features, compatibility and performance.\nThe compact configuration allows you to get the plugin to work the way you want regardless of how simple or complex you want it to be or how experienced you are.\nThe default configuration already contains useful values and examples to give you a better understanding and get you started quickly with instant results.\nThe extensive [wiki](https://github.com/NEZNAMY/TAB/wiki) answers any of your questions.\n\n![](https://raw.githubusercontent.com/NEZNAMY/TAB/master/.github/description/images/Badge_Release.svg)  \n![](https://raw.githubusercontent.com/NEZNAMY/TAB/master/.github/description/images/Badge_Java.svg)  \n[![](https://raw.githubusercontent.com/NEZNAMY/TAB/master/.github/description/images/Badge_SourceCode.svg)](https://github.com/NEZNAMY/TAB)  \n[![](https://img.shields.io/github/issues/neznamy/tab?label=Issues)](https://github.com/NEZNAMY/TAB/issues)  \n[![](https://raw.githubusercontent.com/NEZNAMY/TAB/master/.",
+    "project_type": "mod",
+    "categories": [
+      "decoration"
+    ],
+    "loaders": [
+      "bukkit",
+      "bungeecord",
+      "fabric",
+      "folia",
+      "forge",
+      "neoforge",
+      "paper",
+      "purpur",
+      "quilt",
+      "spigot",
+      "sponge",
+      "velocity",
+      "waterfall"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 1357610,
+    "followers": 1514,
+    "icon_url": "https://cdn.modrinth.com/data/gG7VFbG0/4a7fcab5db748296adac920926efff93b1da416d_96.webp",
+    "license": "Apache-2.0",
+    "team": "zYSN5KBj",
+    "source_url": "https://github.com/NEZNAMY/TAB",
+    "issues_url": "https://github.com/NEZNAMY/TAB/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "6.2.1",
+      "version_number": "6.2.1",
+      "game_versions": [
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "bungeecord",
+        "fabric",
+        "folia",
+        "forge",
+        "neoforge",
+        "paper",
+        "purpur",
+        "quilt",
+        "spigot",
+        "velocity",
+        "waterfall"
+      ],
+      "date_published": "2026-10-18T15:33:06.251034Z"
+    },
+    "file": {
+      "filename": "TAB v6.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/gG7VFbG0/versions/HlsRTW5F/TAB%20v6.2.1.jar",
+      "size": 8483627,
+      "primary": true
+    }
+  },
+  {
+    "slug": "essentialsx",
+    "title": "EssentialsX",
+    "description": "The essential plugin suite for Paper and Spigot servers.",
+    "body": "<!--\n![EssentialsX logo](https://forums.papermc.io/proxy.php?image=https%3A%2F%2Fpapermc.io%2Fforums%2Fuploads%2Fdefault%2Foriginal%2F1X%2F604952d3bbf7ffd2c5e7aba56befa5dd0ac9736e.png&hash=f4a633c93be19a1d11602c5c8a1aa9cd)\n\n# About EssentialsX​\n\n-->\n\n# EssentialsX\n\nEssentialsX is the essential plugin suite for Spigot and Paper servers, including over 130 commands and countless features for servers of any scale!\n\nEssentialsX is a modern continuation of the original Essentials suite for Bukkit, with support for the latest Minecraft versions.  \nEssentialsX also includes several performance enhancements and fixes on top of the original Essentials, as well as plenty of new useful features for servers.\nYou can view major differences and learn how to set EssentialsX up over at the [EssentialsX website](https://essentialsx.net/).\n\n## Requirements​\n\n- EssentialsX is designed to use modern permissions plugins - we strongly recommend **[LuckPerms](https://luckperms.net)**. You also need **[Vault](https://www.spigotmc.org/resources/vault.34315/)** for prefix/suffix support.\n- EssentialsX currently supports CraftBukkit, Spigot and [**Paper (recommended)**](https://papermc.io). Other server impl",
+    "project_type": "mod",
+    "categories": [
+      "economy",
+      "social",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "paper",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10.2",
+      "1.11.2",
+      "1.12.2",
+      "1.13.2",
+      "1.14.4",
+      "1.15.2"
+    ],
+    "downloads": 932391,
+    "followers": 833,
+    "icon_url": "https://cdn.modrinth.com/data/hXiIvTyT/e621675be1d0421b43b65ab8082507532d937009_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "XFKJyide",
+    "source_url": "https://github.com/EssentialsX/Essentials/",
+    "issues_url": "https://github.com/EssentialsX/Essentials/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "2.22.0 - The Tiny Copper Mayhem Update",
+      "version_number": "2.22.0",
+      "game_versions": [
+        "1.10.2",
+        "1.11.2",
+        "1.12.2",
+        "1.13.2",
+        "1.14.4",
+        "1.15.2",
+        "1.16.5",
+        "1.17.1",
+        "1.18.2",
+        "1.19.4",
+        "1.20.6",
+        "1.21.11",
+        "1.8.8",
+        "1.8.9",
+        "1.9.4",
+        "26.1.2"
+      ],
+      "loaders": [
+        "bukkit",
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-05-31T15:05:35.376401Z"
+    },
+    "file": {
+      "filename": "EssentialsX-2.22.0.jar",
+      "url": "https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar",
+      "size": 4861125,
+      "primary": true
+    }
+  },
+  {
+    "slug": "worldedit",
+    "title": "WorldEdit",
+    "description": "A Minecraft Map Editor... that runs in-game!\nWith selections, schematics, copy and paste, brushes, and scripting.\nUse it in creative, or use it temporarily in survival.",
+    "body": "<center>\n\n<img alt=\"WorldEdit Logo\" src=\"https://raw.githubusercontent.com/EngineHub/WorldEdit/master/worldedit-logo.svg\" width=\"500\">\n\n<br>\n<br>\n\n**A Minecraft Map Editor... that runs in-game!**\nWith selections, schematics, copy and paste, brushes, and scripting.\nUse it in creative, or use it temporarily in survival.\n\nJava Edition required.\nCompatible with NeoForge, Fabric, and Bukkit-based platforms (Spigot and Paper).\n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/dfhgsFNXVnU\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>\n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/72HlPD9CW10\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>\n\n</center>\n\n<br>\n<br>\n\n<center>\n\n<img src=\"https://enginehub.org/listing-assets/worldedit/install-header.png\" alt=\"Installation\" width=\"500\" />\n\n<br>\n\n</center>\n  \n  🛑 Make sure that you are using the Java version of Minecraft. **Worl",
+    "project_type": "mod",
+    "categories": [
+      "library",
+      "management",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "fabric",
+      "folia",
+      "forge",
+      "neoforge",
+      "paper",
+      "quilt",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 11894131,
+    "followers": 5009,
+    "icon_url": "https://cdn.modrinth.com/data/1u6JkXh5/30698991048ced77e60c4e8284007d3782f2e6a3_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "onM88Ia7",
+    "source_url": "https://github.com/EngineHub/WorldEdit/",
+    "issues_url": "https://github.com/EngineHub/WorldEdit/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "WorldEdit 7.4.6 (Bukkit for 1.21.4-26.3)",
+      "version_number": "7.4.6",
+      "game_versions": [
+        "1.21.10",
+        "1.21.11",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "folia",
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-10-15T04:02:42.340252Z"
+    },
+    "file": {
+      "filename": "worldedit-bukkit-7.4.6.jar",
+      "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar",
+      "size": 7870216,
+      "primary": true
+    }
+  },
+  {
+    "slug": "placeholderapi",
+    "title": "PlaceholderAPI",
+    "description": "A resource that allows information from your favourite plugins be shown practically anywhere!",
+    "body": "<center>\n  \n  [![https://helpch.at/discord](https://helpch.at/banner.png)](https://helpch.at/discord)\n  \n![Header](https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/HEADER.png)\n  \n[![https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/wiki.png](https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/wiki.png)](https://wiki.placeholderapi.com/) [![https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/Placeholders.png](https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/Placeholders.png)](https://github.com/placeholderapi/placeholderapi/wiki/placeholders) [![https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/eCloud.png](https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/eCloud.png)](https://ecloud.placeholderapi.com)<br>\nDevelopment builds: https://ci.extendedclip.com/job/PlaceholderAPI/</center>\n\n![Introduction](https://raw.githubusercontent.com/PlaceholderAPI/PlaceholderAPI/refs/heads/assets/dark_mode/ABOUT.p",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "folia",
+      "paper",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 458084,
+    "followers": 344,
+    "icon_url": "https://cdn.modrinth.com/data/lKEzGugV/4ae5b09229ece3e8d10c113ffe09361adafc7dc6_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "bfeFUYUc",
+    "source_url": "https://github.com/PlaceholderAPI/PlaceholderAPI",
+    "issues_url": "https://github.com/PlaceholderAPI/PlaceholderAPI/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "PlaceholderAPI 2.12.3",
+      "version_number": "2.12.3",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.8",
+        "1.8.1",
+        "1.8.2",
+        "1.8.3",
+        "1.8.4",
+        "1.8.5",
+        "1.8.6",
+        "1.8.7",
+        "1.8.8",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "folia",
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-07-03T13:16:08.811893Z"
+    },
+    "file": {
+      "filename": "PlaceholderAPI-2.12.3.jar",
+      "url": "https://cdn.modrinth.com/data/lKEzGugV/versions/pIvQcXW8/PlaceholderAPI-2.12.3.jar",
+      "size": 1160690,
+      "primary": true
+    }
+  },
+  {
+    "slug": "spark",
+    "title": "spark",
+    "description": "spark is a performance profiler for Minecraft clients, servers and proxies.",
+    "body": "![spark](https://spark.lucko.me/assets/banner.png)\n\n#### spark is a performance profiler for Minecraft clients, servers and proxies.\n\n#### Useful Links\n* [**Website**](https://spark.lucko.me/) - browse the project homepage\n* [**Documentation**](https://spark.lucko.me/docs) - read documentation and usage guides\n* [**Downloads**](https://spark.lucko.me/download) - latest plugin/mod downloads\n\n___\n\n[![](https://www.bisecthosting.com/partners/custom-banners/337246b0-c68e-400f-a40e-427b9a2fc516.png)](https://bisecthosting.com/spark)\n\nspark is proudly sponsored by [BisectHosting](https://bisecthosting.com/spark).​\n\nBisectHosting are Minecraft server hosting experts, ready to help you create and host your very own server! They are a trusted and well-established hosting provider in the community, and provide an outstanding level of service that we are happy to recommend. There is a special 25% off discount available for spark users - click the link above to create your server today.\n\n## What does spark do?\n\nspark is made up of three separate components:\n\n* **CPU Profiler**: Diagnose performance issues.\n* **Memory Inspection**: Diagnose memory issues.\n* **Server Health Reporting**: Keep tra",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.5",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2",
+      "1.19"
+    ],
+    "downloads": 24311676,
+    "followers": 2213,
+    "icon_url": "https://cdn.modrinth.com/data/l6YH9Als/61a777dd08a8447ac93e8b6372e6d27d48cd1e1a_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "xI8OXSR4",
+    "source_url": "https://github.com/lucko/spark",
+    "issues_url": "https://github.com/lucko/spark/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "1.10.187 (NeoForge 26.x)",
+      "version_number": "1.10.187-neoforge",
+      "game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-09-19T07:44:39.577210Z"
+    },
+    "file": {
+      "filename": "spark-1.10.187-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/HwHxykP9/spark-1.10.187-neoforge.jar",
+      "size": 3910570,
+      "primary": true
+    }
+  },
+  {
+    "slug": "chunky",
+    "title": "Chunky",
+    "description": "Pre-generates chunks, quickly and efficiently",
+    "body": "<h2>Chunky</h2>\n\nPre-generates chunks, quickly, efficiently, and safely\n\n<h3>Features</h3>\n\n- Start one or several chunk generation tasks at the same time (if you want to leverage your CPU more)\n- Pause chunk generation tasks, saving them for later\n- Shows detailed information such as chunks processed, percent to completion, ETA, chunk processing rate, etc\n- Custom world [shapes](https://github.com/pop4959/Chunky/wiki/Shapes), and optional world border support with [ChunkyBorder](https://modrinth.com/plugin/chunkyborder) installed\n\n<h3>Permissions</h3>\n\nIn order to use chunky you will need to either:\n- Be an operator on a dedicated server. To become an operator, someone with access to the server must run the command *op <username>* from the server console.\n- Be in a singleplayer world. In older versions of chunky you may also need to enable cheats for the world. This can be done during world creation, or by using the \"Open to LAN\" button.\n\n<h3>Commands</h3>\n\n<h4>Task Management</h4>\n\n**chunky start** *Starts a new chunk generation task from the current selection*\n</br>\n**chunky pause** *Pauses the current chunk generation tasks, and saves progress*\n</br>\n**chunky continue** *Contin",
+    "project_type": "mod",
+    "categories": [
+      "optimization",
+      "utility",
+      "worldgen"
+    ],
+    "loaders": [
+      "bukkit",
+      "fabric",
+      "folia",
+      "forge",
+      "neoforge",
+      "paper",
+      "spigot",
+      "sponge"
+    ],
+    "game_versions": [
+      "1.13.2",
+      "1.14",
+      "1.14.1",
+      "1.14.2",
+      "1.14.3",
+      "1.14.4"
+    ],
+    "downloads": 20265764,
+    "followers": 6614,
+    "icon_url": "https://cdn.modrinth.com/data/fALzjamp/e1954413665e57b7bae1feef44eda530270c7d47_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "CohgUIPJ",
+    "source_url": "https://github.com/pop4959/Chunky",
+    "issues_url": "https://github.com/pop4959/Chunky/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Chunky 1.5.66",
+      "version_number": "1.5.66",
+      "game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "date_published": "2026-11-04T03:02:04.095140Z"
+    },
+    "file": {
+      "filename": "Chunky-Fabric-1.5.66.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/86FKD9qx/Chunky-Fabric-1.5.66.jar",
+      "size": 442176,
+      "primary": true
+    }
+  },
+  {
+    "slug": "discordsrv",
+    "title": "DiscordSRV",
+    "description": "The most powerful, configurable, open-source Discord to Minecraft bridging plugin available.",
+    "body": "![DiscordSRV](https://lol.scarsz.me/AiKvTS/Logo-filled-stroke.png)  \n\n**The most powerful, configurable, open-source Discord bridge plugin out there.**  \n\n**Supports All Minecraft Versions from 1.7.9 to 26.3**  \n\n_**We only give support for the latest release/dev builds; please update before asking for help**_\n\n## Features\n- Bridge between Minecraft and Discord chats\n- Forward your Minecraft Console to a Discord text channel and execute commands from Discord\n- Broadcast alerts based on certain events ([`alerts.yml`](alerts))\n- Voice Proximity through the Discord Voice Chat ([`voice.yml`](voice))\n- Require linking accounts (or certain role/s) to play ([`linking.yml`](linking))\n- Link your Minecraft account to your discord account ([`config.yml`](config) & [`synchronization.yml`](synchronization))\n  - Minecraft group &lt;-> Discord role sync\n  - Minecraft (display) name -> Discord (nick) name sync\n  - Minecraft &lt;-> Discord ban sync\n  - Rewarding players (for being in the Discord server / boosting etc)\n  - Knowing who's who (with /discord linked, verification)\n  - Administrative purposes\n- Supports many languages\n- Chinese, Danish, Dutch, English, Estonian, French, German, Japanese",
+    "project_type": "mod",
+    "categories": [
+      "management",
+      "social",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "folia",
+      "paper",
+      "purpur",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 548055,
+    "followers": 921,
+    "icon_url": "https://cdn.modrinth.com/data/UmLGoGij/icon.png",
+    "license": "GPL-3.0-or-later",
+    "team": "ZgPb4r1S",
+    "source_url": "https://github.com/DiscordSRV/DiscordSRV",
+    "issues_url": "https://github.com/DiscordSRV/DiscordSRV/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "DiscordSRV 1.30.5",
+      "version_number": "1.30.5",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.7.10",
+        "1.8",
+        "1.8.1",
+        "1.8.2",
+        "1.8.3",
+        "1.8.4",
+        "1.8.5",
+        "1.8.6",
+        "1.8.7",
+        "1.8.8",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "folia",
+        "paper",
+        "purpur",
+        "spigot"
+      ],
+      "date_published": "2026-04-24T12:01:20.640408Z"
+    },
+    "file": {
+      "filename": "DiscordSRV-Build-1.30.5.jar",
+      "url": "https://cdn.modrinth.com/data/UmLGoGij/versions/ATlquwiT/DiscordSRV-Build-1.30.5.jar",
+      "size": 10653915,
+      "primary": true
+    }
+  },
+  {
+    "slug": "grim",
+    "title": "Grim",
+    "description": "Grim the Skeleton Dog. \n[Replaces Spotted Variant]",
+    "body": "This pack reimagines Grim the Skeleton Dog, from the DanTDM videos within modern Minecraft. This is part of a passion project of mine, of translating classic Minecraft characters into the latest versions. As of now, I have made Dr. Trayaurus and this.",
+    "project_type": "resourcepack",
+    "categories": [
+      "entities",
+      "themed",
+      "vanilla-like"
+    ],
+    "loaders": [
+      "minecraft"
+    ],
+    "game_versions": [
+      "1.18",
+      "1.18.1",
+      "1.18.2",
+      "1.19",
+      "1.19.1",
+      "1.19.2"
+    ],
+    "downloads": 1779,
+    "followers": 8,
+    "icon_url": "https://cdn.modrinth.com/data/7LnwLBLg/01beae62ab4d6c58579d27473c7293b8f3d6af82_96.webp",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "team": "oW0P3MfQ",
+    "source_url": null,
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "1.18+",
+      "version_number": "1",
+      "game_versions": [
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1"
+      ],
+      "loaders": [
+        "minecraft"
+      ],
+      "date_published": "2024-08-12T12:09:23.088825Z"
+    },
+    "file": {
+      "filename": "Grim.zip",
+      "url": "https://cdn.modrinth.com/data/7LnwLBLg/versions/hHinVkNc/Grim.zip",
+      "size": 3474,
+      "primary": true
+    }
+  },
+  {
+    "slug": "combatlogx",
+    "error": "project 404"
+  },
+  {
+    "slug": "bedwars",
+    "error": "project 404"
+  },
+  {
+    "slug": "skywars",
+    "title": "Skywars Package",
+    "description": "A Minecraft Skywars Modpack optimized for the 1.8.9",
+    "body": "# Skywars Package\n\nThe Skywars Package is crafted to elevate your Minecraft Skywars experience by combining cutting-edge performance optimizations with essential gameplay enhancements. Designed specifically for Skywars players, this modpack brings together a carefully curated selection of mods to ensure smoother, faster, and more immersive gameplay.\n\nWhether you're a seasoned competitor aiming for flawless victories or a casual player seeking an enhanced experience, The Skywars Package has everything you need to take your gameplay to the next level.\n\n---\n\n## Key Features\n\n### Performance Optimizations\n- **High Frame Rates**: Experience buttery-smooth gameplay with mods like BetterFps and Entity Culling, which optimize Minecraft's engine to reduce lag and stuttering.  \n- **Crash Prevention**: Mods such as CrashPatch safeguard your game from crashes, even in intense matches.  \n- **Lightweight Design**: Focused on minimizing resource usage to ensure compatibility with a wide range of systems, from high-end PCs to older hardware.  \n\n### Gameplay Enhancements\n- **Quality-of-Life Improvements**: Features like Controlling make keybinds more manageable, while Resourcify streamlines resourc",
+    "project_type": "modpack",
+    "categories": [
+      "combat",
+      "optimization"
+    ],
+    "loaders": [
+      "forge"
+    ],
+    "game_versions": [
+      "1.8.9"
+    ],
+    "downloads": 2193,
+    "followers": 0,
+    "icon_url": "https://cdn.modrinth.com/data/LBSJnim0/56001ae51fcee4a7b0741d7c6a1d668c01caf8b2_96.webp",
+    "license": "BSD-3-Clause",
+    "team": "yySnHWwE",
+    "source_url": null,
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "Skywars Package 1.0.2",
+      "version_number": "1.0.2",
+      "game_versions": [
+        "1.8.9"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "date_published": "2025-01-20T17:30:14.380310Z"
+    },
+    "file": {
+      "filename": "Skywars Package 1.8.9 1.0.2.mrpack",
+      "url": "https://cdn.modrinth.com/data/LBSJnim0/versions/hAEzzM2p/Skywars%20Package%201.8.9%201.0.2.mrpack",
+      "size": 82241,
+      "primary": true
+    }
+  },
+  {
+    "slug": "viarewind",
+    "title": "ViaRewind",
+    "description": "ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions.",
+    "body": "# ViaRewind\n**ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions.** <br>\nRuns on 1.9-latest servers or 1.8 clients and lower.\n\n**You can override the included version in [ViaFabric](https://modrinth.com/mod/viafabric) or [ViaProxy](https://github.com/ViaVersion/ViaProxy):**\n- in **ViaFabric**, put ViaRewind into the `mods` folder\n- in **ViaProxy**, put ViaRewind into the `jars` folder\n\nRequires Java 17. See [here](https://docs.papermc.io/misc/java-install) how to update your installed Java version. As a last resort, you can download Java 8 downgraded builds from [our ci](https://ci.viaversion.com/view/ViaRewind/job/ViaRewind-Java8/).\n\n**Requires [ViaVersion](https://hangar.papermc.io/ViaVersion/ViaVersion) and [ViaBackwards](https://hangar.papermc.io/ViaVersion/ViaBackwards) to be installed..**\n\nReleases/Dev Builds\n-\nYou can find releases in the following places:\n\n- **Hangar (for our plugins)**: https://hangar.papermc.io/ViaVersion/ViaRewind\n- **Modrinth (for our mods)**: https://modrinth.com/mod/viarewind\n- **GitHub**: https://github.com/ViaVersion/ViaRewind/releases\n\nDev builds for **all** of our projects are on our Jenkins server:\n\n- **Jenkins**: https://",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "bungeecord",
+      "fabric",
+      "folia",
+      "paper",
+      "sponge",
+      "velocity"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 714726,
+    "followers": 191,
+    "icon_url": "https://cdn.modrinth.com/data/TbHIxhx5/f59ffe031387b06a9b1efa736dbbb4db44284574_96.webp",
+    "license": "GPL-3.0-or-later",
+    "team": "QL77VpKr",
+    "source_url": "https://github.com/ViaVersion/ViaRewind",
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "4.2.0",
+      "version_number": "4.2.0",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.8.8",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "loaders": [
+        "fabric",
+        "folia",
+        "paper",
+        "velocity"
+      ],
+      "date_published": "2026-09-18T15:08:24.612555Z"
+    },
+    "file": {
+      "filename": "ViaRewind-4.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar",
+      "size": 408809,
+      "primary": true
+    }
+  },
+  {
+    "slug": "protocol-lib",
+    "error": "project 404"
+  },
+  {
+    "slug": "citizens",
+    "error": "project 404"
+  },
+  {
+    "slug": "worldguard",
+    "title": "WorldGuard",
+    "description": "WorldGuard lets you and players guard areas of land against griefers and undesirables as well as tweak and disable various gameplay features of Minecraft.",
+    "body": "<center>\n<img src=\"https://raw.githubusercontent.com/EngineHub/WorldGuard/master/worldguard-logo.svg\" alt=\"WorldGuard logo\" width=\"345\" height=\"93\" /><br><br>\n<br>\n<br>\n  \n**Protect your server!**\n<br>\nWorldGuard lets you and players guard areas of land against griefers and undesirables as well as tweak and disable various gameplay features of Minecraft.\n\n<br><br>\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/2BaA6ma8L-E\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>\n<br>\n\n<br>\n<br>\n\n<img src=\"https://i.imgur.com/boGmtYa.png\" alt=\"Installation\">\n\n<br>\n</center>\n\n🛑 Make sure that you are using the Java version of Minecraft.<br><br>\n\n1. Set up a Bukkit server such as <a href=\"https://spigotmc.org\">Spigot</a> or <a href=\"https://papermc.io/\">Paper</a> (<a href=\"https://madelinemiller.dev/blog/paper-vs-spigot/\">Paper is recommended over Spigot</a>).<br>\n2. Download WorldEdit <a href=\"https://modrinth.com/plugin/worldedit\">from the WorldEdit page</a>.<br>\n3. Download WorldGuard from this page  (see the Files tab above for al",
+    "project_type": "mod",
+    "categories": [
+      "library",
+      "management",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "folia",
+      "paper",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.11",
+      "1.12",
+      "1.13",
+      "1.14",
+      "1.15"
+    ],
+    "downloads": 1009361,
+    "followers": 723,
+    "icon_url": "https://cdn.modrinth.com/data/DKY9btbd/e1281ffadc4e194780bd31eb89ae6ea2537ec41b_96.webp",
+    "license": "LGPL-3.0-only",
+    "team": "x52pg5zS",
+    "source_url": "https://github.com/EngineHub/WorldGuard",
+    "issues_url": "https://github.com/EngineHub/WorldGuard/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "WorldGuard 7.0.21 (MC 26.3)",
+      "version_number": "7.0.21",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "folia",
+        "paper",
+        "spigot"
+      ],
+      "date_published": "2026-11-03T10:31:41.821232Z"
+    },
+    "file": {
+      "filename": "worldguard-bukkit-7.0.21.jar",
+      "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
+      "size": 1200393,
+      "primary": true
+    }
+  },
+  {
+    "slug": "coreprotect",
+    "title": "CoreProtect",
+    "description": "CoreProtect is a fast, efficient, data logging and anti-griefing tool. Rollback and restore any amount of damage. Designed with large servers in mind, CoreProtect will record and manage data without impacting your server performance.",
+    "body": "![CoreProtect](https://cdn.modrinth.com/data/Lu3KuzdV/images/362f3cab7834fad5cdaf0695b3cc2843ae988332.png)\n\n[![Artistic License 2.0](https://img.shields.io/github/license/PlayPro/CoreProtect?&logo=github)](https://github.com/PlayPro/CoreProtect/blob/master/LICENSE)\n[![GitHub Workflows](https://github.com/PlayPro/CoreProtect/actions/workflows/build.yml/badge.svg)](https://github.com/PlayPro/CoreProtect/actions)\n[![Netlify Status](https://img.shields.io/netlify/c1d26a0f-65c5-4e4b-95d7-e08af671ab67)](https://app.netlify.com/sites/coreprotect/deploys)\n[![CodeFactor](https://www.codefactor.io/repository/github/playpro/coreprotect/badge)](https://www.codefactor.io/repository/github/playpro/coreprotect)\n[![Join us on Discord](https://img.shields.io/discord/348680641560313868.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/b4DZ4jy)\n\n# CoreProtect Community Edition\n\nCoreProtect is a fast, efficient data logging and anti-griefing tool. Inspect, lookup, rollback, and restore any amount of damage without impacting your server performance.\n\nCoreProtect is the [#1 anti-griefing plugin](https://bstats.org/plugin/bukkit/CoreProtect), and has been active",
+    "project_type": "mod",
+    "categories": [
+      "management",
+      "storage",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "folia",
+      "paper",
+      "purpur",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.14.1",
+      "1.14.2",
+      "1.14.3",
+      "1.14.4",
+      "1.15",
+      "1.15.1"
+    ],
+    "downloads": 595532,
+    "followers": 1175,
+    "icon_url": "https://cdn.modrinth.com/data/Lu3KuzdV/b2c4b7b0033ab09cc166f2848003ef3a02c70a83.png",
+    "license": "Artistic-2.0",
+    "team": "3SnFNpKk",
+    "source_url": "https://github.com/PlayPro/CoreProtect",
+    "issues_url": "https://github.com/PlayPro/CoreProtect/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "CoreProtect Community Edition v24.1",
+      "version_number": "24.1",
+      "game_versions": [
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "loaders": [
+        "bukkit",
+        "folia",
+        "paper",
+        "purpur",
+        "spigot"
+      ],
+      "date_published": "2026-09-24T01:10:14.616365Z"
+    },
+    "file": {
+      "filename": "CoreProtect-CE-24.1.jar",
+      "url": "https://cdn.modrinth.com/data/Lu3KuzdV/versions/3sehX6Sg/CoreProtect-CE-24.1.jar",
+      "size": 1113283,
+      "primary": true
+    }
+  },
+  {
+    "slug": "nuancervc",
+    "error": "project 404"
+  },
+  {
+    "slug": "griefprevention",
+    "title": "GriefPrevention",
+    "description": "The self-service anti-griefing Bukkit plugin for Minecraft servers since 2011.",
+    "body": "<center>\n  \n[![Discord][discord-shield]][discord-url]\n[![Docs][docs-shield]][docs-url]\n[![GitHub][github-shield]][github-url]\n[![IRC][irc-shield]][irc-url]\n[![Patreon][patreon-shield]][patreon-url]\n[![Downloads][downloads-shield]][bukkit-url]\n![GriefPrevention Logo][gp-logo]\n# The self-service anti-griefing plugin for Minecraft servers since 2011\n\n</center>\n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/hKrA6NXn7Sc\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>\n\n## Platforms\n#### Any stable CraftBukkit derivative ([Spigot][spigot-url], [Paper][paper-url], [Pufferfish][pufferfish-url], [Purpur][purpur-url], etc.)\nGriefPrevention is targeted to support the latest available version of these platforms. Older versions can be found on our [BukkitDev][bukkit-url].\n\n** _Note: Older versions are no longer updated and may not receive any support_\n\n\n## Support\n#### [Docs][docs-url] - Configuration, Commmands, Permissions, API, and more!\n#### [Issue Tracker][issues-url] - Report any problems or bugs\n#### [GitHub Discussions][discuss",
+    "project_type": "mod",
+    "categories": [
+      "management",
+      "utility"
+    ],
+    "loaders": [
+      "bukkit",
+      "paper",
+      "purpur",
+      "spigot"
+    ],
+    "game_versions": [
+      "1.17",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2",
+      "1.19"
+    ],
+    "downloads": 236223,
+    "followers": 297,
+    "icon_url": "https://cdn.modrinth.com/data/O4o4mKaq/6aeade7ea5551c41dbe71e379ea893777356650d_96.webp",
+    "license": "GPL-3.0-only",
+    "team": "mNkX8VBQ",
+    "source_url": "https://github.com/GriefPrevention/GriefPrevention",
+    "issues_url": "https://github.com/GriefPrevention/GriefPrevention/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "GriefPrevention 16.18.8",
+      "version_number": "16.18.8",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "bukkit",
+        "paper",
+        "purpur",
+        "spigot"
+      ],
+      "date_published": "2026-11-01T02:31:35.781653Z"
+    },
+    "file": {
+      "filename": "GriefPrevention.jar",
+      "url": "https://cdn.modrinth.com/data/O4o4mKaq/versions/MtwPHMAS/GriefPrevention.jar",
+      "size": 384582,
+      "primary": true
+    }
+  },
+  {
+    "slug": "sodium",
+    "title": "Sodium",
+    "description": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter.",
+    "body": "**This mod is the result of thousands of hours of development, and is made possible thanks to players like you.** If you would like to show a token of your appreciation for my work, and help support the development of Sodium in the process, then consider [buying me a coffee](https://caffeinemc.net/donate).\n\n[![Buy me a coffee](https://cdn.modrinth.com/data/cached_images/b888841adf2a7d4d76c5274d634c205ee88e9e20.png)](https://caffeinemc.net/donate)\n[![Join us on Discord](https://cdn.modrinth.com/data/cached_images/de7f2f606702569cd98fc1f6a0b29dbf817dd870.png)](https://caffeinemc.net/discord)\n\n---\n\n<center>\n <img src=\"https://cdn.modrinth.com/data/AANobbMI/images/5ca2e8f6c72f3d543dd3dc95b706964c5678d80e.png\" alt=\"Sodium 0.4 Comparison\"></img>\n <p>\n   <!-- This paragraph is load bearing, and ensures a margin is added before the following Markdown -->\n </p>\n</center>\n\nSodium is a powerful optimization mod for the Minecraft client, which greatly improves frame rates and micro-stutter, while fixing many graphical issues in Minecraft.\n\nUnlike other rendering-focused mods, it boasts wide compatibility with the wider modding ecosystem. And it does so without compromising on how the game look",
+    "project_type": "mod",
+    "categories": [
+      "optimization"
+    ],
+    "loaders": [
+      "fabric",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.3",
+      "1.16.4",
+      "1.16.5",
+      "1.17",
+      "1.17.1",
+      "1.18"
+    ],
+    "downloads": 252270254,
+    "followers": 42788,
+    "icon_url": "https://cdn.modrinth.com/data/AANobbMI/295862f4724dc3f78df3447ad6072b2dcd3ef0c9_96.webp",
+    "license": "LicenseRef-Polyform-Shield-1.0.0",
+    "team": "4reLOAKe",
+    "source_url": "https://github.com/CaffeineMC/sodium",
+    "issues_url": "https://github.com/CaffeineMC/sodium/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Sodium 0.9.3-beta.5 for NeoForge 26.3",
+      "version_number": "mc26.3-0.9.3-beta.5-neoforge",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-11-12T01:12:30.162066Z"
+    },
+    "file": {
+      "filename": "sodium-neoforge-0.9.3-beta.5+mc26.3.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/CT6qQx01/sodium-neoforge-0.9.3-beta.5%2Bmc26.3.jar",
+      "size": 1211839,
+      "primary": true
+    }
+  },
+  {
+    "slug": "lithium",
+    "title": "Lithium",
+    "description": "No-compromises game logic optimization mod, useful for both single-player games and multi-player servers.",
+    "body": "Lithium is a modern, general-purpose optimization mod for Minecraft which works to improve a number of systems (game physics, mob AI, block ticking, etc) with the goal of **not changing any vanilla mechanics**. \n\n<br>\n\nThe mod works **on both the client and server**, and can be installed on servers **without requiring clients to also have the mod** (and vice versa.)\n\n<br>\n\nFor multiplayer servers, administrators can expect a sizeable improvement to tick times, allowing their hardware to support more loaded entities, chunks, and players. Even in single-player, Lithium helps to improve performance by optimizing the internal game server, which is used for \"ticking\" the world. This can free up your computer's processor to focus on other tasks, resulting in **improved frame rates and increased responsiveness**. \n\n\n<br>\n\n\nThe strict goal of maintaining exact behavior with vanilla makes Lithium suitable for almost any Minecraft server running Fabric, even for highly complex gameplay scenarios and creations. In fact, our continued insistence towards not changing vanilla gameplay has even led to the mod being officially allowed in [Minecraft speedrunning](https://www.speedrun.com/mc).\n\n<br>",
+    "project_type": "mod",
+    "categories": [
+      "optimization"
+    ],
+    "loaders": [
+      "fabric",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.2",
+      "1.16.3",
+      "1.16.4",
+      "1.16.5",
+      "1.17",
+      "1.17.1"
+    ],
+    "downloads": 143445228,
+    "followers": 24327,
+    "icon_url": "https://cdn.modrinth.com/data/gvQqBUqZ/bcc8686c13af0143adf4285d741256af824f70b7_96.webp",
+    "license": "LGPL-3.0-only",
+    "team": "peSx5UYg",
+    "source_url": "https://github.com/caffeinemc/lithium-fabric",
+    "issues_url": "https://github.com/caffeinemc/lithium-fabric/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Lithium 0.26.3 for Neoforge",
+      "version_number": "mc26.3-0.26.3-neoforge",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-10-28T22:31:14.530840Z"
+    },
+    "file": {
+      "filename": "lithium-neoforge-0.26.3+mc26.3.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/2BP6jqRA/lithium-neoforge-0.26.3%2Bmc26.3.jar",
+      "size": 908506,
+      "primary": true
+    }
+  },
+  {
+    "slug": "iris",
+    "title": "Iris Shaders",
+    "description": "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs",
+    "body": "![Iris: An open-source shaders mod compatible with OptiFine shaderpacks](https://cdn.modrinth.com/data/cached_images/e63175a54ed1c0484e07f9e71bd426244220b51b.png)\n\n## Links\n\n* **Visit [our website](https://irisshaders.dev) for downloads and pretty screenshots!**\n* **Visit [the shaders section](https://modrinth.com/shaders) to find shader packs!**\n* Visit [our Discord server](https://discord.gg/jQJnav2jPu) to chat about the mod and get support! It's also a great place to get development updates right as they're happening.\n* Visit [the developer documentation](https://github.com/IrisShaders/Iris/tree/1.21/docs/development) for information on developing, building, and contributing to Iris!\n\n## Installation\n\nYou can find a guide to installation [here](https://github.com/IrisShaders/Iris/blob/multiloader-new/docs/guide.md).\n\n## FAQ\n\n- Find answers to frequently asked questions on our [FAQ page](https://github.com/IrisShaders/Iris/blob/multiloader-new/docs/faq.md).\n- Iris supports almost all shaderpacks, but a list of unsupported shaderpacks is available [here](https://github.com/IrisShaders/Iris/blob/1.21/docs/unsupportedshaders.md).\n- A list of unfixable limitations in Iris is availabl",
+    "project_type": "mod",
+    "categories": [
+      "decoration",
+      "optimization"
+    ],
+    "loaders": [
+      "fabric",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.5",
+      "1.17",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2"
+    ],
+    "downloads": 194823108,
+    "followers": 30722,
+    "icon_url": "https://cdn.modrinth.com/data/YL57xq9U/18d0e7f076d3d6ed5bedd472b853909aac5da202_96.webp",
+    "license": "LGPL-3.0-only",
+    "team": "1HMZl6Mn",
+    "source_url": "https://github.com/IrisShaders/Iris",
+    "issues_url": "https://github.com/IrisShaders/Iris/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Iris 1.11.7 for NeoForge 26.3",
+      "version_number": "1.11.7+26.3-neoforge",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-09-30T02:58:24.095409Z"
+    },
+    "file": {
+      "filename": "iris-neoforge-1.11.7+mc26.3.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/Ag5S66CF/iris-neoforge-1.11.7%2Bmc26.3.jar",
+      "size": 2804761,
+      "primary": true
+    }
+  },
+  {
+    "slug": "fabric-api",
+    "title": "Fabric API",
+    "description": "Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain.",
+    "body": "# Fabric API\n\nEssential hooks for modding with Fabric.\n\nFabric API is the library for essential hooks and interoperability mechanisms for Fabric mods. Examples include:\n\n- Exposing functionality that is useful but difficult to access for many mods such as particles, biomes and dimensions\n- Adding events, hooks and APIs to improve interoperability between mods.\n- Essential features such as registry synchronization and adding information to crash reports.\n- An advanced rendering API designed for compatibility with optimization mods and graphics overhaul mods.\n\nAlso check out [Fabric Loader](https://github.com/FabricMC/fabric-loader), the (mostly) version-independent mod loader that powers Fabric. Fabric API is a mod like any other Fabric mod which requires Fabric Loader to be installed.\n\nFor support and discussion for both developers and users, visit [the Fabric Discord server](https://discord.gg/v6v4pMv).\n\n## Using Fabric API to play with mods\n\nMake sure you have installed fabric loader first. More information about installing Fabric Loader can be found [here](https://fabricmc.net/use/).\n\nThe downloaded jar file should be placed in your `mods` folder.",
+    "project_type": "mod",
+    "categories": [
+      "library"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "game_versions": [
+      "1.14",
+      "1.14-pre1",
+      "1.14-pre3",
+      "1.14.1",
+      "1.14.1-pre2",
+      "1.14.2"
+    ],
+    "downloads": 287251548,
+    "followers": 37809,
+    "icon_url": "https://cdn.modrinth.com/data/P7dR8mSH/icon.png",
+    "license": "Apache-2.0",
+    "team": "BZoBsPo6",
+    "source_url": "https://github.com/FabricMC/fabric-api",
+    "issues_url": "https://github.com/FabricMC/fabric-api/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "[26.4-snapshot-8] Fabric API 0.166.2+26.4",
+      "version_number": "0.166.2+26.4",
+      "game_versions": [
+        "26.4-snapshot-8"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "date_published": "2026-11-11T13:44:09.177173Z"
+    },
+    "file": {
+      "filename": "fabric-api-0.166.2+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/wW9iRH4q/fabric-api-0.166.2%2B26.4.jar",
+      "size": 1584250,
+      "primary": true
+    }
+  },
+  {
+    "slug": "appleskin",
+    "title": "AppleSkin",
+    "description": "Food/hunger-related HUD improvements",
+    "body": "Adds various food-related HUD improvements. This is a mostly client-side mod, but it needs to be on the server in order to display accurate saturation/exhaustion values on the client.\n\n---\n\n*Note: AppleSkin provides information about some mechanics that are invisible by default (it does not add or change any mechanics). To read about Minecraft's exhaustion and saturation mechanics, see the [Minecraft wiki article on Hunger](https://minecraft.wiki/w/Hunger#Mechanics)*\n\n---\n\n### Features\n\n* Adds food value information to tooltips:\n\n![](https://github.com/user-attachments/assets/8a2dcbad-57dd-4184-ac4b-a6df311ec3be)\n\n* Adds a visualization of saturation and exhaustion to the HUD:\n\n![](https://github.com/user-attachments/assets/1afaec0a-9e9d-4320-8ed3-ada98eacf186)\n\n* Adds a visualization of potential hunger/saturation restored while holding food:\n\n![](https://github.com/user-attachments/assets/361e3104-1079-4334-a173-316af652d48d)\n\n* Adds a visualization of potential health restored while holding food:\n\n![](https://github.com/user-attachments/assets/fa6ad0dd-bbd2-42a5-aa3b-565f9405993d)\n\n* Adds hunger/saturation/exhaustion info to the debug overlay (F3)\n* Syncs the value of saturation",
+    "project_type": "mod",
+    "categories": [
+      "food",
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.10.2",
+      "1.11.2",
+      "1.12.2",
+      "1.13.2",
+      "1.14.4",
+      "1.15.2"
+    ],
+    "downloads": 99042277,
+    "followers": 18753,
+    "icon_url": "https://cdn.modrinth.com/data/EsAfCjCV/icon.png",
+    "license": "Unlicense",
+    "team": "2RI7njA8",
+    "source_url": "https://github.com/squeek502/AppleSkin",
+    "issues_url": "https://github.com/squeek502/AppleSkin/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "appleskin-fabric-mc26.3-3.0.10",
+      "version_number": "3.0.10+mc26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "date_published": "2026-09-17T23:59:34.368560Z"
+    },
+    "file": {
+      "filename": "appleskin-fabric-mc26.3-3.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
+      "size": 180194,
+      "primary": true
+    }
+  },
+  {
+    "slug": "jade",
+    "title": "Jade 🔍",
+    "description": "Shows information about what you are looking at. (Hwyla/Waila fork for Minecraft 1.16+)",
+    "body": "# Jade 🔍\n\n<center><img src=\"https://cdn.modrinth.com/data/nvQzSEkH/images/7d10e9c837c33d81b39950fb2f7bacc85df92ee3.gif\"/></center>\n\nJade is the information HUD mod - Hwyla/Waila for modern Minecraft versions. Designed for better user experience and API.\n\nJade can be installed only on the client side. But many features require Jade on the server side. (item storage, brewing stand fuel amount, bees in beehive...)\n\n**For mod integration, try Jade Addons: [NeoForge](https://modrinth.com/mod/jade-addons-forge)  [Fabric](https://modrinth.com/mod/jade-addons-fabric)**\n\n### Keys (default):\n\n - Keypad 0: Open configuration screen\n - Keypad 1: Toggle overlay\n - Keypad 2: Toggle liquid display\n - Keypad 3: Show recipes (Requires JEI)\n - Keypad 4: Show uses (Requires JEI)\n - Keypad 5: Narrate target\n\n### Notable changes compared to Hwyla:\n\n - API re-design\n - More vanilla addons\n - Higher configurability\n - Better accessibility\n\n[![Interested in supporting me and the development of mods? BisectHosting is the perfect solution. New customers can use the promotion code \"snownee\" to get a 25% discount on their first month of a gaming server. With 24/7 support and fast response times, you can expe",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.4",
+      "1.16.5",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2"
+    ],
+    "downloads": 74057702,
+    "followers": 9441,
+    "icon_url": "https://cdn.modrinth.com/data/nvQzSEkH/b04217bc2b7dc524c4d12f81ff42cc1cefb9b0fc_96.webp",
+    "license": "CC-BY-NC-SA-4.0",
+    "team": "UadxHcYS",
+    "source_url": "https://github.com/Snownee/Jade",
+    "issues_url": "https://github.com/Snownee/Jade/issues?q=is%3Aissue",
+    "featured_gallery": [],
+    "version": {
+      "name": "[NeoForge 26.1.X] 26.1.12",
+      "version_number": "26.1.12+neoforge",
+      "game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "date_published": "2026-10-13T12:29:42.519766Z"
+    },
+    "file": {
+      "filename": "Jade-mc26.1-NeoForge-26.1.12.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/Pr1h4azo/Jade-mc26.1-NeoForge-26.1.12.jar",
+      "size": 1028720,
+      "primary": true
+    }
+  },
+  {
+    "slug": "modmenu",
+    "title": "Mod Menu",
+    "description": "Adds a mod menu to view the list of mods you have installed.",
+    "body": "# Mod Menu\n![Screenshot of the Mods screen, showing a list of a few mods on the left side below a search bar and filters button, where Mod Menu is selected. On the right side of the screen, it shows more details about the mod, such as authors, a description, links, credits, and a button to configure the mod.](https://cdn.modrinth.com/data/mOgUt4GM/images/155dd2b006883b168b1279ec0ff21e753946518b.png)\n\nMod Menu lets you view the mods you have installed and, if supported by the mod, enables quick and easy access to the mod's config screens.\n\nMod Menu also supports some more advanced features, such as translatable mod names and descriptions, support for [QuickText formatting](https://placeholders.pb4.eu/user/quicktext/) in mod descriptions thanks to [Patbox](https://ko-fi.com/patbox)'s [Text Placeholder API](https://modrinth.com/mod/placeholder-api), filters library mods out from regular mods, a mod update checker for mods hosted on Modrinth or that provide their own update sources, and deep configuration for all the features we provide.\n\n### Supported Platforms\nMod Menu is currently available for Fabric or Quilt on Minecraft: Java Edition 1.14 or newer.\n\n## Developers\nMod Menu include",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.14.4",
+      "1.15.2",
+      "1.16.1",
+      "1.16.4",
+      "1.16.5",
+      "1.17"
+    ],
+    "downloads": 161070083,
+    "followers": 28201,
+    "icon_url": "https://cdn.modrinth.com/data/mOgUt4GM/5a20ed1450a0e1e79a1fe04e61bb4e5878bf1d20.png",
+    "license": "MIT",
+    "team": "VMz4FpgB",
+    "source_url": "https://github.com/TerraformersMC/ModMenu",
+    "issues_url": "https://github.com/TerraformersMC/ModMenu/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "v21.0.1 for 26.3",
+      "version_number": "21.0.1",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "fabric",
+        "quilt"
+      ],
+      "date_published": "2026-11-12T11:08:13.487894Z"
+    },
+    "file": {
+      "filename": "modmenu-21.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/xckkBHD5/modmenu-21.0.1.jar",
+      "size": 862761,
+      "primary": true
+    }
+  },
+  {
+    "slug": "indium",
+    "title": "Indium",
+    "description": "Sodium addon providing support for the Fabric Rendering API, based on Indigo",
+    "body": "# Since Sodium 0.6.0, Indium is no longer required!\nSodium now has support for the Fabric Rendering API built in, so you no longer need Indium.\n\nIndium also isn't compatible with Sodium 0.6.0+, so don't use it :)\n\n<details>\n<summary>Original description</summary>\n\nIndium is an addon for the rendering optimisation mod [Sodium](https://modrinth.com/mod/sodium), providing support for the Fabric Rendering API. The Fabric Rendering API is required for many mods that use advanced rendering effects, and is currently not supported by Sodium directly. Indium is based upon the reference implementation Indigo, which is part of Fabric API with source available [here](https://github.com/FabricMC/fabric/tree/1.17/fabric-renderer-indigo). (licensed Apache 2.0)\n\n# Frequently Asked Questions\n## Which mods require Indium?\nAny mod that uses the Fabric Rendering API will require Indium when used with Sodium. These include: Campanion, Bits and Chisels, LambdaBetterGrass,\nContinuity, Packages, and many more. Some of these mods may function without an implementation of the Fabric Rendering API, but have broken textures and models.\n\n## Does Indium affect performance?\nIndium's impact on performance should ",
+    "project_type": "mod",
+    "categories": [
+      "utility"
+    ],
+    "loaders": [
+      "fabric",
+      "quilt"
+    ],
+    "game_versions": [
+      "1.16.5",
+      "1.17.1",
+      "1.18",
+      "1.18.1",
+      "1.18.2",
+      "1.19"
+    ],
+    "downloads": 45913514,
+    "followers": 8864,
+    "icon_url": "https://cdn.modrinth.com/data/Orvt0mRa/13f4ab01fac350702ba20871c9f964064073a5e2_96.webp",
+    "license": "Apache-2.0",
+    "team": "X5s94xjx",
+    "source_url": "https://github.com/comp500/Indium",
+    "issues_url": "https://github.com/comp500/Indium/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "Indium 1.0.36 for Minecraft 1.20.x / Sodium 0.5.11",
+      "version_number": "1.0.36+mc1.20.1",
+      "game_versions": [
+        "1.20.1",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "fabric",
+        "quilt"
+      ],
+      "date_published": "2025-02-25T22:48:55.052967Z"
+    },
+    "file": {
+      "filename": "indium-1.0.36+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/Orvt0mRa/versions/nQHYSjxO/indium-1.0.36%2Bmc1.20.1.jar",
+      "size": 105382,
+      "primary": true
+    }
+  },
+  {
+    "slug": "faithful-32x",
+    "title": "Faithful 32x",
+    "description": "The original Minecraft texture feel, with double the resolution and double the fun!",
+    "body": "<center>\n\t<img style=\"width: 1142px;\" src=\"https://raw.githubusercontent.com/faithful-Resource-Pack/Branding/main/wordmarks/outlined/cracked/f32_wordmark.png\">\n\t<h1>The go-to 32x resource pack for Minecraft.</h1>\n\t<a href=\"https://www.curseforge.com/minecraft-bedrock/addons/faithful-32x-bedrock\" rel=\"nofollow\">\n\t\t<img\n\t\t\tstyle=\"width: 1142px;\"\n\t\t\tsrc=\"https://raw.githubusercontent.com/Faithful-Resource-Pack/Branding/main/social_media/buttons/bedrock_button.png\"\n\t\t\talt=\"Get the Bedrock pack here\"\n\t\t>\n\t</a>\n</center>\n<hr>\n<p>\n    The one and only, Faithful 32x boasts a modern, detailed art style that focuses on reimagining textures instead of simply redrawing them, \n    taking full advantage of the higher resolution. Its notable features include a limited palette and a strive for consistency.\n\t<br><br>\n    The pack has evolved tremendously over the years. Ever since it was originally started by Vattic all the way back in 2010,\n     it has become a cultural icon and has been enjoyed by millions of Minecraft players. Ready to become one of them?\n\n</p>\n<center>\n\t<a href=\"https://discord.gg/sN9YRQbBv7\" rel=\"nofollow\">\n\t\t<img style=\"width: 1142px;\" src=\"https://raw.githubusercontent.com/F",
+    "project_type": "resourcepack",
+    "categories": [
+      "32x",
+      "vanilla-like"
+    ],
+    "loaders": [
+      "minecraft"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 5321997,
+    "followers": 1506,
+    "icon_url": "https://cdn.modrinth.com/data/w0TnApzs/e8403d1fb2f55321ae74402c1e8c90a3a5670856.png",
+    "license": "LicenseRef-Faithful-License",
+    "team": "NDcvsNb0",
+    "source_url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x",
+    "issues_url": "https://github.com/Faithful-Resource-Pack/Faithful-Java-32x/issues",
+    "featured_gallery": [],
+    "version": {
+      "name": "[26.3] Faithful 32x – September 2026 Release",
+      "version_number": "26.3-september-2026",
+      "game_versions": [
+        "26.3"
+      ],
+      "loaders": [
+        "minecraft"
+      ],
+      "date_published": "2026-09-15T17:41:09.127491Z"
+    },
+    "file": {
+      "filename": "Faithful 32x - 26.3.zip",
+      "url": "https://cdn.modrinth.com/data/w0TnApzs/versions/lDYpMiqk/Faithful%2032x%20-%2026.3.zip",
+      "size": 13116019,
+      "primary": true
+    }
+  },
+  {
+    "slug": "pvp-texture-pack",
+    "title": "ArshuSmpOverlay(Spear&Mace)",
+    "description": "Best Smp & Pvps Overlay Pack.",
+    "body": "![ArshuSpearmaceoverlay](https://cdn.modrinth.com/data/cached_images/f9564c542967584bd287eaf19e0068b25418aaa9.png)\n\n****ArshuSmpOverlay is a PvP-themed Minecraft resource pack, specifically created to ensure that users have the experience of clean visuals along with improved combat and gameplay. The pack comes with better weapons and textures, making it suitable for users looking for a competitive playstyle.****\n\n## ✨ Features\n\n- ⚔️ **Enhanced Spear & Mace Models**\n- 💎 **Smooth 3D End Crystal**\n- 🖥️ **Transparent GUI**\n- 🌿 **Fast Greener Grass**\n- 🔥 **Low Fire**\n- 🛡️ **Side Shield with small blocking**\n- 💥 **No Explosion Particles**\n- 🧱 **No Block Breaking Particles**\n- 🍗 **No Food Particles**\n- 🕸️ **Cyan Outlined Cobwebs**\n- 🎯 **Ore Outlines**\n- ❄️ **Visible Powder Snow**\n- 🎃 **No Pumpkin Blur**\n- 🎣 **No Fishing Rod Bobbing**\n- 🌊 **Smooth Water**\n- 🏹 **Custom Bow & Crossbow Indicators**\n- ✨ **Classic Enchantment Glint**\n- 🧪 **Custom XP Bottle**\n- 🧵 **Tripwire Indicator**\n- ⚡ **Lightweight & PvP Optimized**\n\n## 🧩 Requirements\n\n- 🔧 **[Variants-CIT](https://modrinth.com/mod/variants-cit) is required for this pack to work correctly.**\n\n## 🚀 Made For\n\n• **Competitive",
+    "project_type": "resourcepack",
+    "categories": [
+      "combat",
+      "items",
+      "vanilla-like"
+    ],
+    "loaders": [
+      "minecraft"
+    ],
+    "game_versions": [
+      "1.16",
+      "1.16.1",
+      "1.16.2",
+      "1.16.3",
+      "1.16.4",
+      "1.16.5"
+    ],
+    "downloads": 165908,
+    "followers": 60,
+    "icon_url": "https://cdn.modrinth.com/data/gXXWYaSI/8e56ffcf522648cc97bf52c350d01b916bf68328_96.webp",
+    "license": "MIT",
+    "team": "El74WntF",
+    "source_url": null,
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "ArshuSmpOverlay(Spear&Mace)",
+      "version_number": "1.5.2",
+      "game_versions": [
+        "1.21.10",
+        "1.21.11",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2"
+      ],
+      "loaders": [
+        "minecraft"
+      ],
+      "date_published": "2026-08-10T17:17:17.943436Z"
+    },
+    "file": {
+      "filename": "§d§lArshuSmpOverlay.zip",
+      "url": "https://cdn.modrinth.com/data/gXXWYaSI/versions/B9pj9x1d/%C2%A7d%C2%A7lArshuSmpOverlay.zip",
+      "size": 897289,
+      "primary": true
+    }
+  },
+  {
+    "slug": "short-swords",
+    "title": "Short Swords",
+    "description": "The best Short Sword Pack! Wood, Stone, Iron, Diamond and Netherite!!",
+    "body": "⚔️ **Short Swords** - The best Short Sword Texturepack!\n\n- Wood, Stone, Iron, Diamond and **Netherite**\n- Also the **empty_slot_sword.png** was re-done!\n\n💡**Compatible with:**\n\n**QQT´s Optimine:** https://modrinth.com/modpack/qqts-optimine\nand any other Version from 1.8.9-1.21.4\n",
+    "project_type": "resourcepack",
+    "categories": [
+      "combat",
+      "items",
+      "vanilla-like"
+    ],
+    "loaders": [
+      "minecraft"
+    ],
+    "game_versions": [
+      "1.10",
+      "1.10.1",
+      "1.10.2",
+      "1.11",
+      "1.11.1",
+      "1.11.2"
+    ],
+    "downloads": 10964,
+    "followers": 3,
+    "icon_url": "https://cdn.modrinth.com/data/ijH6CoS8/2f7725569d059116763b4b3a44d490fc60574fb2_96.webp",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "team": "gdXS8LBM",
+    "source_url": null,
+    "issues_url": null,
+    "featured_gallery": [],
+    "version": {
+      "name": "Short Swords [1.8.9-1.21] (Compatible with 1.21))",
+      "version_number": "1.1.0",
+      "game_versions": [
+        "1.10",
+        "1.10.1",
+        "1.10.2",
+        "1.11",
+        "1.11.1",
+        "1.11.2",
+        "1.12",
+        "1.12.1",
+        "1.12.2",
+        "1.13",
+        "1.13.1",
+        "1.13.2",
+        "1.14",
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.15",
+        "1.15.1",
+        "1.15.2",
+        "1.16",
+        "1.16.1",
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5",
+        "1.17",
+        "1.17.1",
+        "1.18",
+        "1.18.1",
+        "1.18.2",
+        "1.19",
+        "1.19.1",
+        "1.19.2",
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.8.9",
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4"
+      ],
+      "loaders": [
+        "minecraft"
+      ],
+      "date_published": "2023-12-30T15:47:43.698426Z"
+    },
+    "file": {
+      "filename": "Short-Swords.zip",
+      "url": "https://cdn.modrinth.com/data/ijH6CoS8/versions/QOCZxWQ1/Short-Swords.zip",
+      "size": 4758055,
+      "primary": true
+    }
+  },
+  {
+    "slug": "bedwars-resource-pack",
+    "error": "project 404"
+  }
+]

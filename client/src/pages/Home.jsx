@@ -47,14 +47,15 @@ function Hero({ stats, cards }) {
       <HeroCgi />
       <div className="container hero__inner">
         <span className="hero__badge">
-          <i /> {site.announcement || `Live network · ${formatCount(stats.downloads)} total downloads`}
+          <i /> {site.announcement || `Live store · ${formatCount(stats.downloads)} total downloads`}
         </span>
         <h1 className="hero__title">
-          Discover. Download. <em>Mod. Play.</em>
+          Plugins. Mods. Packs. <em>One click.</em>
         </h1>
         <p className="hero__sub">
-          A curated vault of performance boosters, graphic overhauls, skins and gameplay mods —
-          ready to install in one click, with no account and no ads.
+          Official builds of Geyser, LuckPerms, Sodium, Faithful and 30+ more — every download
+          links straight to the official file, so it starts instantly with no redirect pages, no
+          account and no ads.
         </p>
         <form className="term hero__search" onSubmit={submit}>
           <div className="term__bar">
@@ -63,7 +64,7 @@ function Hero({ stats, cards }) {
               <i />
               <i />
             </span>
-            <span className="term__title">root@ogbaazigar: ~/vault — search.sh</span>
+            <span className="term__title">root@ogbaazigar: ~/store — search.sh</span>
             <span className="term__tag">TLS 1.3 · SECURE</span>
           </div>
           <div className="term__body">
@@ -72,10 +73,10 @@ function Hero({ stats, cards }) {
             </span>
             <input
               className="input"
-              placeholder="find /vault -type mod -name &quot;*&quot;"
+              placeholder='search geyser luckperms sodium "faithful"'
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              aria-label="Search mods"
+              aria-label="Search projects"
             />
             <Button type="submit" variant="primary" size="lg">
               Exec
@@ -85,7 +86,7 @@ function Hero({ stats, cards }) {
         <div className="hero__stats">
           <div className="hero__stat">
             <b>{formatCount(stats.mods)}</b>
-            <span>Mods</span>
+            <span>Projects</span>
           </div>
           <div className="hero__stat">
             <b>{formatCount(stats.downloads)}</b>
@@ -93,7 +94,7 @@ function Hero({ stats, cards }) {
           </div>
           <div className="hero__stat">
             <b>{formatCount(stats.modders)}</b>
-            <span>Modders</span>
+            <span>Creators</span>
           </div>
           <div className="hero__stat">
             <b>{formatCount(stats.reviews)}</b>
@@ -119,7 +120,7 @@ export default function Home() {
             <Section
               title="Featured"
               icon="sparkles"
-              sub="Hand-picked by the OG BAAZIGAR crew"
+              sub="Staff picks from the OG BAAZIGAR crew"
               to="/mods?featured=1"
             >
               <div className="grid-mods grid-mods--tight">
@@ -132,7 +133,7 @@ export default function Home() {
             <Section
               title="Top downloaded"
               icon="trending"
-              sub="Most downloaded across the network"
+              sub="The files this store serves most"
               to="/mods?sort=downloads"
             >
               <div className="stack" style={{ gap: 12 }}>
@@ -144,7 +145,7 @@ export default function Home() {
           </div>
         )}
 
-        <Section title="Browse categories" icon="layers" sub="Jump straight into the kind of mod you need" to="/mods">
+        <Section title="Browse categories" icon="layers" sub="Jump straight into the kind of project you need" to="/mods">
           <div className="grid-cats">
             {categories.map((c) => (
               <Link key={c.slug} to={`/mods?category=${c.slug}`} className="card card--hover cat-tile" style={{ ['--cat']: c.color }}>
@@ -159,7 +160,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section title="Latest releases" icon="clock" sub="Fresh uploads from the community" to="/mods?sort=latest">
+        <Section title="Latest releases" icon="clock" sub="Fresh builds from the upstream authors" to="/mods?sort=latest">
           <div className="grid-mods">
             {latest.map((m) => (
               <ModCard key={m.slug} mod={m} />
@@ -167,7 +168,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section title="Popular mods" icon="trending" sub="All-time download leaders" to="/mods?sort=downloads">
+        <Section title="Popular right now" icon="trending" sub="All-time download leaders" to="/mods?sort=downloads">
           <div className="grid-mods">
             {popular.map((m) => (
               <ModCard key={m.slug} mod={m} />
@@ -175,7 +176,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section title="Browse by game" icon="gamepad" sub="Pick your battlefield" to="/mods">
+        <Section title="Browse by type" icon="gamepad" sub="Plugins for servers, mods for clients, packs for looks" to="/mods">
           <div className="row row--wrap" style={{ gap: 11 }}>
             {games.map((g) => (
               <button key={g.slug} className="chip" onClick={() => navigate(`/mods?game=${g.slug}`)}>
@@ -217,15 +218,15 @@ export default function Home() {
               }}
             />
             <h2 className="section__title center" style={{ justifyContent: 'center', position: 'relative' }}>
-              <span className="rgb-text">Ready to mod your game?</span>
+              <span className="rgb-text">Ready to arm your server?</span>
             </h2>
             <p className="muted" style={{ maxWidth: 520, margin: '12px auto 0', position: 'relative' }}>
-              Every mod is a one-click install — no account, no fuss. Browse the vault, grab what you
-              need, and join the channel for showcases and giveaways.
+              Every file is a one-click install straight from the official source — no account, no
+              redirect walls. Grab what you need, then join the channel for showcases and giveaways.
             </p>
             <div className="row center mt-3" style={{ position: 'relative' }}>
               <Button variant="primary" size="lg" onClick={() => navigate('/mods')} icon="grid">
-                Browse all mods
+                Browse the store
               </Button>
               <a className="btn btn--lg" href={site.youtube} target="_blank" rel="noopener noreferrer">
                 <Icon name="youtube" size={18} /> Subscribe on YouTube

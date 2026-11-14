@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480">
+  <defs>
+    <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4dffa6" stop-opacity=".4"/>
+      <stop offset=".6" stop-color="#4dffa6" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#07080f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".2" r=".75">
+      <stop offset="0" stop-color="#4dffa6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4dffa6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="480" fill="#07080f"/>
+  <rect width="1600" height="480" fill="url(#bg)"/>
+  <rect width="1600" height="480" fill="url(#glow)"/>
+  <rect width="1600" height="480" fill="url(#g)"/>
+  <path d="M0 400 L1600 320 L1600 480 L0 480 Z" fill="rgba(0,0,0,.5)"/>
+  
+  <rect x="1298" y="100" width="208" height="208" rx="49" fill="rgba(0,0,0,.55)" stroke="#4dffa6" stroke-opacity=".65" stroke-width="2"/>
+  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAANlBMVEUAAACeERpUCQ59DRTv3pnXxXqdj1jTFiPZyYZ3NA0yFgT168VUJAnKvIGyEx6PGiJEHge+soBUARUAAAAAAXRSTlMAQObYZgAAAV9JREFUeNrt28tqhEAUhGH7qs41ef+XTRFKODQ2jSHMcJz6diJa/0JcCE4i/2kFBXxuwAoK+NyAFb5IAZ8XsNI2roC3BugNqAAFKOBlZnjQhRIo4PwBMwW40YVukEgBbgPGw5TARthxSwHnCLDDiWyElXYowHkABbA3S9QEdSnAY8BYgmgkIxrbsQLOE1CMxbhC3qEA/wGlsTd0pQz2fDUU4CugGLljaVTqjSrAT0CFvKPsGI0owGfADBVKY+pQwDkDAhx9wBa4GwpwHkDTQIYCGRbYjr+hGgpwGkBzoxgZrrBQ7qikAAcBFDpmI8CTHhA6EkVQgI8AK0L4ZSfGUiOCAhwGUGwkYA6kITuuAH8BFeyHpwLxIAX4DiiQ6Q4VJmM4RgrwGxCowh3+cv02rgCHARQh0JFhO64AxwEUKTSeFBqRJlCA7wArNi6NSHZcAZ4DxhGjcwp4a4B+gJYjfgAUhV7BUthn8wAAAABJRU5ErkJggg==" x="1304" y="106" width="196" height="196" clip-path="inset(0 round 43px)"/>
+  <g>
+    <rect x="96" y="72" width="55" height="34" rx="9" fill="rgba(0,0,0,.6)" stroke="#4dffa6" stroke-opacity=".85" stroke-width="1.5"/>
+    <text x="123.5" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.6" fill="#4dffa6">MOD</text>
+    <rect x="165" y="72" width="148" height="34" rx="9" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.26)"/>
+    <text x="182" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="650" fill="#dfe4ff">🧰 Utility</text>
+  </g>
+  <text x="96" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="850" fill="#fff" letter-spacing="-1.5">AppleSkin</text>
+  <text x="1504" y="452" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" fill="rgba(255,255,255,.5)">OG BAAZIGAR</text>
+</svg>
