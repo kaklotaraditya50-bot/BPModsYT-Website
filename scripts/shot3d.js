@@ -87,6 +87,29 @@ async function capture(browser, cfg) {
   await page.screenshot({ path: top });
   files.push(top);
 
+  // the product shelf: park the cursor on the right-hand card so the lift,
+  // the tag and the specular pass are all mid-flight when the shutter lands
+  if (!cfg.mobile && !cfg.route) {
+    await page.mouse.move(Math.round(cfg.w * 0.86), Math.round(cfg.h * 0.42), { steps: 12 });
+    await wait(760);
+    const lifted = await page.evaluate(() => ({
+      act: getComputedStyle(document.querySelector('.scene__stage') || document.body).getPropertyValue('--act').trim(),
+      on: [...document.querySelectorAll('.scene__slot')].filter(
+        (s) => s.style.getPropertyValue('--on') === '1'
+      ).length,
+      // the tag of the LIFTED card, not merely the first one in the DOM
+      tag: [...document.querySelectorAll('.scene__tag')].filter(
+        (t) => parseFloat(getComputedStyle(t).opacity) > 0.5
+      ).length,
+    }));
+    meta.shelf = lifted;
+    const shelf = path.join(OUT, `${cfg.name}-shelf.png`);
+    await page.screenshot({ path: shelf });
+    files.push(shelf);
+    await page.mouse.move(Math.round(cfg.w * 0.5), Math.round(cfg.h * 0.5));
+    await wait(420);
+  }
+
   // mid-hero: the fan pushed forward by `--sp`, before the stage fades out
   await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight * 0.32)));
   await wait(700);

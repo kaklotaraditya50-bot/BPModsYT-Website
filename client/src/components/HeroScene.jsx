@@ -1,19 +1,30 @@
 import React, { useEffect, useRef } from 'react';
+import { formatCount } from '../lib';
 import { getTier, isFinePointer, prefersReduced, useTier } from '../fx';
 
 /* =============================================================================
-   HeroScene — the 3D stage behind the headline.
+   HeroScene — the 3D product shelf behind the headline.
    ----------------------------------------------------------------------------
    A fan of mod cards held in real perspective (a receding arc, outer cards
    pushed back and turned away), two HUD rings lying flat under them, and the
-   whole stage reacting to two inputs only:
+   whole stage reacting to three inputs only:
 
-     • the pointer  → the stage rotates a few degrees (fine pointers only)
+     • the pointer  → the stage rotates a few degrees, AND the card under the
+                      cursor lifts out of the shelf with its tag. That is the
+                      whole trick of a product shelf: one item comes forward,
+                      everything else steps back, the label travels with it.
      • the scroll   → `--sp`, written once per frame by useScrollFX
+     • nothing else
+
+   The lift is written as `--on` (0 → 1) on the slot and `--act` (is anything
+   lifted at all) on the stage. Both are custom properties, so CSS does the
+   interpolating through a single `transition: transform` on `.scene__lift` —
+   no JS runs per frame while the cursor is still, and the scroll-driven arc
+   on `.scene__slot` never inherits that transition (which would smear it).
 
    Everything is a transform on a preserve-3d tree, so the GPU composites it
-   rather than the CPU repainting it. Card count, pointer tracking and the
-   idle float are all tier-gated, which is what keeps a phone on it.
+   rather than the CPU repainting it. Card count, pointer tracking, the lift
+   and the idle float are all tier-gated, which is what keeps a phone on it.
    ========================================================================== */
 
 const CARD_COUNT = (tier, wide) => {
@@ -30,11 +41,31 @@ function useStageParallax(ref) {
     let raf = 0;
     let tx = 0;
     let ty = 0;
+    let slots = null;
+    let lastAct = -9;
 
     const paint = () => {
       raf = 0;
       el.style.setProperty('--px', tx.toFixed(3));
       el.style.setProperty('--py', ty.toFixed(3));
+
+      /* --- which product the light is on ---------------------------------
+         Map the cursor across the fan's real footprint (the outer card lands
+         at ±42% of the viewport) and take the nearest column. Column 0 is
+         excluded: it sits behind the headline, so nothing ever lifts over the
+         copy. One write per boundary crossing, not per frame. */
+      if (!slots) slots = el.querySelectorAll('.scene__slot');
+      const n = slots.length;
+      if (!n) return;
+      const mid = (n - 1) / 2;
+      const f = (tx + 1) / 2;
+      const col = Math.round(((f - 0.5) / 0.42) * mid);
+      const act = col !== 0 && Math.abs(col) <= mid ? col + mid : -1;
+
+      if (act === lastAct) return;
+      lastAct = act;
+      el.style.setProperty('--act', act < 0 ? '0' : '1');
+      for (let i = 0; i < n; i += 1) slots[i].style.setProperty('--on', i === act ? '1' : '0');
     };
 
     const move = (e) => {
@@ -75,7 +106,7 @@ export default function HeroScene({ items = [] }) {
   return (
     <div className="scene" aria-hidden="true">
       <div className="scene__stage" ref={stage}>
-        {/* flat HUD rings — they give the fan a floor to sit above */}
+        {/* flat HUD rings — they give the shelf a floor to sit above */}
         <div className="scene__ring scene__ring--a" />
         <div className="scene__ring scene__ring--b">
           <i />
@@ -96,12 +127,21 @@ export default function HeroScene({ items = [] }) {
                   '--k': k,
                 }}
               >
-                <div className="scene__card">
-                  <img src={m.thumbnail} alt="" decoding="async" />
-                  <span className="scene__card-veil" />
-                  <span className="scene__card-label">
-                    {m.game && <i>{m.game.short || m.game.name}</i>}
-                    <b>{m.name}</b>
+                {/* the lift layer: the only thing `--on` and `--act` touch, so
+                    the scroll arc above it stays crisp frame to frame */}
+                <div className="scene__lift">
+                  <div className="scene__card">
+                    <img src={m.thumbnail} alt="" decoding="async" />
+                    <span className="scene__card-veil" />
+                    <span className="scene__card-label">
+                      {m.game && <i>{m.game.short || m.game.name}</i>}
+                      <b>{m.name}</b>
+                    </span>
+                  </div>
+                  {/* the shelf tag — rides up with the card, then hangs off it */}
+                  <span className="scene__tag">
+                    <i>{m.game ? m.game.short || m.game.name : 'project'}</i>
+                    <b>{formatCount(m.downloads || 0)} DL</b>
                   </span>
                 </div>
               </div>

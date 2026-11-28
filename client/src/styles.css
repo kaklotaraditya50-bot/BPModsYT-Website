@@ -40,29 +40,71 @@
   --rgb-2: linear-gradient(135deg, #00ff41, #ffb000 62%, #ff2d2d);
   --grad-text: linear-gradient(96deg, #ffffff 0%, #7dff00 58%, #00ff41 100%);
 
-  /* liquid glass — the iOS 26 layer */
-  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 44%, rgba(0, 255, 65, 0.045));
-  --glass-hi: rgba(255, 255, 255, 0.1);
+  /* liquid glass — the iOS 26 layer: a body that is densest at the top
+     (light entering) and picks up the phosphor floor on the way out */
+  --glass: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.115),
+    rgba(255, 255, 255, 0.035) 44%,
+    rgba(0, 255, 65, 0.05) 76%,
+    rgba(255, 255, 255, 0.055)
+  );
+  --glass-hi: rgba(255, 255, 255, 0.14);
   --glass-blur: blur(26px) saturate(180%);
   --glass-blur-lite: blur(13px) saturate(150%);
   /* specular top-light that makes a sheet read as thick glass */
-  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02) 42%, transparent 64%);
-  /* the 1px rim — white light bent through phosphor */
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 42%, transparent 64%);
+  /* the 1px rim — white light bent through phosphor. The head of the ramp is
+     nearly pure white so every sheet gets a machined top-left edge, and the
+     tail drops to black so the hem reads as thickness, not as a stroke. */
   --glass-rim: linear-gradient(
     140deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(0, 255, 65, 0.36) 38%,
-    rgba(255, 176, 0, 0.28) 72%,
-    rgba(255, 45, 45, 0.24)
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.5) 13%,
+    rgba(0, 255, 65, 0.4) 40%,
+    rgba(255, 176, 0, 0.3) 71%,
+    rgba(255, 45, 45, 0.3) 92%,
+    rgba(0, 0, 0, 0.5) 100%
   );
-  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
 
-  /* elevation — glass bloom, then a soft contact shadow */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -44px 60px -46px rgba(0, 255, 65, 0.3),
-    0 22px 44px -28px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -44px 60px -46px rgba(0, 255, 65, 0.45),
-    0 32px 60px -28px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 255, 65, 0.4),
-    0 0 44px -14px rgba(0, 255, 65, 0.5);
+  /* --- liquid metal ------------------------------------------------------
+     Real metal is three tells: a blown-out white top edge, a dark under-hem,
+     and a specular band that slides as the light moves. These tokens carry
+     all three with gradients and transforms only — no extra blur, no
+     backdrop-filter, so a 25-card grid still costs the GPU nothing. */
+  --chrome-hi: rgba(255, 255, 255, 0.72);
+  --metal: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.06) 42%,
+    rgba(255, 255, 255, 0.015) 58%,
+    rgba(255, 255, 255, 0.13)
+  );
+  /* the light band — animated by translateX on a pseudo, never by
+     background-position, so the sweep stays on the compositor */
+  --spec: linear-gradient(
+    104deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.38) 46%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0.38) 54%,
+    transparent 68%
+  );
+  /* brushed micro-striping — static, painted once */
+  --brush: repeating-linear-gradient(
+    92deg,
+    rgba(255, 255, 255, 0.035) 0 1px,
+    rgba(0, 0, 0, 0.035) 1px 3px
+  );
+
+  /* elevation — glass bloom, a machined hem, then a soft contact shadow */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 -44px 60px -46px rgba(0, 255, 65, 0.3), 0 22px 44px -28px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    inset 0 -44px 60px -46px rgba(0, 255, 65, 0.45), 0 34px 62px -26px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(0, 255, 65, 0.42), 0 0 44px -14px rgba(0, 255, 65, 0.5);
   --glow-purple: 0 0 34px -6px rgba(255, 176, 0, 0.7);
   --glow-cyan: 0 0 34px -6px rgba(0, 255, 65, 0.65);
   --glow-spectrum: 0 0 0 1px rgba(0, 255, 65, 0.42), 0 0 42px -8px rgba(0, 255, 65, 0.45);
@@ -188,13 +230,15 @@ select {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(900px 500px at 12% -8%, rgba(0, 255, 65, 0.12), transparent 60%),
-    radial-gradient(820px 460px at 92% 0%, rgba(255, 176, 0, 0.055), transparent 62%),
-    radial-gradient(1000px 620px at 50% 112%, rgba(0, 255, 65, 0.09), transparent 64%),
+    radial-gradient(900px 500px at 12% -8%, rgba(0, 255, 65, 0.085), transparent 60%),
+    radial-gradient(820px 460px at 92% 0%, rgba(255, 176, 0, 0.04), transparent 62%),
+    radial-gradient(1000px 620px at 50% 112%, rgba(0, 255, 65, 0.06), transparent 64%),
     #000000;
 }
 
-/* slow horizontal RGB sweep — colour as light, drifting across the canvas */
+/* slow horizontal RGB sweep — colour as light, drifting across the canvas.
+   Kept faint on purpose: the light in this design comes from the SURFACES,
+   and a bright canvas would flatten every sheet of glass on top of it. */
 .bg::before {
   content: '';
   position: absolute;
@@ -204,7 +248,7 @@ select {
   height: 48%;
   background: var(--rgb);
   filter: blur(150px);
-  opacity: 0.13;
+  opacity: 0.1;
   animation: rgbSweep 18s ease-in-out infinite alternate;
 }
 
@@ -239,7 +283,7 @@ select {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.34;
 }
 
 /* CRT scanlines — the single biggest "cyber" tell on a dark UI */
@@ -477,6 +521,12 @@ select {
   box-shadow: var(--shadow-card);
 }
 
+/* brushed body: the sheet is not flat, it has a grain and a thicker foot */
+.panel,
+.card {
+  background-image: var(--brush), var(--glass);
+}
+
 .glass {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -519,8 +569,44 @@ select {
   z-index: 1;
 }
 
+/* --- the specular sweep ---------------------------------------------------
+   Light rakes across a card the instant a cursor lands on it, the way a
+   glass panel catches a ceiling strip. The band is a rotated sliver pushed
+   off-canvas to the left; hover runs it across with translateX only, so the
+   whole effect stays on the compositor. Dead (opacity 0) until hover, and
+   clipped by the card's own `overflow: hidden`. */
+.card:not(.cat-tile):not(.skeleton)::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: -72%;
+  width: 54%;
+  background: var(--spec);
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.card--hover:hover::after {
+  animation: specSweep 1.05s var(--ease-out);
+}
+@keyframes specSweep {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(360%, 0, 0);
+    opacity: 0;
+  }
+}
+
 .card--hover:hover {
-  transform: translateY(-6px) scale(1.008);
+  transform: translateY(-7px) scale(1.012);
   border-color: rgba(0, 255, 65, 0.4);
   box-shadow: var(--shadow-lift);
 }
@@ -541,7 +627,8 @@ select {
 
 /* ---------------------------------------------------------------- buttons */
 
-/* iOS-style capsule: Inter semibold, pill radius, specular top-light */
+/* iOS-style capsule: Inter semibold, pill radius, a machined chrome body —
+   blown-out top edge, dark under-hem, brushed grain, specular cap */
 .btn {
   --btn-bg: rgba(255, 255, 255, 0.07);
   position: relative;
@@ -551,8 +638,13 @@ select {
   gap: 8px;
   padding: 11px 20px;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  /* `background-color` must be stated explicitly: the `background` shorthand
+     used to reset it, and without it Chrome's UA `buttonface` grey shows
+     through the (transparent) gradient and turns the capsule white. */
+  background-color: rgba(4, 11, 7, 0.55);
+  background-image: var(--brush),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.12));
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 14px;
@@ -561,21 +653,58 @@ select {
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition: transform var(--t-fast) var(--ease), background 0.25s, border-color 0.25s,
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 24px -18px rgba(0, 0, 0, 0.95);
+  transition: transform var(--t-fast) var(--ease), background-color 0.25s, border-color 0.25s,
     box-shadow 0.25s, color 0.25s, filter 0.25s;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* the shine: one light band crosses the capsule on hover, translate-only */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    104deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.34) 47%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.34) 53%,
+    transparent 64%
+  );
+  transform: translate3d(-140%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn:hover::after {
+  animation: btnShine 0.72s var(--ease-out);
+}
+@keyframes btnShine {
+  0% {
+    transform: translate3d(-140%, 0, 0);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+}
+
 .btn:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, rgba(0, 255, 65, 0.16), rgba(0, 255, 65, 0.06));
-  border-color: rgba(0, 255, 65, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 26px -14px rgba(0, 255, 65, 0.8);
+  border-color: rgba(0, 255, 65, 0.5);
+  background-color: rgba(0, 255, 65, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 14px 28px -14px rgba(0, 255, 65, 0.85), 0 0 0 1px rgba(0, 255, 65, 0.3);
 }
 .btn:active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(0) scale(0.965);
 }
 .btn:disabled,
 .btn[aria-disabled='true'] {
@@ -585,22 +714,27 @@ select {
   box-shadow: none;
 }
 
-/* primary = solid phosphor glass, dark type, specular cap */
+/* primary = solid phosphor glass, dark type, specular cap + machined hem */
 .btn--primary {
-  background: linear-gradient(180deg, #4dff80 0%, #00e63c 55%, #00c232 100%);
-  border: 0;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 44%, transparent 52%),
+    linear-gradient(180deg, #4dff80 0%, #00e63c 55%, #00c232 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   color: #04170b;
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -10px 20px -12px rgba(0, 60, 20, 0.7),
-    0 10px 26px -12px rgba(0, 255, 65, 0.85), 0 0 0 1px rgba(0, 255, 65, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(0, 60, 20, 0.75),
+    inset 0 -10px 20px -12px rgba(0, 60, 20, 0.7), 0 10px 26px -12px rgba(0, 255, 65, 0.85),
+    0 0 0 1px rgba(0, 255, 65, 0.55);
 }
 .btn--primary:hover {
-  background: linear-gradient(180deg, #66ff90 0%, #00f044 55%, #00cf38 100%);
-  border: 0;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.12) 44%, transparent 52%),
+    linear-gradient(180deg, #66ff90 0%, #00f044 55%, #00cf38 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   filter: brightness(1.06);
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -10px 20px -12px rgba(0, 60, 20, 0.7),
-    0 16px 34px -12px rgba(0, 255, 65, 0.95), 0 0 0 1px rgba(0, 255, 65, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 60, 20, 0.75),
+    inset 0 -10px 20px -12px rgba(0, 60, 20, 0.7), 0 16px 34px -12px rgba(0, 255, 65, 0.95),
+    0 0 0 1px rgba(0, 255, 65, 0.75);
 }
 
 .btn--danger {
@@ -882,19 +1016,30 @@ select {
   padding: 7px 15px;
   border-radius: var(--r-pill);
   border: 1px solid var(--stroke);
-  background: rgba(0, 255, 65, 0.05);
+  background-color: rgba(0, 255, 65, 0.05);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.02) 55%,
+    rgba(255, 255, 255, 0.1)
+  );
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--t-fast) var(--ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  /* never `all`: a blanket transition makes every hover repaint box-shadow
+     AND try to interpolate a background-image it cannot */
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast), border-color var(--t-fast),
+    box-shadow var(--t-fast), background-color var(--t-fast);
 }
 .chip:hover {
   color: var(--ink);
   border-color: var(--stroke-2);
-  background: rgba(0, 255, 65, 0.1);
-  transform: translateY(-1px);
-  box-shadow: 0 0 22px -8px rgba(0, 255, 65, 0.9);
+  background-color: rgba(0, 255, 65, 0.14);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 14px 26px -14px rgba(0, 255, 65, 0.9), 0 0 22px -8px rgba(0, 255, 65, 0.85);
 }
 .chip.is-active {
   background: linear-gradient(90deg, rgba(255, 45, 45, 0.28), rgba(0, 255, 65, 0.28));
@@ -938,11 +1083,52 @@ select {
   top: 0;
   z-index: 50;
   height: var(--nav-h);
-  background: rgba(5, 12, 8, 0.58);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 16px 32px -26px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(6, 14, 9, 0.7) 38%,
+    rgba(3, 8, 5, 0.84) 100%
+  );
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 18px 34px -28px rgba(0, 0, 0, 1);
+}
+/* one chrome light-band crossing the bar as the page boots — a single
+   2.4s pass, transform-only, and the first thing the tier drops */
+.nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -42%;
+  width: 36%;
+  background: linear-gradient(
+    104deg,
+    transparent,
+    rgba(255, 255, 255, 0.14) 46%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.14) 54%,
+    transparent
+  );
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  animation: navSweep 2.4s var(--ease-out) 0.3s 1 both;
+}
+@keyframes navSweep {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(460%, 0, 0);
+    opacity: 0;
+  }
 }
 /* phosphor hairline under the bar */
 .nav::after {
@@ -955,7 +1141,8 @@ select {
   background: var(--rgb);
   background-size: 200% 200%;
   animation: hueShift 9s linear infinite;
-  opacity: 0.4;
+  opacity: 0.55;
+  box-shadow: 0 0 14px rgba(0, 255, 65, 0.6);
 }
 
 .nav__inner {
@@ -1160,7 +1347,7 @@ select {
   width: min(1150px, 130%);
   height: 640px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(0, 255, 65, 0.24), rgba(255, 176, 0, 0.16) 45%, transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(0, 255, 65, 0.18), rgba(255, 176, 0, 0.11) 45%, transparent 68%);
   filter: blur(60px);
   pointer-events: none;
 }
@@ -1177,15 +1364,17 @@ select {
   gap: 9px;
   padding: 8px 16px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-image: var(--brush),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.2);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 26px -14px rgba(0, 255, 65, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 0 26px -14px rgba(0, 255, 65, 0.9);
 }
 .hero__badge i {
   width: 7px;
@@ -1202,7 +1391,10 @@ select {
 }
 /* NEVER `white-space: nowrap` — an unbreakable headline gives the page a
    ~760px minimum width, Chrome then widens the layout viewport and shrinks
-   the whole phone view to ~50% scale (the "glitched UI" report). */
+   the whole phone view to ~50% scale (the "glitched UI" report).
+   The fill is brushed chrome — a hard white crown, a soft silver belly and a
+   darker hem — so the headline reads as a machined object, not as flat white
+   text. `em` paints its own phosphor gradient over the top of it. */
 .hero__title {
   font-family: var(--font-display);
   font-size: clamp(30px, 6.2vw, 74px);
@@ -1210,11 +1402,25 @@ select {
   font-weight: 900;
   margin: 24px 0 0;
   letter-spacing: -0.03em;
-  color: #fff;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6fffa 24%,
+    #a9cdb9 46%,
+    #ffffff 52%,
+    #d8efe4 70%,
+    #85ad97 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   white-space: normal;
   overflow-wrap: break-word;
   text-wrap: balance;
-  text-shadow: 0 0 60px rgba(0, 255, 65, 0.26);
+  /* the glow has to be a `filter`, not a `text-shadow`: with
+     `background-clip: text` the shadow paints on top of the clipped fill and
+     would drown the chrome. A drop-shadow reads the finished glyphs instead. */
+  filter: drop-shadow(0 0 40px rgba(0, 255, 65, 0.32));
 }
 .hero__title em {
   font-style: normal;
@@ -1239,13 +1445,13 @@ select {
 .hero__search {
   position: relative;
   display: block;
-  background: rgba(4, 10, 6, 0.7);
+  background: rgba(4, 10, 6, 0.72);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--r-lg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 46px -18px rgba(0, 255, 65, 0.55),
-    0 26px 54px -32px rgba(0, 0, 0, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 0 46px -18px rgba(0, 255, 65, 0.55), 0 26px 54px -32px rgba(0, 0, 0, 1);
   overflow: hidden;
   transition: border-color var(--t-med), box-shadow var(--t-med);
 }
@@ -1254,8 +1460,8 @@ select {
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.03));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
@@ -1508,7 +1714,10 @@ select {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.88) 100%);
+  /* a key-light raking the top of the artwork, then the scrim that keeps the
+     foot of the card legible — the image reads as a print behind glass */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 14%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.88) 100%);
 }
 .mod-card__badges {
   position: absolute;
@@ -2173,10 +2382,13 @@ select {
   max-width: 470px;
   border-radius: var(--r-lg);
   padding: 24px;
-  background: linear-gradient(158deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  /* a thick pour of liquid glass: bright entry at the top-left, phosphor
+     pooling at the foot, and the grain of a real material over the top */
+  background-image: var(--brush),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 46%, rgba(0, 255, 65, 0.08));
   backdrop-filter: blur(30px) saturate(190%);
   -webkit-backdrop-filter: blur(30px) saturate(190%);
-  border: 1px solid var(--stroke);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: var(--shadow-lift), var(--edge), var(--glow-spectrum);
   animation: pop 0.35s var(--ease-out) both;
 }
@@ -3634,6 +3846,8 @@ select {
   inset: 0;
   transform-style: preserve-3d;
   transform: rotateY(calc(var(--px) * 6deg)) rotateX(calc(var(--py) * -4deg));
+  /* 1 while any shelf card is raised — the rest of the fan steps back */
+  --act: 0;
 }
 
 /* --- flat HUD rings: the floor the fan floats above ---------------------- */
@@ -3691,11 +3905,17 @@ select {
   margin-top: calc(var(--ch) / -2);
   transform-style: preserve-3d;
   backface-visibility: hidden;
+  /* 1 while the pointer is on THIS card. Deliberately declared here and not
+     inlined, so React never has to know about it — the shelf driver writes it
+     straight onto the element. */
+  --on: 0;
   /* the cards closest to the headline stay back-lit so the copy always wins;
      they brighten again as the scroll pushes them toward the reader */
   opacity: calc(var(--vis, 1) + var(--sp) * 0.7);
   /* the arc: outer cards step sideways, droop, recede and turn inward.
-     the `--sp` terms push the fan toward the reader as they scroll away. */
+     the `--sp` terms push the fan toward the reader as they scroll away.
+     NOTE: no transition here on purpose — `--sp` changes every frame, and a
+     transition would smear the whole scroll. The lift lives one level down. */
   transform: translate3d(
       calc(var(--spread) * var(--col) + var(--spread) * var(--col) * var(--sp) * 0.5),
       calc(var(--ax) * 15px - var(--sp) * 34px),
@@ -3704,17 +3924,56 @@ select {
     rotateY(var(--ry));
 }
 
+/* --- the lift layer -------------------------------------------------------
+   The only thing `--on` / `--act` touch. Because the transform depends on
+   nothing that moves per frame, `transition: transform` can sit here safely:
+   crossing a card boundary eases over 0.62s, and a still cursor costs
+   exactly nothing. */
+.scene__lift {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(
+      0,
+      calc(var(--on) * -16px - var(--act) * (1 - var(--on)) * 9px),
+      calc(var(--on) * 84px - var(--act) * (1 - var(--on)) * 34px)
+    )
+    rotateX(calc(var(--on) * -3deg));
+  transition: transform 0.62s var(--ease);
+}
+
 .scene__card {
   position: absolute;
   inset: 0;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 30px 64px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 0 1px rgba(0, 255, 65, 0.28), 0 0 46px -14px rgba(0, 255, 65, 0.85);
+  /* the bezel: a blown-out top edge, a black hem, and a phosphor rim that
+     ignites as `--on` comes up. box-shadow transitions only when the shelf
+     driver flips a card, never per frame. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 30px 64px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 255, 65, calc(0.3 + var(--on) * 0.45)),
+    0 0 calc(40px + var(--on) * 44px) -14px rgba(0, 255, 65, 0.85);
+  transition: box-shadow 0.55s var(--ease);
   animation: fanFloat 7.5s ease-in-out infinite alternate;
   animation-delay: calc(var(--k) * -1.5s);
+}
+/* a fixed specular corner — the glass catches the key light from top-left */
+.scene__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    146deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.07) 20%,
+    transparent 40%,
+    transparent 76%,
+    rgba(0, 255, 65, 0.12) 100%
+  );
+  pointer-events: none;
 }
 .scene__card img {
   display: block;
@@ -3760,6 +4019,53 @@ select {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* --- the shelf tag --------------------------------------------------------
+   A machined pill that hangs off the foot of the product and rides up with
+   it. Driven entirely by `--on`: opacity and one translate/scale, so the
+   whole reveal is a single compositor transition with no JS. */
+.scene__tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 15px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background-image: var(--brush),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 16px 28px -18px rgba(0, 0, 0, 0.95), 0 0 24px -10px rgba(0, 255, 65, 0.8);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #eaffee;
+  opacity: var(--on);
+  transform: translate3d(-50%, calc((1 - var(--on)) * 12px), 34px)
+    scale(calc(0.86 + var(--on) * 0.14));
+  transform-origin: 50% 0;
+  transition: opacity 0.34s var(--ease) 0.04s, transform 0.56s var(--ease);
+  pointer-events: none;
+}
+.scene__tag i {
+  font-style: normal;
+  color: #7dff9b;
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.85);
+}
+.scene__tag i::after {
+  content: '·';
+  margin-left: 7px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.scene__tag b {
+  color: #fff;
+  font-weight: 800;
 }
 @keyframes fanFloat {
   from {
@@ -3953,6 +4259,22 @@ html[data-perf='low'] .hero__title em {
 html[data-perf='low'] .matrix {
   opacity: 0.32;
 }
+/* the Liquid Chrome extras are the first thing to go: they are pure garnish,
+   and none of them is needed to read the page. The shelf lift is already
+   dead on `low` (its driver refuses to start), so only the light passes and
+   the headline's glow have to be cut explicitly. */
+html[data-perf='low'] .nav::before,
+html[data-perf='low'] .btn::after,
+html[data-perf='low'] .card:not(.cat-tile)::after {
+  animation: none;
+  opacity: 0;
+}
+html[data-perf='low'] .hero__title {
+  filter: none;
+}
+html[data-perf='low'] .scene__card::after {
+  background: linear-gradient(146deg, rgba(255, 255, 255, 0.2), transparent 34%);
+}
 
 /* phones: the horizon is the 3D floor — keep it unless the device said no */
 @media (max-width: 640px) {
@@ -3994,6 +4316,12 @@ html[data-perf='low'] .matrix {
   }
   .scene__card-label b {
     font-size: 11px;
+  }
+  .scene__tag {
+    font-size: 8.5px;
+    padding: 5px 10px;
+    gap: 6px;
+    top: calc(100% + 11px);
   }
   /* the search terminal is the one surface that must never show what is
      travelling behind it */
@@ -4040,5 +4368,19 @@ html[data-perf='low'] .matrix {
   }
   .scene__card {
     animation: none;
+  }
+  /* the shelf lift is pointer-driven motion — with reduce on, the driver
+     never runs, and these make sure nothing can ease even by accident */
+  .scene__lift {
+    transform: none;
+    transition: none;
+  }
+  .scene__tag {
+    opacity: 0;
+    transition: none;
+  }
+  .nav::before {
+    animation: none;
+    opacity: 0;
   }
 }
