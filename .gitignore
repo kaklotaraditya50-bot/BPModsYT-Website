@@ -6,10 +6,21 @@ dist/
 # Downloads link straight to the official source — binaries never live here
 public/files/
 
-# Local-only working files
-data/
+# Local-only working files (repo root only; public/data is the shipped feed)
+/data/
 *.log
 .DS_Store
 
 # Stray project zip
 /BPModsYT.zip
+
+# Android build output and local machine config
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/keystore/
+android/keystore.properties
+*.apk.idsig

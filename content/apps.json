@@ -1,0 +1,18 @@
+{
+  "_guide": "YOUR OWN ANDROID APPS — the Play-Store-style update feed. Each entry is checked against what is installed on the phone. To ship an update: upload the new APK to a GitHub Release, bump version_code + version_name here, paste the release asset URL into apk_url, then commit. Every app refreshes public/data/store.json and offers the update. version_code MUST increase (integer). apk_url should be the direct .apk asset URL; sha256 is optional but recommended.",
+  "_example": {
+    "package": "com.example.myapp",
+    "name": "My App",
+    "summary": "One line about the app.",
+    "icon": "/img/icons/my-app.png",
+    "version_name": "1.4.0",
+    "version_code": 140,
+    "apk_url": "https://github.com/kaklotaraditya50-bot/BPModsYT-Website/releases/download/app-v1.4.0/my-app-1.4.0.apk",
+    "sha256": "",
+    "size_bytes": 18200000,
+    "min_sdk": 26,
+    "changelog": "- Fixed the thing\n- Added the other thing",
+    "published_at": "2026-12-05"
+  },
+  "apps": []
+}

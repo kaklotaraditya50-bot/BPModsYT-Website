@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- soft aura -->
+    <path
+        android:fillColor="#14311F"
+        android:pathData="M54,18a36,36 0,1 0,0.1 0z" />
+
+    <!-- the O -->
+    <path
+        android:strokeColor="#E9FFF1"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M44,38a16,16 0,1 0,0.1 0z" />
+
+    <!-- the G -->
+    <path
+        android:strokeColor="#E9FFF1"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M76,45a14,14 0,1 0,1 15M77,54h-10" />
+
+    <!-- amber crew dot -->
+    <path
+        android:fillColor="#FFC247"
+        android:pathData="M76,30a4.5,4.5 0,1 0,0.1 0z" />
+</vector>

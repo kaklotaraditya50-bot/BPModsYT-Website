@@ -167,6 +167,13 @@ export function Footer() {
             <Link to="/mods?sort=downloads">Most downloaded</Link>
             <Link to="/search">Search the store</Link>
             <Link to="/support">Credits</Link>
+            <a
+              href="https://github.com/kaklotaraditya50-bot/BPModsYT-Website/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Android app — APK
+            </a>
           </div>
 
           <div>

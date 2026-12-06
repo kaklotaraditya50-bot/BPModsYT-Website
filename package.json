@@ -8,9 +8,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "prebuild": "npm run validate && npm run sync",
+    "prebuild": "npm run validate && npm run sync && npm run feed",
     "validate": "node scripts/validate-content.js",
     "sync": "node scripts/sync-channel.js",
+    "feed": "node scripts/build-app-feed.js",
     "check:ui": "node scripts/uicheck.js"
   },
   "devDependencies": {
