@@ -14,5 +14,20 @@
     "changelog": "- Fixed the thing\n- Added the other thing",
     "published_at": "2026-12-05"
   },
-  "apps": []
+  "apps": [
+    {
+      "package": "com.ogbaazigar.store",
+      "name": "OG BAAZIGAR",
+      "summary": "The OG BAAZIGAR store, native. Liquid glass, a public catalogue and every mod in one place.",
+      "icon": "/img/brand/og-icon.svg",
+      "version_name": "1.0.0",
+      "version_code": 1,
+      "apk_url": "https://github.com/kaklotaraditya50-bot/BPModsYT-Website/releases/download/app-v1.0.0/og-baazigar-1.0.0.apk",
+      "sha256": "c97373ca0bc3d79c35326957d46ac9a479b1f285f8f959bc55ddc87daa57411b",
+      "size_bytes": 1851832,
+      "min_sdk": 26,
+      "changelog": "- First public release\n- Liquid Glass UI with real backdrop refraction\n- Public catalogue: mods, apps and store updates refresh for every install\n- Download gate with one-tap installs into Downloads/OG BAAZIGAR",
+      "published_at": "2026-12-06"
+    }
+  ]
 }

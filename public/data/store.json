@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T05:16:26.428Z",
+  "generated_at": "2026-12-06T05:42:24.211Z",
   "source": {
     "repo": "kaklotaraditya50-bot/BPModsYT-Website",
     "branch": "main",
@@ -1480,5 +1480,20 @@
       "install_instructions": "1. Download the .zip from this page.\n2. Open Minecraft → Options → Resource Packs → Open Pack Folder.\n3. Drop the zip into that folder.\n4. Move the pack into the Selected column and hit Done."
     }
   ],
-  "apps": []
+  "apps": [
+    {
+      "package": "com.ogbaazigar.store",
+      "name": "OG BAAZIGAR",
+      "summary": "The OG BAAZIGAR store, native. Liquid glass, a public catalogue and every mod in one place.",
+      "icon_url": "https://raw.githubusercontent.com/kaklotaraditya50-bot/BPModsYT-Website/main/public/img/brand/og-icon.svg",
+      "version_name": "1.0.0",
+      "version_code": 1,
+      "apk_url": "https://github.com/kaklotaraditya50-bot/BPModsYT-Website/releases/download/app-v1.0.0/og-baazigar-1.0.0.apk",
+      "sha256": "c97373ca0bc3d79c35326957d46ac9a479b1f285f8f959bc55ddc87daa57411b",
+      "size_bytes": 1851832,
+      "min_sdk": 26,
+      "changelog": "- First public release\n- Liquid Glass UI with real backdrop refraction\n- Public catalogue: mods, apps and store updates refresh for every install\n- Download gate with one-tap installs into Downloads/OG BAAZIGAR",
+      "published_at": "2026-12-06"
+    }
+  ]
 }
