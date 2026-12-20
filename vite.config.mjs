@@ -22,6 +22,8 @@ export default defineConfig({
        app to bind it; locally there is none, so Vite keeps its usual 5173. */
     port: Number(process.env.PORT) || 5173,
     host: process.env.PORT ? '0.0.0.0' : 'localhost',
+    /* the platform reaches us through its own public hostname */
+    allowedHosts: process.env.PORT ? true : undefined,
     strictPort: false,
     fs: {
       // content/ and public/ live one level up from the Vite root
