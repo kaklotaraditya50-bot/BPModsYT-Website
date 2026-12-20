@@ -1,0 +1,162 @@
+/* =============================================================================
+   Overlays · modal, download gate, toast
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ modal */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 5, 3, 0.58);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  animation: fade-in 0.28s var(--ease-out);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  max-height: min(88vh, 920px);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background:
+    linear-gradient(165deg, rgba(26, 46, 34, 0.85), rgba(8, 17, 12, 0.92));
+  box-shadow: var(--shadow-2);
+  animation: modal-in 0.5s var(--ease-spring);
+}
+.modal--lg { width: min(780px, 100%); }
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 8px;
+}
+.modal__title { margin: 0; font-size: 1.16rem; letter-spacing: -0.03em; }
+
+.modal__body {
+  padding: 10px 22px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----------------------------------------------------------- download gate */
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gate__avatar {
+  position: relative;
+  width: 66px;
+  height: 66px;
+}
+.gate__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+}
+.gate__live { right: 2px; bottom: 4px; }
+
+.gate__copy { display: flex; flex-direction: column; gap: 12px; }
+.gate__lead { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+.gate__lead strong { color: var(--ink); }
+
+.gate__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gate__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.gate__steps svg { flex: none; color: var(--mint); }
+.gate__note { margin: 0; font-size: 0.74rem; line-height: 1.5; color: var(--dim); }
+
+/* ------------------------------------------------------------------ toast */
+
+.toast-wrap {
+  position: fixed;
+  z-index: 400;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(430px, calc(100% - 28px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px 11px 14px;
+  border-radius: 16px;
+  background: var(--glass-solid);
+  box-shadow: var(--shadow-2);
+  pointer-events: auto;
+  animation: toast-in 0.45s var(--ease-spring);
+}
+
+.toast__icon { display: grid; place-items: center; color: var(--mint); flex: none; }
+.toast--error .toast__icon { color: var(--red); }
+.toast--info .toast__icon { color: var(--cyan); }
+.toast__text { flex: 1; font-size: 0.84rem; }
+.toast__close {
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border-radius: 8px;
+  color: var(--dim);
+  transition: color 0.2s, background 0.2s;
+}
+.toast__close:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}

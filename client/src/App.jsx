@@ -3,7 +3,7 @@ import { useRouter, matchPath } from './router';
 import { site } from './data';
 import { Icon, Button } from './components/ui';
 import { Navbar, Footer } from './components/Layout';
-import MatrixRain from './components/MatrixRain';
+import LiquidAurora from './components/LiquidAurora';
 import { startPerfWatch, useScrollFX } from './fx';
 
 import Home from './pages/Home';
@@ -54,7 +54,7 @@ export default function App() {
         <span className="blob blob--2" />
         <span className="blob blob--3" />
       </div>
-      <MatrixRain />
+      <LiquidAurora />
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       {site.announcement && (

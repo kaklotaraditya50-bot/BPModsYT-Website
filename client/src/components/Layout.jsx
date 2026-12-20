@@ -61,6 +61,9 @@ export function Navbar() {
           </nav>
 
           <div className="nav__actions">
+            <span className="nav__status" aria-hidden="true">
+              <i /> Live catalogue
+            </span>
             <a
               className="btn btn--primary btn--sm"
               href={site.youtube}
@@ -163,16 +166,22 @@ export function Footer() {
 
           <div>
             <h5>Explore</h5>
-            <Link to="/mods">All projects</Link>
-            <Link to="/mods?sort=downloads">Most downloaded</Link>
             <Link to="/search">Search the store</Link>
-            <Link to="/support">Credits</Link>
+            <Link to="/mods?featured=1">Featured picks</Link>
+            <Link to="/support">Support the crew</Link>
             <a
               href="https://github.com/kaklotaraditya50-bot/BPModsYT-Website/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
             >
               Android app — APK
+            </a>
+            <a
+              href="https://github.com/kaklotaraditya50-bot/BPModsYT-Website"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub source
             </a>
           </div>
 

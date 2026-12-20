@@ -5,8 +5,6 @@ import { formatCount } from '../lib';
 import { Icon, Button } from '../components/ui';
 import { ModCard, RankCard } from '../components/ModCard';
 import { SubscribeCard, CreditsBlock } from '../components/Support';
-import HeroGrid from '../components/HeroGrid';
-import HeroCgi from '../components/HeroCgi';
 import HeroScene from '../components/HeroScene';
 import { Reveal } from '../fx';
 
@@ -42,9 +40,7 @@ function Hero({ stats, cards }) {
   };
   return (
     <div className="hero">
-      <HeroGrid />
       <HeroScene items={cards} />
-      <HeroCgi />
       <div className="container hero__inner">
         <span className="hero__badge">
           <i /> {site.announcement || `Live store · ${formatCount(stats.downloads)} total downloads`}
@@ -57,31 +53,18 @@ function Hero({ stats, cards }) {
           links straight to the official file, so it starts instantly with no redirect pages, no
           account and no ads.
         </p>
-        <form className="term hero__search" onSubmit={submit}>
-          <div className="term__bar">
-            <span className="term__dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="term__title">root@ogbaazigar: ~/store — search.sh</span>
-            <span className="term__tag">TLS 1.3 · SECURE</span>
-          </div>
-          <div className="term__body">
-            <span className="term__prompt" aria-hidden="true">
-              $
-            </span>
-            <input
-              className="input"
-              placeholder='search geyser luckperms sodium "faithful"'
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              aria-label="Search projects"
-            />
-            <Button type="submit" variant="primary" size="lg">
-              Exec
-            </Button>
-          </div>
+        <form className="hero__search" onSubmit={submit}>
+          <Icon name="search" size={20} />
+          <input
+            className="input"
+            placeholder="Search mods, plugins, packs…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search projects"
+          />
+          <Button type="submit" variant="primary" size="lg">
+            Search
+          </Button>
         </form>
         <div className="hero__stats">
           <div className="hero__stat">
@@ -101,6 +84,11 @@ function Hero({ stats, cards }) {
             <span>Reviews</span>
           </div>
         </div>
+        <div className="hero__note">
+          <span><Icon name="shield" size={15} /> Official sources only</span>
+          <span><Icon name="lock" size={15} /> No account needed</span>
+          <span><Icon name="sparkles" size={15} /> Free forever</span>
+        </div>
       </div>
     </div>
   );
@@ -112,8 +100,8 @@ export default function Home() {
 
   return (
     <div className="page">
+      <Hero stats={stats} cards={[...featured, ...latest, ...popular]} />
       <div className="container">
-        <Hero stats={stats} cards={[...featured, ...latest, ...popular]} />
 
         {featured.length > 0 && (
           <div className="home-split">
