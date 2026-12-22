@@ -56,7 +56,7 @@ export function useLiquidGlass(enabled = true) {
           resolution,
           zIndex: 90,
           refraction: 0.028,
-          aberration: 0.18,
+          aberration: 0.1,
           bevelDepth: 0.16,
           bevelWidth: 0.17,
           frost: 0,

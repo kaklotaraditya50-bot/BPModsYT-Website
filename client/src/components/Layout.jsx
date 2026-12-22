@@ -91,6 +91,11 @@ export function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    /* Route changes swap #main's subtree. Re-register it so the lens keeps
+       sampling the real, current background instead of a stale snapshot. */
+    if (window.liquidGL && window.liquidGL.registerDynamic) {
+      window.liquidGL.registerDynamic(document.querySelector('#main'));
+    }
   }, [path]);
 
   return (
