@@ -1,0 +1,384 @@
+/* =============================================================================
+   Porcelain · the light Liquid Glass theme
+   -----------------------------------------------------------------------------
+   Corrections for surfaces that were authored against the dark canvas. The
+   token source of truth is tokens.css; this file flips the remaining literal
+   values (hairlines, fills, overlays) to the porcelain system.
+
+   Rules kept from Apple's HIG:
+     • glass only on the functional layer: nav, tab bar, drawer, sheet,
+     • content is solid material, never translucent plastic,
+     • one accent (brand mint) for primary actions and status.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- functional */
+
+.lg-lens,
+.drawer,
+.modal {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4));
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 50px -24px rgba(22, 28, 24, 0.32);
+}
+
+.lg-lens::before,
+.drawer::before,
+.modal::before {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.16) 30%,
+    rgba(12, 16, 14, 0.06) 56%,
+    rgba(255, 255, 255, 0.28) 86%,
+    rgba(255, 255, 255, 0.7)
+  );
+}
+
+/* ---------------------------------------------------------------- content */
+
+.panel,
+.card,
+.filters,
+.sub-card,
+.credits,
+.hero__search,
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(12, 16, 14, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(22, 28, 24, 0.04);
+}
+
+.card--hover:hover {
+  border-color: rgba(12, 16, 14, 0.18);
+  box-shadow: 0 24px 50px -30px rgba(22, 28, 24, 0.35);
+}
+
+/* ----------------------------------------------------------------- buttons */
+
+.btn {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(12, 16, 14, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(22, 28, 24, 0.05);
+}
+.btn:hover {
+  background: #fff;
+  border-color: rgba(12, 16, 14, 0.18);
+}
+
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(180deg, #2fd99a 0%, var(--mint) 45%, var(--green) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 26px -12px var(--mint-glow);
+}
+.btn--primary:hover {
+  background: linear-gradient(180deg, #45e8ac 0%, #1fd293 50%, #12a86b 100%);
+}
+
+.btn--danger {
+  color: #fff;
+  background: linear-gradient(180deg, #ee7a8c, #d0354f 55%, #a92239);
+}
+
+/* ------------------------------------------------------------- badges/chips */
+
+.badge {
+  color: var(--ink-2);
+  background: rgba(12, 16, 14, 0.05);
+  border-color: rgba(12, 16, 14, 0.1);
+}
+.badge--rgb {
+  color: #fff;
+  background: linear-gradient(100deg, var(--green), var(--cyan) 60%, var(--violet));
+}
+.badge--green { color: var(--mint-2); background: rgba(22, 201, 138, 0.12); border-color: rgba(22, 201, 138, 0.3); }
+.badge--cyan { color: #0b6f86; background: rgba(14, 143, 174, 0.1); border-color: rgba(14, 143, 174, 0.28); }
+.badge--purple { color: #5644b8; background: rgba(111, 91, 216, 0.1); border-color: rgba(111, 91, 216, 0.28); }
+.badge--pink { color: #a32a7c; background: rgba(201, 58, 155, 0.1); border-color: rgba(201, 58, 155, 0.26); }
+.badge--red { color: #b0253e; background: rgba(208, 53, 79, 0.1); border-color: rgba(208, 53, 79, 0.28); }
+.badge--type {
+  color: var(--mint-2);
+  background: rgba(22, 201, 138, 0.1);
+  border-color: rgba(22, 201, 138, 0.28);
+}
+
+.chip {
+  color: var(--ink-2);
+  background: rgba(12, 16, 14, 0.04);
+  border-color: rgba(12, 16, 14, 0.09);
+}
+.chip:hover { color: var(--ink); background: #fff; border-color: rgba(12, 16, 14, 0.18); }
+.chip.is-active {
+  color: var(--mint-2);
+  background: rgba(22, 201, 138, 0.12);
+  border-color: rgba(22, 201, 138, 0.4);
+  box-shadow: none;
+}
+
+.tag {
+  color: var(--ink-2);
+  background: rgba(12, 16, 14, 0.05);
+  border-color: rgba(12, 16, 14, 0.08);
+}
+
+.link { color: var(--mint-2); }
+.link:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------------- forms */
+
+.input { color: var(--ink); }
+.input::placeholder { color: var(--dim); }
+.input-icon,
+.select {
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(12, 16, 14, 0.1);
+}
+.select option { background: #fff; color: var(--ink); }
+
+.switch__track { background: rgba(12, 16, 14, 0.14); border-color: rgba(12, 16, 14, 0.06); }
+
+.avatar {
+  color: var(--mint-2);
+  background: linear-gradient(160deg, rgba(22, 201, 138, 0.18), rgba(111, 91, 216, 0.14));
+  border-color: rgba(12, 16, 14, 0.1);
+}
+
+/* ------------------------------------------------------------------ chrome */
+
+.announce {
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.66);
+  border-bottom-color: rgba(12, 16, 14, 0.07);
+}
+
+.brand { color: var(--ink); }
+.brand__mark {
+  background:
+    radial-gradient(120% 120% at 30% 20%, rgba(255, 255, 255, 0.9), transparent 46%),
+    linear-gradient(160deg, rgba(22, 201, 138, 0.5), rgba(111, 91, 216, 0.28) 72%, rgba(201, 58, 155, 0.22));
+  border-color: rgba(12, 16, 14, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 10px rgba(12, 16, 14, 0.08),
+    0 6px 16px -8px var(--mint-glow);
+}
+.brand__mark-text { color: #06301f; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
+.brand__ring { color: rgba(12, 16, 14, 0.3); }
+.brand__scan { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.85) 48%, transparent 62%); }
+.brand__text span {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--mint-2);
+}
+
+.nav__link { color: var(--muted); }
+.nav__link:hover { color: var(--ink); background: rgba(12, 16, 14, 0.04); }
+.nav__link.is-active {
+  color: var(--ink);
+  background: rgba(12, 16, 14, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.nav__link.is-active svg { color: var(--mint-2); }
+
+.nav__status {
+  color: var(--muted);
+  border-color: rgba(12, 16, 14, 0.08);
+  background: rgba(12, 16, 14, 0.03);
+}
+
+.drawer { background: var(--glass-solid); }
+
+.tabbar__item { color: var(--dim); }
+.tabbar__item.is-active {
+  color: var(--mint-2);
+  background: rgba(22, 201, 138, 0.12);
+}
+
+.footer {
+  border-top-color: rgba(12, 16, 14, 0.08);
+  background: linear-gradient(180deg, transparent, rgba(233, 230, 223, 0.55));
+}
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--mint-2); }
+
+.footer__term {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(12, 16, 14, 0.09);
+}
+.term__bar {
+  color: var(--dim);
+  background: rgba(12, 16, 14, 0.025);
+  border-bottom-color: rgba(12, 16, 14, 0.07);
+}
+.term__tag { color: var(--mint-2); background: rgba(22, 201, 138, 0.1); }
+.footer__term-body { color: var(--muted); }
+.bootlog__line--granted { color: var(--mint-2); }
+.bootlog__caret { background: var(--mint-2); }
+.footer__credits { border-top-color: rgba(12, 16, 14, 0.08); }
+.footer__credit svg { color: var(--mint-2); }
+
+/* -------------------------------------------------------------------- hero */
+
+.hero__badge {
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(12, 16, 14, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.hero__badge i { background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+.hero__search {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(12, 16, 14, 0.1);
+}
+.hero__stats {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(12, 16, 14, 0.09);
+}
+.hero__stat { border-right-color: rgba(12, 16, 14, 0.08); }
+.hero__note svg { color: var(--mint-2); }
+
+.scene__ring { border-color: rgba(22, 201, 138, 0.16); }
+.scene__ring--b { border-color: rgba(111, 91, 216, 0.16); }
+.scene__scrim {
+  background: linear-gradient(90deg, rgba(243, 241, 236, 0.96) 0%, rgba(243, 241, 236, 0.72) 34%, rgba(243, 241, 236, 0.18) 64%, transparent 82%);
+}
+
+.section__title i { background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+.section__title svg { color: var(--mint-2); }
+
+/* ------------------------------------------------------------------ cards */
+
+.mod-card__media { background: rgba(12, 16, 14, 0.06); }
+.mod-card__icon { background: rgba(12, 16, 14, 0.04); border-color: rgba(12, 16, 14, 0.08); }
+.mod-card__foot { border-top-color: rgba(12, 16, 14, 0.07); }
+.mod-card__foot b { color: var(--ink-2); }
+
+.rank-card__img { border-color: rgba(12, 16, 14, 0.08); }
+
+.cat-tile__icon { background: rgba(12, 16, 14, 0.04); border-color: rgba(12, 16, 14, 0.1); }
+
+/* ------------------------------------------------------------------ store */
+
+.page-head p { color: var(--muted); }
+
+.pagination button {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(12, 16, 14, 0.1);
+}
+.pagination button:hover:not(:disabled) { color: var(--ink); background: #fff; }
+.pagination button.is-active {
+  color: #fff;
+  background: linear-gradient(180deg, var(--mint), var(--green));
+  border-color: transparent;
+}
+
+.tabs {
+  background: rgba(12, 16, 14, 0.04);
+  border-color: rgba(12, 16, 14, 0.09);
+}
+.tabs button { color: var(--muted); }
+.tabs button.is-active {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(22, 28, 24, 0.08);
+}
+
+.info-row { border-bottom-color: rgba(12, 16, 14, 0.07); }
+.info-row b { color: var(--ink-2); }
+.step {
+  background: rgba(12, 16, 14, 0.03);
+  border-color: rgba(12, 16, 14, 0.07);
+}
+
+.gallery__item { border-color: rgba(12, 16, 14, 0.09); }
+
+/* --------------------------------------------------------------- overlays */
+
+.modal {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.76), rgba(248, 247, 244, 0.9));
+}
+.modal__foot { border-top-color: rgba(12, 16, 14, 0.08); background: rgba(255, 255, 255, 0.24); }
+.gate__steps li {
+  color: var(--ink-2);
+  background: rgba(12, 16, 14, 0.035);
+  border-color: rgba(12, 16, 14, 0.07);
+}
+.gate__steps svg { color: var(--mint-2); }
+.toast { background: var(--glass-solid); }
+
+/* --------------------------------------------------------- editorial layer */
+
+.spotlight,
+.floater,
+.bento__card,
+.work__media,
+.home-work__item {
+  background: #fff;
+  border-color: rgba(12, 16, 14, 0.09);
+}
+.spotlight { box-shadow: 0 44px 90px -50px rgba(22, 28, 24, 0.45); }
+.spotlight:hover { border-color: rgba(12, 16, 14, 0.18); }
+.floater { box-shadow: 0 24px 44px -26px rgba(22, 28, 24, 0.4); }
+
+.spotlight__badge,
+.work__badge {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(12, 16, 14, 0.1);
+}
+
+.marquee { border-top-color: rgba(12, 16, 14, 0.08); border-bottom-color: rgba(12, 16, 14, 0.08); }
+
+.bento__card:hover { border-color: rgba(12, 16, 14, 0.18); }
+
+.index-row,
+.store-row,
+.cat-row,
+.work__index i {
+  border-bottom-color: rgba(12, 16, 14, 0.08);
+}
+.index-row:hover,
+.store-row:hover,
+.cat-row:hover { background: rgba(12, 16, 14, 0.03); }
+
+.index-row__img,
+.store-row__img { border-color: rgba(12, 16, 14, 0.08); }
+
+.cat-row__icon { background: rgba(12, 16, 14, 0.04); border-color: rgba(12, 16, 14, 0.08); }
+
+.band {
+  background: linear-gradient(120deg, rgba(22, 201, 138, 0.08), rgba(111, 91, 216, 0.06) 60%, transparent);
+  border-color: rgba(12, 16, 14, 0.08);
+}
+.band__stats { background: rgba(12, 16, 14, 0.08); }
+.band__stats > div { background: #fff; }
+
+.portfolio__stats { border-top-color: rgba(12, 16, 14, 0.08); border-bottom-color: rgba(12, 16, 14, 0.08); }
+.portfolio__stats > div { border-right-color: rgba(12, 16, 14, 0.07); }
+.portfolio__cta { border-top-color: rgba(12, 16, 14, 0.08); }
+
+/* ------------------------------------------------------------ perf + a11y */
+
+[data-perf='low'] .lg-lens,
+[data-perf='low'] .drawer,
+[data-perf='low'] .modal,
+[data-perf='low'] .tabbar {
+  background: rgba(250, 249, 246, 0.94);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-lens,
+  .drawer,
+  .modal,
+  .tabbar { background: rgba(250, 249, 246, 0.94); }
+}

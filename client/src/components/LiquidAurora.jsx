@@ -75,25 +75,26 @@ void main() {
 
   float f = fbm(p * 1.45 + 3.2 * r);
 
-  vec3 base    = vec3(0.010, 0.028, 0.018);
-  vec3 mint    = vec3(0.16, 0.95, 0.58);
-  vec3 violet  = vec3(0.50, 0.36, 1.00);
-  vec3 magenta = vec3(1.00, 0.34, 0.80);
-  vec3 cyan    = vec3(0.30, 0.82, 1.00);
+  vec3 base    = vec3(0.953, 0.945, 0.925);
+  vec3 mint    = vec3(0.086, 0.788, 0.541);
+  vec3 violet  = vec3(0.435, 0.357, 0.847);
+  vec3 magenta = vec3(0.788, 0.227, 0.608);
+  vec3 cyan    = vec3(0.055, 0.561, 0.682);
 
+  /* subtractive dye on porcelain: colour as a stain, never as neon light */
   vec3 col = base;
-  col += mint    * smoothstep(0.40, 1.00, f) * 0.46;
-  col += violet  * smoothstep(0.32, 0.96, q.x) * 0.28;
-  col += magenta * pow(r.x, 2.5) * 0.28;
-  col += cyan    * pow(r.y, 3.0) * 0.20;
+  col -= mint    * smoothstep(0.40, 1.00, f) * 0.20;
+  col -= violet  * smoothstep(0.32, 0.96, q.x) * 0.12;
+  col -= magenta * pow(r.x, 2.5) * 0.10;
+  col -= cyan    * pow(r.y, 3.0) * 0.09;
 
   /* a thin caustic ribbon where the warp folds over itself */
   float ribbon = smoothstep(0.030, 0.0, abs(f - 0.56));
-  col += mix(mint, cyan, r.y) * ribbon * 0.14;
+  col -= mix(mint, cyan, r.y) * ribbon * 0.07;
 
-  /* deep vignette: the corners melt back into the page */
+  /* soft edges: the page fades back into porcelain */
   float d = length(uv - 0.5);
-  col *= 1.0 - smoothstep(0.34, 1.02, d) * 0.72;
+  col *= 1.0 - smoothstep(0.34, 1.02, d) * 0.06;
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -236,5 +237,5 @@ export default function LiquidAurora() {
     };
   }, [tier]);
 
-  return <canvas ref={ref} className="liquid" aria-hidden="true" />;
+  return <canvas ref={ref} className="liquid" data-liquid-ignore aria-hidden="true" />;
 }

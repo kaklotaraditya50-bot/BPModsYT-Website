@@ -65,7 +65,7 @@ export function useLiquidGlass(enabled = true) {
           reveal: 'none',
           tilt: false,
           interaction: 'none',
-          tint: 'rgba(5, 11, 8, 0.16)',
+          tint: 'rgba(255, 255, 255, 0.10)',
           on: {
             init() {
               /* Route changes replace #main; keep the refracted snapshot in
