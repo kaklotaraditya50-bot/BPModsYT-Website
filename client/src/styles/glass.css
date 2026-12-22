@@ -4,38 +4,36 @@
 
 /* --------------------------------------------------------------- surfaces */
 
-.glass,
-.panel,
-.card,
-.filters,
-.sub-card,
-.credits,
-.modal,
-.toast,
-.nav__inner,
-.tabbar,
+/* ------------------------------------------------------- functional layer */
+/* Liquid Glass belongs to floating controls and navigation only: the top
+   toolbar, the phone tab bar, the drawer and the sheet. liquidGL replaces
+   these with true refraction; this is the CSS fallback for low-tier devices,
+   reduced transparency and browsers without WebGL. */
+.lg-lens,
 .drawer,
-.hero__search {
+.modal {
   position: relative;
-  background:
-    linear-gradient(158deg, rgba(255, 255, 255, 0.078), rgba(255, 255, 255, 0.028) 46%, rgba(255, 255, 255, 0.012));
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--sat));
-  backdrop-filter: blur(var(--blur)) saturate(var(--sat));
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--shadow-1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 50px -22px rgba(0, 0, 0, 0.85);
 }
 
-/* the specular rim: a one-pixel gradient outline that catches the light from
-   the top-left, the way a real pane of glass does */
-.panel::before,
-.card::before,
-.nav__inner::before,
-.tabbar::before,
-.modal::before,
-.sub-card::before,
-.credits::before,
-.filters::before,
-.hero__search::before {
+/* The lens paints behind its own children; they must stay crisp and clickable
+   (liquidGL sets the target to pointer-events: none). */
+.lg-lens > .nav__content,
+.lg-lens > .tabbar__content {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.lg-lens::before,
+.drawer::before,
+.modal::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -44,17 +42,32 @@
   padding: 1px;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0.08) 26%,
-    transparent 52%,
-    rgba(255, 255, 255, 0.1) 82%,
-    rgba(255, 255, 255, 0.26)
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 54%,
+    rgba(255, 255, 255, 0.1) 84%,
+    rgba(255, 255, 255, 0.24)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
+}
+
+/* -------------------------------------------------------- content layer */
+/* Standard materials only. No blur, no refraction, no glass behind text. */
+.panel,
+.card,
+.filters,
+.sub-card,
+.credits,
+.hero__search,
+.glass {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .panel {
@@ -77,8 +90,8 @@
 
 .card--hover:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: var(--shadow-2), 0 0 60px -24px var(--mint-glow);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9);
 }
 
 .filters {
@@ -108,11 +121,9 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--ink);
-  background: var(--glass-2);
-  border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition:
     transform 0.4s var(--ease-spring),
     background 0.25s var(--ease-soft),
@@ -205,9 +216,7 @@
   letter-spacing: 0.1em;
   color: var(--ink-2);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   white-space: nowrap;
 }
 
@@ -246,10 +255,8 @@
   font-size: 0.84rem;
   font-weight: 550;
   color: var(--ink-2);
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.35s var(--ease-spring);
 }
 .chip:hover {

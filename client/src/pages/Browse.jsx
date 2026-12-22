@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from '../router';
 import { categories, games, queryMods, getAuthor, mods } from '../data';
+import { formatCount } from '../lib';
 import { Icon, Empty, Pagination, Button, PageHead } from '../components/ui';
-import { ModCard } from '../components/ModCard';
 import { Reveal } from '../fx';
 
 const SORTS = [
@@ -178,9 +178,31 @@ export default function Browse({ mode = 'mods', preset = '', username = '' }) {
             </span>
           </div>
           <Reveal key={`${q}|${category}|${game}|${author}|${sort}|${page}`}>
-            <div className="grid-mods">
-              {result.items.map((m) => (
-                <ModCard key={m.slug} mod={m} />
+            <div className="store-list">
+              {result.items.map((m, i) => (
+                <Link key={m.slug} to={`/mod/${m.slug}`} className="store-row">
+                  <span className="store-row__no">
+                    {String((result.page - 1) * result.limit + i + 1).padStart(2, '0')}
+                  </span>
+                  <img className="store-row__img" src={m.thumbnail} alt="" loading="lazy" />
+                  <div className="store-row__main">
+                    <h3>{m.name}</h3>
+                    <p>{m.summary}</p>
+                  </div>
+                  <div className="store-row__meta">
+                    <span className="store-row__cat">{m.category ? m.category.name : 'Project'}</span>
+                    <span>{m.game ? m.game.name : 'Store'}</span>
+                  </div>
+                  <div className="store-row__stats">
+                    <span>
+                      <b>{Number(m.rating_avg || 0).toFixed(1)}</b> ★
+                    </span>
+                    <span>
+                      <b>{formatCount(m.downloads)}</b> downloads
+                    </span>
+                  </div>
+                  <Icon name="arrowRight" size={17} />
+                </Link>
               ))}
             </div>
           </Reveal>

@@ -4,10 +4,12 @@ import { site, stats } from '../data';
 import { toast } from '../store';
 import { Icon, Button } from './ui';
 import BootLog from './BootLog';
+import { useLiquidGlass } from './LiquidGlass';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', icon: 'home' },
   { to: '/mods', label: 'Store', icon: 'grid' },
+  { to: '/portfolio', label: 'Portfolio', icon: 'layers' },
   { to: '/search', label: 'Search', icon: 'search' },
   { to: '/support', label: 'Support', icon: 'heart' },
 ];
@@ -16,7 +18,24 @@ function isActive(path, to) {
   if (to === '/') return path === '/';
   if (to === '/mods') return path === '/mods' || path.startsWith('/mod/');
   if (to === '/search') return path === '/search';
+  if (to === '/portfolio') return path === '/portfolio';
   return path === to || path.startsWith(`${to}/`);
+}
+
+/** Renders the phone tab bar only when it can actually be seen, so the glass
+ *  engine never initialises a zero-size lens on desktop. */
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setMatches(mql.matches);
+    onChange();
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [query]);
+  return matches;
 }
 
 export function Brand({ style }) {
@@ -40,6 +59,9 @@ export function Brand({ style }) {
 export function Navbar() {
   const { path } = useRouter();
   const [open, setOpen] = useState(false);
+  const compact = useMediaQuery('(max-width: 900px)');
+
+  useLiquidGlass();
 
   useEffect(() => {
     setOpen(false);
@@ -48,38 +70,42 @@ export function Navbar() {
   return (
     <>
       <header className="nav">
-        <div className="container nav__inner">
-          <Brand />
+        <div className="container">
+          <div className="nav__inner lg-lens">
+            <div className="nav__content">
+              <Brand />
 
-          <nav className="nav__links" aria-label="Primary">
-            {NAV_LINKS.map((l) => (
-              <Link key={l.to} to={l.to} className={`nav__link ${isActive(path, l.to) ? 'is-active' : ''}`}>
-                <Icon name={l.icon} size={16} />
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+              <nav className="nav__links" aria-label="Primary">
+                {NAV_LINKS.map((l) => (
+                  <Link key={l.to} to={l.to} className={`nav__link ${isActive(path, l.to) ? 'is-active' : ''}`}>
+                    <Icon name={l.icon} size={16} />
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
 
-          <div className="nav__actions">
-            <span className="nav__status" aria-hidden="true">
-              <i /> Live catalogue
-            </span>
-            <a
-              className="btn btn--primary btn--sm"
-              href={site.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="youtube" size={15} /> Subscribe
-            </a>
-            <Button
-              className="nav__burger"
-              variant="ghost"
-              size="icon"
-              aria-label="Menu"
-              onClick={() => setOpen((v) => !v)}
-              icon={open ? 'x' : 'menu'}
-            />
+              <div className="nav__actions">
+                <span className="nav__status" aria-hidden="true">
+                  <i /> Live catalogue
+                </span>
+                <a
+                  className="btn btn--primary btn--sm"
+                  href={site.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="youtube" size={15} /> Subscribe
+                </a>
+                <Button
+                  className="nav__burger"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Menu"
+                  onClick={() => setOpen((v) => !v)}
+                  icon={open ? 'x' : 'menu'}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </header>
@@ -98,18 +124,22 @@ export function Navbar() {
       )}
 
       {/* iOS-style floating glass tab bar — the mobile/landscape primary nav */}
-      <nav className="tabbar" aria-label="Sections">
-        {NAV_LINKS.map((l) => (
-          <Link
-            key={l.to}
-            to={l.to}
-            className={`tabbar__item ${isActive(path, l.to) ? 'is-active' : ''}`}
-          >
-            <Icon name={l.icon} size={19} />
-            <span>{l.label}</span>
-          </Link>
-        ))}
-      </nav>
+      {compact && (
+        <nav className="tabbar lg-lens" aria-label="Sections">
+          <div className="tabbar__content">
+            {NAV_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`tabbar__item ${isActive(path, l.to) ? 'is-active' : ''}`}
+              >
+                <Icon name={l.icon} size={19} />
+                <span>{l.label}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </>
   );
 }

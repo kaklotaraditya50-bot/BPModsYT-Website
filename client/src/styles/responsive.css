@@ -75,6 +75,10 @@ main { display: block; }
   .hero__stat:nth-last-child(-n + 2) { border-bottom: 0; }
   .hero__note { display: none; }
   .scene { opacity: 0.55; }
+  .scene__fan { left: 50%; }
+  .scene__scrim {
+    background: radial-gradient(60% 50% at 50% 46%, rgba(3, 7, 5, 0.9) 0%, rgba(3, 7, 5, 0.5) 55%, transparent 80%);
+  }
   .scene__slot {
     width: 128px;
     height: 176px;
@@ -154,6 +158,7 @@ main { display: block; }
 }
 
 [data-perf='low'] .glass,
+[data-perf='low'] .lg-lens,
 [data-perf='low'] .panel,
 [data-perf='low'] .card,
 [data-perf='low'] .filters,
@@ -182,6 +187,7 @@ main { display: block; }
 /* ----------------------------------------------- no backdrop-filter at all */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-lens,
   .glass,
   .panel,
   .card,

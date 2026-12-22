@@ -12,8 +12,6 @@
   place-items: center;
   padding: 20px;
   background: rgba(2, 5, 3, 0.58);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  backdrop-filter: blur(12px) saturate(130%);
   animation: fade-in 0.28s var(--ease-out);
 }
 

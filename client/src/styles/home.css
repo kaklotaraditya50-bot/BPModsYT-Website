@@ -8,8 +8,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(900px, 94svh);
-  padding: 64px 0 96px;
+  min-height: min(880px, 92svh);
+  padding: 72px 0 96px;
   overflow: clip;
   isolation: isolate;
 }
@@ -19,9 +19,8 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 920px;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .hero__badge {
@@ -39,9 +38,7 @@
   color: var(--ink-2);
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .hero__badge i {
   width: 6px;
@@ -53,26 +50,21 @@
 }
 
 .hero__title {
+  max-width: 840px;
   margin: 22px 0 0;
-  font-size: clamp(2.9rem, 8.4vw, 6.6rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.9rem, 7.4vw, 5.9rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .hero__title em {
-  display: inline-block;
   font-style: normal;
-  background: linear-gradient(100deg, var(--mint-2), var(--mint) 24%, var(--cyan) 52%, var(--violet) 78%, var(--magenta));
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rgb-slide 10s linear infinite;
+  color: var(--mint);
 }
 
 .hero__sub {
-  max-width: 640px;
+  max-width: 600px;
   margin: 22px 0 0;
   font-size: clamp(0.95rem, 1.4vw, 1.06rem);
   line-height: 1.65;
@@ -83,23 +75,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(660px, 100%);
+  width: min(620px, 100%);
   margin-top: 32px;
   padding: 6px 6px 6px 20px;
   border-radius: var(--r-pill);
   color: var(--dim);
-  background: linear-gradient(180deg, rgba(20, 38, 28, 0.62), rgba(6, 14, 10, 0.5));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 24px 60px -26px rgba(0, 0, 0, 0.9),
-    0 0 50px -20px var(--mint-glow);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .hero__search:focus-within {
-  border-color: rgba(59, 245, 163, 0.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 24px 60px -26px rgba(0, 0, 0, 0.9),
-    0 0 60px -16px var(--mint-glow);
+  border-color: rgba(59, 245, 163, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 245, 163, 0.14);
 }
 .hero__search .input {
   flex: 1;
@@ -114,9 +101,7 @@
   margin-top: 38px;
   border-radius: var(--r-md);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.028);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.035);
   overflow: hidden;
 }
 
@@ -181,7 +166,7 @@
 
 .scene__fan {
   position: absolute;
-  left: 50%;
+  left: 64%;
   top: 52%;
   width: 0;
   height: 0;
@@ -328,7 +313,13 @@
 .scene__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(56% 48% at 50% 46%, rgba(3, 7, 5, 0.9) 0%, rgba(3, 7, 5, 0.55) 52%, transparent 78%);
+  background: linear-gradient(
+    90deg,
+    rgba(3, 7, 5, 0.94) 0%,
+    rgba(3, 7, 5, 0.72) 34%,
+    rgba(3, 7, 5, 0.2) 62%,
+    transparent 80%
+  );
 }
 
 /* --------------------------------------------------------------- sections */

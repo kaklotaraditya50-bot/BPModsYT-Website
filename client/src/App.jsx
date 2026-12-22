@@ -9,6 +9,7 @@ import { startPerfWatch, useScrollFX } from './fx';
 import Home from './pages/Home';
 import Browse from './pages/Browse';
 import ModDetail from './pages/ModDetail';
+import Portfolio from './pages/Portfolio';
 import Support from './pages/Support';
 import NotFound from './pages/NotFound';
 
@@ -17,6 +18,7 @@ const ROUTES = [
   { path: '/mods', view: () => <Browse /> },
   { path: '/search', view: () => <Browse mode="search" /> },
   { path: '/mod/:slug', view: (p) => <ModDetail slug={p.slug} /> },
+  { path: '/portfolio', view: () => <Portfolio /> },
   { path: '/u/:username', view: (p) => <Browse mode="author" username={p.username} /> },
   { path: '/category/:slug', view: (p) => <Browse mode="category" preset={p.slug} /> },
   { path: '/support', view: () => <Support /> },
@@ -64,7 +66,11 @@ export default function App() {
         </div>
       )}
       <Navbar />
-      <main id="main">{matchRoute(path)}</main>
+      <main id="main">
+        <div className="route" key={path}>
+          {matchRoute(path)}
+        </div>
+      </main>
       <Footer />
     </>
   );
