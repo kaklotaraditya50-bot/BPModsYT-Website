@@ -71,15 +71,15 @@
 
 .btn {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.66);
-  border-color: rgba(12, 16, 14, 0.1);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(12, 16, 14, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
     0 1px 2px rgba(22, 28, 24, 0.05);
 }
 .btn:hover {
-  background: #fff;
-  border-color: rgba(12, 16, 14, 0.18);
+  background: rgba(255, 255, 255, 0.34);
+  border-color: rgba(12, 16, 14, 0.2);
 }
 
 .btn--primary {
@@ -149,7 +149,7 @@
 .input-icon,
 .select {
   color: var(--ink-2);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.28);
   border-color: rgba(12, 16, 14, 0.1);
 }
 .select option { background: #fff; color: var(--ink); }
@@ -236,6 +236,10 @@
 .bootlog__caret { background: var(--mint-2); }
 .footer__credits { border-top-color: rgba(12, 16, 14, 0.08); }
 .footer__credit svg { color: var(--mint-2); }
+
+.hero__search {
+  background: rgba(255, 255, 255, 0.3);
+}
 
 /* -------------------------------------------------------------------- hero */
 
