@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useRouter } from '../router';
 import { site, stats } from '../data';
 import { toast } from '../store';
@@ -63,6 +63,32 @@ export function Navbar() {
 
   useLiquidGlass();
 
+  /* --- liquid tab indicator ------------------------------------------------
+     One glass pill slides between tabs with a spring; a sheen crosses it on
+     every switch, and the width follows the destination label. Measured from
+     the real DOM so it stays exact when labels change or the bar resizes. */
+  const tabRow = useRef(null);
+  const activeTab = Math.max(0, NAV_LINKS.findIndex((l) => isActive(path, l.to)));
+  const [pill, setPill] = useState({ x: 0, w: 0, moving: false });
+
+  useEffect(() => {
+    if (!compact) return undefined;
+    const row = tabRow.current;
+    if (!row) return undefined;
+    const el = row.querySelectorAll('.tabbar__item')[activeTab];
+    if (!el) return undefined;
+    setPill({ x: el.offsetLeft, w: el.offsetWidth, moving: true });
+    const t = window.setTimeout(() => setPill((p) => ({ ...p, moving: false })), 640);
+    return () => window.clearTimeout(t);
+  }, [activeTab, compact]);
+
+  useEffect(() => {
+    if (!compact) return undefined;
+    const onResize = () => setPill((p) => ({ ...p, moving: false }));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [compact]);
+
   useEffect(() => {
     setOpen(false);
   }, [path]);
@@ -126,7 +152,12 @@ export function Navbar() {
       {/* iOS-style floating glass tab bar — the mobile/landscape primary nav */}
       {compact && (
         <nav className="tabbar lg-lens" aria-label="Sections">
-          <div className="tabbar__content">
+          <div className="tabbar__content" ref={tabRow}>
+            <span
+              className={`tabbar__indicator ${pill.moving ? 'is-moving' : ''}`}
+              style={{ width: pill.w, transform: `translate3d(${pill.x}px, 0, 0)` }}
+              aria-hidden="true"
+            />
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.to}

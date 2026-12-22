@@ -55,17 +55,17 @@ export function useLiquidGlass(enabled = true) {
           snapshot: 'body',
           resolution,
           zIndex: 90,
-          refraction: 0.009,
+          refraction: 0.028,
           aberration: 0.18,
-          bevelDepth: 0.07,
-          bevelWidth: 0.2,
-          frost: 3.5,
+          bevelDepth: 0.16,
+          bevelWidth: 0.17,
+          frost: 0,
           shadow: false,
           specular: true,
           reveal: 'none',
           tilt: false,
           interaction: 'none',
-          tint: 'rgba(255, 255, 255, 0.10)',
+          tint: 'rgba(255, 255, 255, 0.03)',
           on: {
             init() {
               /* Route changes replace #main; keep the refracted snapshot in

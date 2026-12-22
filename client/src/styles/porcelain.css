@@ -13,10 +13,20 @@
 
 /* --------------------------------------------------------------- functional */
 
-.lg-lens,
+/* Clear, not frosted: mostly transparent, defined by its rim and refracted
+   edges. Sheets that carry text stay a touch more opaque than the bars. */
+.lg-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(12, 16, 14, 0.05),
+    0 18px 50px -26px rgba(22, 28, 24, 0.32);
+}
+
 .drawer,
 .modal {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.42));
   border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -199,9 +209,10 @@
 
 .tabbar__item { color: var(--dim); }
 .tabbar__item.is-active {
-  color: var(--mint-2);
-  background: rgba(22, 201, 138, 0.12);
+  color: var(--ink);
+  background: transparent;
 }
+.tabbar__item.is-active svg { color: var(--mint-2); }
 
 .footer {
   border-top-color: rgba(12, 16, 14, 0.08);
