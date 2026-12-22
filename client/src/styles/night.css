@@ -1,0 +1,207 @@
+/* =============================================================================
+   Night · the dark counterpart of Porcelain
+   -----------------------------------------------------------------------------
+   Follows the system appearance (no in-app switch, per Apple's dark-mode
+   guidance). The light WebGL aurora is hidden here; the CSS light field and
+   the page glows carry the colour instead.
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --base: #060908;
+    --base-2: #0b100d;
+    --ink: #f4f6f4;
+    --ink-2: rgba(244, 246, 244, 0.72);
+    --muted: rgba(244, 246, 244, 0.56);
+    --dim: rgba(244, 246, 244, 0.38);
+
+    --mint: #3bf5a3;
+    --mint-2: #9dfcd4;
+    --green: #1ecb78;
+    --mint-glow: rgba(59, 245, 163, 0.32);
+
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-2: rgba(255, 255, 255, 0.09);
+    --glass-3: rgba(255, 255, 255, 0.12);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+    --glass-solid: rgba(10, 18, 13, 0.94);
+
+    --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+    --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 30px 80px -34px rgba(0, 0, 0, 0.9);
+  }
+
+  /* the light aurora would flood the dark canvas; the blobs take over */
+  .liquid { display: none; }
+
+  .vignette {
+    background:
+      radial-gradient(120% 80% at 50% 0%, transparent 34%, rgba(6, 9, 8, 0.5) 76%, var(--base) 100%),
+      linear-gradient(180deg, transparent 60%, rgba(6, 9, 8, 0.7));
+  }
+
+  /* ---- content material ------------------------------------------------ */
+  .panel,
+  .card,
+  .filters,
+  .sub-card,
+  .credits,
+  .glass,
+  .hero__search {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .spotlight,
+  .floater,
+  .bento__card,
+  .work__media,
+  .home-work__item {
+    background: #0d1410;
+    border-color: rgba(255, 255, 255, 0.09);
+  }
+  .spotlight { box-shadow: 0 44px 90px -50px rgba(0, 0, 0, 0.95); }
+  .floater { box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.9); }
+  .spotlight__badge,
+  .work__badge {
+    color: var(--ink);
+    background: rgba(6, 12, 8, 0.72);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  /* ---- pills: clear, never milky ---------------------------------------- */
+  .btn {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.2); }
+  .btn--primary { color: #04150d; border-color: transparent; }
+
+  .badge { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+  .chip { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+  .chip:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+  .tag { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+
+  .input-icon,
+  .select {
+    background: rgba(0, 0, 0, 0.28);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .select option { background: #0b120e; }
+  .switch__track { background: rgba(255, 255, 255, 0.14); }
+  .avatar {
+    color: var(--mint-2);
+    background: linear-gradient(160deg, rgba(59, 245, 163, 0.2), rgba(143, 123, 255, 0.16));
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  /* ---- chrome ---------------------------------------------------------- */
+  .lg-lens {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 18px 50px -26px rgba(0, 0, 0, 0.8);
+  }
+  .drawer,
+  .modal {
+    background: linear-gradient(165deg, rgba(26, 36, 30, 0.88), rgba(9, 15, 11, 0.94));
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: var(--shadow-2);
+  }
+
+  .announce { background: rgba(6, 12, 8, 0.72); border-bottom-color: rgba(255, 255, 255, 0.06); }
+  .brand { color: var(--ink); }
+  .brand__mark { border-color: rgba(255, 255, 255, 0.2); }
+  .brand__ring { color: rgba(255, 255, 255, 0.32); }
+  .brand__text span { color: var(--mint-2); }
+
+  .nav__link { color: var(--muted); }
+  .nav__link:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+  .nav__link.is-active { color: var(--ink); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+  .nav__status { border-color: rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); }
+
+  .tabbar__item { color: var(--dim); }
+  .tabbar__item.is-active { color: var(--ink); background: transparent; }
+  .tabbar__item.is-active svg { color: var(--mint); }
+  .tabbar__indicator {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 8px 18px -10px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---- footer ---------------------------------------------------------- */
+  .footer {
+    border-top-color: rgba(255, 255, 255, 0.07);
+    background: linear-gradient(180deg, transparent, rgba(3, 8, 5, 0.65));
+  }
+  .footer a { color: var(--muted); }
+  .footer a:hover { color: var(--mint-2); }
+  .footer__term { background: rgba(0, 0, 0, 0.28); border-color: rgba(255, 255, 255, 0.09); }
+  .term__bar { background: rgba(255, 255, 255, 0.03); border-bottom-color: rgba(255, 255, 255, 0.07); }
+  .term__tag { color: var(--mint-2); background: rgba(59, 245, 163, 0.1); }
+  .footer__credits { border-top-color: rgba(255, 255, 255, 0.07); }
+
+  /* ---- hero ------------------------------------------------------------ */
+  .hero__badge {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .hero__stats { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
+  .hero__stat { border-right-color: rgba(255, 255, 255, 0.07); }
+  .scene__ring { border-color: rgba(59, 245, 163, 0.14); }
+  .scene__ring--b { border-color: rgba(143, 123, 255, 0.14); }
+  .scene__scrim {
+    background: linear-gradient(90deg, rgba(6, 9, 8, 0.94) 0%, rgba(6, 9, 8, 0.7) 34%, rgba(6, 9, 8, 0.18) 64%, transparent 82%);
+  }
+
+  /* ---- lists, tabs, overlays ------------------------------------------- */
+  .index-row,
+  .store-row,
+  .cat-row,
+  .work__index i { border-bottom-color: rgba(255, 255, 255, 0.08); }
+  .index-row:hover,
+  .store-row:hover,
+  .cat-row:hover { background: rgba(255, 255, 255, 0.035); }
+  .index-row__img,
+  .store-row__img { border-color: rgba(255, 255, 255, 0.08); }
+  .cat-row__icon { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+
+  .pagination button { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+  .pagination button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09); }
+  .tabs { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.09); }
+  .tabs button.is-active { background: rgba(255, 255, 255, 0.09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+
+  .info-row { border-bottom-color: rgba(255, 255, 255, 0.07); }
+  .step { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.07); }
+  .gallery__item { border-color: rgba(255, 255, 255, 0.09); }
+
+  .modal__foot { border-top-color: rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.18); }
+  .gate__steps li { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.07); }
+  .toast { background: var(--glass-solid); }
+
+  .band {
+    background: linear-gradient(120deg, rgba(59, 245, 163, 0.07), rgba(143, 123, 255, 0.07) 60%, transparent);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .band__stats { background: rgba(255, 255, 255, 0.08); }
+  .band__stats > div { background: #0b120e; }
+  .portfolio__stats { border-top-color: rgba(255, 255, 255, 0.08); border-bottom-color: rgba(255, 255, 255, 0.08); }
+  .portfolio__stats > div { border-right-color: rgba(255, 255, 255, 0.07); }
+  .portfolio__cta { border-top-color: rgba(255, 255, 255, 0.08); }
+  .marquee { border-top-color: rgba(255, 255, 255, 0.08); border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+  [data-perf='low'] .lg-lens,
+  [data-perf='low'] .drawer,
+  [data-perf='low'] .modal,
+  [data-perf='low'] .tabbar {
+    background: rgba(12, 18, 14, 0.94);
+  }
+}
